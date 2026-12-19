@@ -33,7 +33,7 @@ tf_lint() {
 }
 conftest_tests() {
   bash scripts/test-policies.sh || return 1
-  (cd infra/examples/guardrail-demo && terraform init -input=false >/dev/null && terraform plan -refresh=false -input=false -out=tfplan >/dev/null \
+  (cd infra/examples/guardrail-demo && terraform init -input=false >/dev/null && env -u AWS_PROFILE terraform plan -refresh=false -input=false -out=tfplan >/dev/null \
     && terraform show -json tfplan > plan.json) || return 1
   echo "== guardrail-demo plan"; bash scripts/conftest.sh test --no-color -p policies/terraform --namespace terraform infra/examples/guardrail-demo/plan.json || return 1
   mkdir -p .local/rendered
