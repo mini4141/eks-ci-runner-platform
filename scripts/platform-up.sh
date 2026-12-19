@@ -32,6 +32,14 @@ log "Artifactory"
 kubectl apply -f platform/artifactory/artifactory.yaml >/dev/null
 kubectl -n artifactory rollout status statefulset/artifactory --timeout=20m
 bash scripts/artifactory-setup.sh "$TARGET"
+if [ "$TARGET" = local ]; then
+  # Runner image: loaded into the kind worker for fast starts, and stored in Artifactory as a platform artifact.
+  docker image inspect ecrp-runner:2.339.1 >/dev/null 2>&1 || docker build -t ecrp-runner:2.339.1 --label project=ecrp platform/arc/runner
+  docker exec "$KIND_CLUSTER-worker" crictl images | grep -q ecrp-runner || kind load docker-image ecrp-runner:2.339.1 --name "$KIND_CLUSTER" --nodes "$KIND_CLUSTER-worker"
+  CP=$(docker inspect -f '{{(index .NetworkSettings.Networks "kind").IPAddress}}' "$KIND_CLUSTER-control-plane")
+  MSYS_NO_PATHCONV=1 docker run --rm --network kind -v /var/run/docker.sock:/var/run/docker.sock quay.io/skopeo/stable:v1.20 \
+    copy -q --dest-tls-verify=false --dest-creds "admin:$AF_PW" docker-daemon:ecrp-runner:2.339.1 "docker://$CP:30082/docker-local/ecrp-runner:2.339.1"
+fi
 
 # --- Strimzi + Kafka + bridge
 log "Strimzi"

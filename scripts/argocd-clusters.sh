@@ -5,14 +5,15 @@
 TARGET="${1:-local}"
 cd "$ROOT"
 if [ "$TARGET" = local ]; then export KUBECONFIG="$(winpath "$KUBECONFIG_LOCAL")"; else export KUBECONFIG="$(winpath "$KUBECONFIG_EKS")"; fi
-REG="artifactory.artifactory.svc.cluster.local:8082"
+# Registry name the nodes pull from: the Artifactory NodePort on kind, the internal load balancer in AWS.
+if [ "$TARGET" = local ]; then PULL_REG="${KIND_CLUSTER}-control-plane:30082"; else PULL_REG="$(cat "$LOCAL/artifactory-lb"):8082"; fi
 AF_PW="$(cat "$LOCAL/artifactory-password")"
 
 # Main cluster (kind or EKS): Argo CD's own cluster.
 if [ "$TARGET" = local ]; then
-  MAIN_NAME=kind; MAIN_REPO="$REG/docker-local/sample-app"; MAIN_SVC=NodePort; MAIN_PULL=artifactory-pull
+  MAIN_NAME=kind; MAIN_REPO="$PULL_REG/docker-local/sample-app"; MAIN_SVC=NodePort; MAIN_PULL=artifactory-pull
   kubectl create namespace sample-app --dry-run=client -o yaml | kubectl apply -f - >/dev/null
-  kubectl -n sample-app create secret docker-registry artifactory-pull --docker-server="$REG" --docker-username=admin \
+  kubectl -n sample-app create secret docker-registry artifactory-pull --docker-server="$PULL_REG" --docker-username=admin \
     --docker-password="$AF_PW" --dry-run=client -o yaml | kubectl apply -f - >/dev/null
 else
   MAIN_NAME=eks; MAIN_SVC=LoadBalancer; MAIN_PULL=""
@@ -40,7 +41,7 @@ YAML
 
 # k3s host: token and CA written by the Ansible k3s role.
 ACCESS="$LOCAL/k3s-argocd.json"
-read -r K3S_SERVER K3S_TOKEN K3S_CA < <(python -c "import json;d=json.load(open('$(winpath "$ACCESS")'));print(d['server'],d['token'],d['ca'])")
+read -r K3S_SERVER K3S_TOKEN K3S_CA < <(python -c "import json;d=json.load(open('$(winpath "$ACCESS")'));print(d['server'],d['token'],d['ca'])" | tr -d '\r')
 cat <<YAML | kubectl apply -f - >/dev/null
 apiVersion: v1
 kind: Secret
@@ -51,7 +52,7 @@ metadata:
     argocd.argoproj.io/secret-type: cluster
     ecrp/target: "true"
   annotations:
-    ecrp/image-repository: "$REG/docker-local/sample-app"
+    ecrp/image-repository: "$PULL_REG/docker-local/sample-app"
     ecrp/service-type: NodePort
     ecrp/pull-secret: artifactory-pull
 type: Opaque

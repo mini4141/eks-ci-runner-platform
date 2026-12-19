@@ -6,7 +6,7 @@ TARGET="${1:-local}"; N="${2:-20}"; WORK="${WORK_SECONDS:-60}"
 if [ "$TARGET" = local ]; then export KUBECONFIG="$(winpath "$KUBECONFIG_LOCAL")"; else export KUBECONFIG="$(winpath "$KUBECONFIG_EKS")"; fi
 OUT="$ROOT/.local/reports/burst-$TARGET"; mkdir -p "$OUT"
 REPO="$GITHUB_OWNER/$GITHUB_REPO"
-pods() { kubectl -n arc-runners get pods --no-headers 2>/dev/null | grep -c 'eks-ephemeral-.*-runner-' || true; }
+pods() { kubectl -n arc-runners get pods --no-headers 2>/dev/null | grep -c '^eks-ephemeral-runner-' || true; }
 
 before="$(pods)"
 log "runner pods before: $before"
@@ -22,7 +22,7 @@ max=0; done_at=""
 while :; do
   now=$(date -u +%s); el=$((now - start))
   p=$(pods)
-  desired=$(kubectl -n arc-runners get autoscalingrunnerset eks-ephemeral -o jsonpath='{.status.currentRunners}' 2>/dev/null || echo "")
+  desired=$(kubectl -n arc-runners get ephemeralrunnerset -o jsonpath='{.items[0].spec.replicas}' 2>/dev/null || echo "")
   st=$(gh run view "$RUN_ID" -R "$REPO" --json status -q .status 2>/dev/null || echo unknown)
   echo "$el,$p,${desired:-0},$st" >> "$OUT/scale.csv"
   [ "$p" -gt "$max" ] && max=$p

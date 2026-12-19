@@ -6,5 +6,6 @@ all:
         ecrp-onprem:
           ansible_connection: community.docker.docker
           ansible_become: false   # the container already runs as root
+          k3s_registry_name: ecrp-control-plane:30082
           k3s_registry_endpoint: http://ecrp-control-plane:30082
           k3s_container_mode: true

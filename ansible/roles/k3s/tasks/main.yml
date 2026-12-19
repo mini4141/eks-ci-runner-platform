@@ -16,7 +16,21 @@
     dest: /etc/rancher/k3s/registries.yaml
     mode: "0600"
   when: k3s_registry_endpoint | length > 0
+  register: k3s_registries
   no_log: true
+
+- name: Restart k3s so it reads the new registry config (systemd host)
+  ansible.builtin.systemd:
+    name: k3s
+    state: restarted
+  when: k3s_registries.changed and not k3s_container_mode and ansible_service_mgr == 'systemd' and not ansible_check_mode
+  failed_when: false
+
+- name: Stop k3s so it restarts with the new registry config (container stand-in)
+  ansible.builtin.shell: |
+    pkill -x k3s-server || true
+    for i in $(seq 1 60); do pgrep -r R,S,D -x k3s-server >/dev/null || break; sleep 1; done
+  when: k3s_registries.changed and k3s_container_mode and not ansible_check_mode
 
 - name: Install k3s with systemd (real host)
   ansible.builtin.shell: |
@@ -36,7 +50,7 @@
 
 - name: Start k3s in the background (container stand-in)
   ansible.builtin.shell: |
-    pgrep -x k3s-server >/dev/null || \
+    pgrep -r R,S,D -x k3s-server >/dev/null || \
       setsid -f /usr/local/bin/k3s server --snapshotter=native > /var/log/k3s.log 2>&1 < /dev/null
   when: k3s_container_mode and not ansible_check_mode
   changed_when: false
@@ -56,16 +70,8 @@
     K="/usr/local/bin/k3s kubectl"
     $K -n kube-system create serviceaccount argocd-manager --dry-run=client -o yaml | $K apply -f -
     $K create clusterrolebinding argocd-manager --clusterrole=cluster-admin --serviceaccount=kube-system:argocd-manager --dry-run=client -o yaml | $K apply -f -
-    cat <<'YAML' | $K apply -f -
-    apiVersion: v1
-    kind: Secret
-    metadata:
-      name: argocd-manager-token
-      namespace: kube-system
-      annotations:
-        kubernetes.io/service-account.name: argocd-manager
-    type: kubernetes.io/service-account-token
-    YAML
+    $K -n kube-system create secret generic argocd-manager-token --type=kubernetes.io/service-account-token \
+      --dry-run=client -o yaml | $K annotate --local -f - kubernetes.io/service-account.name=argocd-manager -o yaml | $K apply -f -
     $K create namespace sample-app --dry-run=client -o yaml | $K apply -f -
     $K -n sample-app create secret docker-registry artifactory-pull --docker-server={{ k3s_registry_name }} \
       --docker-username={{ k3s_registry_user }} --docker-password='{{ k3s_registry_password }}' --dry-run=client -o yaml | $K apply -f -
@@ -85,7 +91,7 @@
     printf '{"token":"%s","ca":"%s","server":"https://%s:6443"}' \
       "$(echo "$t" | base64 -d)" \
       "$(/usr/local/bin/k3s kubectl -n kube-system get secret argocd-manager-token -o jsonpath='{.data.ca\.crt}')" \
-      "{{ ansible_default_ipv4.address }}"
+      "$(hostname -I | awk '{print $1}')"
   args:
     executable: /bin/bash
   register: argocd_access

@@ -8,10 +8,15 @@ configs:
     server.insecure: true
   cm:
     timeout.reconciliation: 60s
+    # Read-only anonymous view for the proof screenshots; the UI is only reachable on localhost or a port-forward.
+    users.anonymous.enabled: "true"
+  rbac:
+    policy.default: role:readonly
 server:
   service:
     type: NodePort
     nodePortHttp: 30443
+    nodePortHttps: 30444
 controller:
   resources:
     requests: { cpu: 100m, memory: 256Mi }
