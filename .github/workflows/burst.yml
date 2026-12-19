@@ -1,0 +1,47 @@
+name: burst
+# Headline test: N jobs on the ephemeral self-hosted scale set; ARC scales runners 0 -> N -> 0.
+# Self-hosted runners serve only workflow_dispatch in this repository, never pull requests from forks.
+on:
+  workflow_dispatch:
+    inputs:
+      jobs:
+        description: number of jobs (1-20)
+        default: "20"
+      work_seconds:
+        description: seconds of work per job
+        default: "60"
+permissions:
+  contents: read
+  actions: read
+jobs:
+  matrix:
+    runs-on: ubuntu-24.04
+    outputs:
+      ids: ${{ steps.m.outputs.ids }}
+    steps:
+      - id: m
+        run: echo "ids=$(python3 -c "import json;print(json.dumps(list(range(1, min(20, int('${{ inputs.jobs }}'))+1))))")" >> "$GITHUB_OUTPUT"
+  burst:
+    needs: matrix
+    if: github.repository == 'mini4141/eks-ci-runner-platform' && github.event_name == 'workflow_dispatch'
+    runs-on: eks-ephemeral
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        n: ${{ fromJSON(needs.matrix.outputs.ids) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/actions
+      - name: Work
+        run: |
+          echo "job ${{ matrix.n }} on runner $RUNNER_NAME, pod $(hostname), uid $(id -u), platform $PLATFORM_ENV"
+          end=$((SECONDS + ${{ inputs.work_seconds }}))
+          while [ $SECONDS -lt $end ]; do sha256sum /etc/os-release >/dev/null; sleep 1; done
+      - uses: ./.github/actions/build-event
+        if: always()
+        with:
+          status: ${{ job.status }}
+          job: burst-${{ matrix.n }}
+          token: ${{ github.token }}

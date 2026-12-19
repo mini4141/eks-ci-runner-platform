@@ -1,0 +1,38 @@
+# One ApplicationSet, two clusters: every Argo CD cluster secret labelled ecrp/target=true gets the sample app.
+# Per-cluster data (registry, service type, pull secret) lives in annotations on the cluster secret.
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: sample-app
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - clusters:
+        selector:
+          matchLabels:
+            ecrp/target: "true"
+  template:
+    metadata:
+      name: "sample-app-{{.name}}"
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/mini4141/eks-ci-runner-platform.git
+        targetRevision: main
+        path: sample-app/chart
+        helm:
+          valueFiles:
+            - ../../deploy/sample-app/values.yaml
+          parameters:
+            - { name: clusterName, value: "{{.name}}" }
+            - { name: image.repository, value: "{{index .metadata.annotations \"ecrp/image-repository\"}}" }
+            - { name: service.type, value: "{{index .metadata.annotations \"ecrp/service-type\"}}" }
+            - { name: "imagePullSecrets[0]", value: "{{index .metadata.annotations \"ecrp/pull-secret\"}}" }
+      destination:
+        server: "{{.server}}"
+        namespace: sample-app
+      syncPolicy:
+        automated: { prune: true, selfHeal: true }
+        syncOptions: [CreateNamespace=true]

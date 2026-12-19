@@ -1,0 +1,35 @@
+# Every 2 minutes: health check of the self-hosted runners; logs a JSON line, fails the Job when unhealthy.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: runner-health
+  namespace: arc-runners
+spec:
+  schedule: "*/2 * * * *"
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      template:
+        spec:
+          restartPolicy: Never
+          securityContext: { runAsNonRoot: true, runAsUser: 65532 }
+          containers:
+            - name: health
+              image: python:3.12-slim
+              command: ["python", "/app/health.py"]
+              env:
+                - { name: GITHUB_OWNER, value: mini4141 }
+                - { name: GITHUB_REPO, value: eks-ci-runner-platform }
+                - name: GITHUB_TOKEN
+                  valueFrom: { secretKeyRef: { name: arc-github, key: github_token } }
+              volumeMounts:
+                - { name: app, mountPath: /app }
+              resources:
+                requests: { cpu: 10m, memory: 32Mi }
+                limits: { memory: 64Mi }
+              securityContext: { allowPrivilegeEscalation: false, privileged: false }
+          volumes:
+            - name: app
+              configMap: { name: runner-health }

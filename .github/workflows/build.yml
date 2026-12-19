@@ -1,0 +1,58 @@
+name: build
+# Builds sample-app on the ephemeral runners: tests, image to Artifactory (and the ECR mirror in the cloud),
+# a binary tarball to the Artifactory generic repo, and a build event to Kafka.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: release version, for example v1.0.1
+        required: true
+  push:
+    branches: [main]
+    paths: ["sample-app/**"]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    if: github.repository == 'mini4141/eks-ci-runner-platform' && (github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main')
+    runs-on: eks-ephemeral
+    timeout-minutes: 20
+    env:
+      VERSION: ${{ inputs.version || format('v1.0.{0}-main', github.run_number) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore Go build cache from S3 (cloud)
+        if: env.S3_CACHE_BUCKET != ''
+        run: aws s3 cp "s3://$S3_CACHE_BUCKET/go-build-cache.tgz" /tmp/cache.tgz && mkdir -p ~/.cache && tar -xzf /tmp/cache.tgz -C ~/.cache || echo "no cache yet"
+      - name: Test
+        working-directory: sample-app
+        run: go test ./...
+      - name: Image to Artifactory
+        working-directory: sample-app
+        run: |
+          ko login "$ARTIFACTORY_REGISTRY" -u "$ARTIFACTORY_USER" -p "$ARTIFACTORY_PASSWORD"
+          KO_DOCKER_REPO="$ARTIFACTORY_REGISTRY/docker-local/sample-app" \
+            ko build --bare --insecure-registry --tags "$VERSION" --platform linux/amd64 . | tee /tmp/image.txt
+      - name: Mirror image to ECR (cloud)
+        if: env.ECR_SAMPLE_REPO != ''
+        run: |
+          aws ecr get-login-password --region "$AWS_REGION" | crane auth login "${ECR_SAMPLE_REPO%%/*}" -u AWS --password-stdin
+          crane auth login "$ARTIFACTORY_REGISTRY" -u "$ARTIFACTORY_USER" -p "$ARTIFACTORY_PASSWORD"
+          crane copy --insecure "$ARTIFACTORY_REGISTRY/docker-local/sample-app:$VERSION" "$ECR_SAMPLE_REPO:$VERSION"
+      - name: Binary tarball to Artifactory generic repo
+        working-directory: sample-app
+        run: |
+          CGO_ENABLED=0 go build -ldflags "-s -w -X main.version=$VERSION" -o sample-app .
+          tar -czf "sample-app-$VERSION-linux-amd64.tgz" sample-app
+          curl -fsS -u "$ARTIFACTORY_USER:$ARTIFACTORY_PASSWORD" -T "sample-app-$VERSION-linux-amd64.tgz" \
+            "$ARTIFACTORY_URL/artifactory/generic-local/sample-app/$VERSION/sample-app-$VERSION-linux-amd64.tgz"
+      - name: Save Go build cache to S3 (cloud)
+        if: env.S3_CACHE_BUCKET != ''
+        run: tar -czf /tmp/cache.tgz -C ~/.cache go-build && aws s3 cp /tmp/cache.tgz "s3://$S3_CACHE_BUCKET/go-build-cache.tgz"
+      - uses: ./.github/actions/build-event
+        if: always()
+        with:
+          status: ${{ job.status }}
+          job: build-${{ env.VERSION }}
+          token: ${{ github.token }}

@@ -1,0 +1,38 @@
+# gha-runner-scale-set 0.15.1: ephemeral runners for this repository only.
+# githubConfigUrl, template image and serviceAccountName are set per environment by scripts/platform-up.sh.
+runnerScaleSetName: eks-ephemeral
+githubConfigSecret: arc-github
+minRunners: 0
+maxRunners: 6
+listenerTemplate:
+  metadata:
+    labels:
+      ecrp/metrics: listener
+  spec:
+    containers:
+      - name: listener
+        ports:
+          - { name: metrics, containerPort: 8080 }
+template:
+  spec:
+    nodeSelector:
+      role: runners
+    tolerations:
+      - { key: runners, operator: Equal, value: "true", effect: NoSchedule }
+    securityContext:
+      runAsNonRoot: true
+      runAsUser: 1001
+      runAsGroup: 123
+      fsGroup: 123
+    containers:
+      - name: runner
+        image: artifactory.artifactory.svc.cluster.local:8082/docker-local/ecrp-runner:2.339.1
+        command: ["/home/runner/run.sh"]
+        envFrom:
+          - secretRef: { name: runner-env }
+        securityContext:
+          allowPrivilegeEscalation: false
+          privileged: false
+        resources:
+          requests: { cpu: 250m, memory: 512Mi }
+          limits: { memory: 1536Mi }

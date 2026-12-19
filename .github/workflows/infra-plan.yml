@@ -1,0 +1,37 @@
+name: infra-plan
+# Plan the team's Terraform change without cloud credentials, convert it to JSON and gate it with Conftest.
+# Applying needs the `prod` environment approval; the apply itself runs from the operator PC (scripts/deploy.sh).
+on:
+  push:
+    paths: ["infra/**", "policies/**", ".github/workflows/infra-plan.yml"]
+  pull_request:
+    paths: ["infra/**", "policies/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.17.2"
+          terraform_wrapper: false
+      - name: Install conftest
+        run: curl -sSL https://github.com/open-policy-agent/conftest/releases/download/v0.71.1/conftest_0.71.1_Linux_x86_64.tar.gz | sudo tar -xz -C /usr/local/bin conftest
+      - name: Plan (offline) and export JSON
+        working-directory: infra/examples/guardrail-demo
+        run: |
+          terraform init -input=false
+          terraform plan -refresh=false -input=false -out=tfplan
+          terraform show -json tfplan > plan.json
+      - name: Conftest policy gate
+        run: conftest test --no-color -p policies/terraform --namespace terraform infra/examples/guardrail-demo/plan.json
+  apply-gate:
+    needs: plan
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    environment: prod
+    steps:
+      - run: echo "Approved by a prod reviewer. Apply runs from the operator PC with scripts/deploy.sh; Actions holds no cloud credentials."

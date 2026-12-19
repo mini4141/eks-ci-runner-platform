@@ -1,0 +1,14 @@
+image:
+  repository: artifactory.artifactory.svc.cluster.local:8082/docker-local/sample-app
+  tag: v1.0.0
+  pullPolicy: IfNotPresent
+imagePullSecrets: []
+clusterName: local
+replicas: 1
+service:
+  type: NodePort
+  port: 80
+  nodePort: 30080
+resources:
+  requests: { cpu: 10m, memory: 16Mi }
+  limits: { cpu: 100m, memory: 64Mi }

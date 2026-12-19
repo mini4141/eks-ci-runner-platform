@@ -1,0 +1,20 @@
+# argo-cd 10.20.12 (Argo CD v3.6): lean install, UI on NodePort 30443 locally.
+dex:
+  enabled: false
+notifications:
+  enabled: false
+configs:
+  params:
+    server.insecure: true
+  cm:
+    timeout.reconciliation: 60s
+server:
+  service:
+    type: NodePort
+    nodePortHttp: 30443
+controller:
+  resources:
+    requests: { cpu: 100m, memory: 256Mi }
+repoServer:
+  resources:
+    requests: { cpu: 50m, memory: 128Mi }

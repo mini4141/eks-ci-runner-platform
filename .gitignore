@@ -19,3 +19,4 @@ __pycache__/
 platformctl/platformctl
 platformctl/platformctl.exe
 sample-app/sample-app
+plan.json

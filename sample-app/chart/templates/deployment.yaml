@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sample-app
+  labels: { app: sample-app }
+spec:
+  replicas: {{ .Values.replicas }}
+  selector:
+    matchLabels: { app: sample-app }
+  template:
+    metadata:
+      labels: { app: sample-app }
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8080"
+    spec:
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- range . }}
+        {{- if . }}
+        - name: {{ . }}
+        {{- end }}
+        {{- end }}
+      {{- end }}
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+      containers:
+        - name: sample-app
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          env:
+            - name: VERSION
+              value: {{ .Values.image.tag | quote }}
+            - name: CLUSTER_NAME
+              value: {{ .Values.clusterName | quote }}
+          ports:
+            - { name: http, containerPort: 8080 }
+          readinessProbe:
+            httpGet: { path: /healthz, port: http }
+          securityContext:
+            allowPrivilegeEscalation: false
+            privileged: false
+            readOnlyRootFilesystem: true
+          resources: {{- toYaml .Values.resources | nindent 12 }}

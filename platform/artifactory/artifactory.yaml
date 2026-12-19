@@ -1,0 +1,153 @@
+# JFrog Container Registry (Artifactory JCR edition): one Artifactory pod and one PostgreSQL pod, emptyDir storage (showcase only).
+# Artifactory 7.1xx refuses any database other than PostgreSQL.
+# The secret `artifactory-admin` (keys: password, db-password) is created by scripts/platform-up.sh, never committed.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: artifactory
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: artifactory-config
+  namespace: artifactory
+data:
+  system.yaml: |
+    configVersion: 1
+    shared:
+      extraJavaOpts: "-Xms512m -Xmx1g"
+      node:
+        id: artifactory-0
+      database:
+        type: postgresql
+        driver: org.postgresql.Driver
+        url: jdbc:postgresql://artifactory-postgres:5432/artifactory
+        username: artifactory
+  artifactory.config.import.yml: |
+    version: 1
+    GeneralConfiguration:
+      baseUrl: ""
+    OnboardingConfiguration:
+      repoTypes:
+        - docker
+        - generic
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: artifactory-postgres
+  namespace: artifactory
+spec:
+  serviceName: artifactory-postgres
+  replicas: 1
+  selector:
+    matchLabels: { app: artifactory-postgres }
+  template:
+    metadata:
+      labels: { app: artifactory-postgres }
+    spec:
+      securityContext: { runAsNonRoot: true, runAsUser: 999, runAsGroup: 999, fsGroup: 999 }
+      containers:
+        - name: postgres
+          image: postgres:16.11
+          env:
+            - { name: POSTGRES_USER, value: artifactory }
+            - { name: POSTGRES_DB, value: artifactory }
+            - { name: PGDATA, value: /var/lib/postgresql/data/pgdata }
+            - name: POSTGRES_PASSWORD
+              valueFrom: { secretKeyRef: { name: artifactory-admin, key: db-password } }
+          ports: [{ name: pg, containerPort: 5432 }]
+          readinessProbe:
+            exec: { command: ["pg_isready", "-U", "artifactory"] }
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { memory: 512Mi }
+          securityContext: { allowPrivilegeEscalation: false, privileged: false }
+          volumeMounts:
+            - { name: data, mountPath: /var/lib/postgresql/data }
+            - { name: run, mountPath: /var/run/postgresql }
+      volumes:
+        - { name: data, emptyDir: {} }
+        - { name: run, emptyDir: {} }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: artifactory-postgres
+  namespace: artifactory
+spec:
+  selector: { app: artifactory-postgres }
+  ports: [{ name: pg, port: 5432, targetPort: pg }]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: artifactory
+  namespace: artifactory
+spec:
+  serviceName: artifactory
+  replicas: 1
+  selector:
+    matchLabels: { app: artifactory }
+  template:
+    metadata:
+      labels: { app: artifactory }
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1030
+        runAsGroup: 1030
+        fsGroup: 1030
+      initContainers:
+        - name: seed
+          image: busybox:1.37
+          command: ["sh", "-c"]
+          args:
+            - |
+              mkdir -p /var/opt/jfrog/artifactory/etc/access /var/opt/jfrog/artifactory/etc/artifactory
+              cp /config/system.yaml /var/opt/jfrog/artifactory/etc/system.yaml
+              sed -i "s|^\\( *\\)username: artifactory|&\\n\\1password: $DB_PASSWORD|" /var/opt/jfrog/artifactory/etc/system.yaml
+              cp /config/artifactory.config.import.yml /var/opt/jfrog/artifactory/etc/artifactory/
+              echo "admin@*=$ADMIN_PASSWORD" > /var/opt/jfrog/artifactory/etc/access/bootstrap.creds
+              chmod 600 /var/opt/jfrog/artifactory/etc/access/bootstrap.creds
+          env:
+            - name: ADMIN_PASSWORD
+              valueFrom: { secretKeyRef: { name: artifactory-admin, key: password } }
+            - name: DB_PASSWORD
+              valueFrom: { secretKeyRef: { name: artifactory-admin, key: db-password } }
+          volumeMounts:
+            - { name: data, mountPath: /var/opt/jfrog/artifactory }
+            - { name: config, mountPath: /config }
+          securityContext: { allowPrivilegeEscalation: false }
+      containers:
+        - name: artifactory
+          image: releases-docker.jfrog.io/jfrog/artifactory-jcr:7.161.26
+          ports:
+            - { name: router, containerPort: 8082 }
+          readinessProbe:
+            httpGet: { path: /router/api/v1/system/readiness, port: router }
+            initialDelaySeconds: 60
+            periodSeconds: 10
+            failureThreshold: 60
+          resources:
+            requests: { cpu: 250m, memory: 2Gi }
+            limits: { memory: 4Gi }
+          securityContext: { allowPrivilegeEscalation: false, privileged: false }
+          volumeMounts:
+            - { name: data, mountPath: /var/opt/jfrog/artifactory }
+      volumes:
+        - name: data
+          emptyDir: {}
+        - name: config
+          configMap: { name: artifactory-config }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: artifactory
+  namespace: artifactory
+spec:
+  type: NodePort
+  selector: { app: artifactory }
+  ports:
+    - { name: router, port: 8082, targetPort: router, nodePort: 30082 }

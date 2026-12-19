@@ -1,0 +1,11 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: ok }
+spec:
+  template:
+    spec:
+      securityContext: { runAsNonRoot: true }
+      containers:
+        - name: app
+          image: example:1.0
+          resources: { limits: { memory: 64Mi } }

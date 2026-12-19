@@ -1,0 +1,6 @@
+# strimzi-kafka-operator 1.4.0
+watchNamespaces: []
+watchAnyNamespace: false
+resources:
+  requests: { cpu: 100m, memory: 256Mi }
+  limits: { memory: 384Mi }

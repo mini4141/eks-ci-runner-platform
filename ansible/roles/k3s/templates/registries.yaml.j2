@@ -1,0 +1,10 @@
+# Pull platform images from Artifactory.
+mirrors:
+  "{{ k3s_registry_name }}":
+    endpoint:
+      - "{{ k3s_registry_endpoint }}"
+configs:
+  "{{ k3s_registry_endpoint | regex_replace('^https?://', '') }}":
+    auth:
+      username: "{{ k3s_registry_user }}"
+      password: "{{ k3s_registry_password }}"

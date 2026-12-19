@@ -1,0 +1,60 @@
+# kube-prometheus-stack 96.8.2: Prometheus, Alertmanager and Grafana sized for a laptop.
+nodeExporter:
+  enabled: false
+kubeStateMetrics:
+  enabled: true
+kubeEtcd: { enabled: false }
+kubeScheduler: { enabled: false }
+kubeControllerManager: { enabled: false }
+kubeProxy: { enabled: false }
+defaultRules:
+  create: false
+prometheus:
+  service:
+    type: NodePort
+    nodePort: 30090
+  prometheusSpec:
+    scrapeInterval: 15s
+    retention: 1d
+    podMonitorSelectorNilUsesHelmValues: false
+    serviceMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+    resources:
+      requests: { cpu: 100m, memory: 384Mi }
+      limits: { memory: 1Gi }
+alertmanager:
+  service:
+    type: NodePort
+    nodePort: 30093
+  config:
+    route:
+      receiver: oncall
+      group_by: [alertname]
+      group_wait: 10s
+      repeat_interval: 1h
+      routes: []
+    receivers:
+      - name: oncall
+        webhook_configs:
+          - url: http://oncall-webhook.monitoring.svc:8080/alert
+            send_resolved: true
+grafana:
+  adminUser: admin
+  admin:
+    existingSecret: grafana-admin
+    userKey: admin-user
+    passwordKey: admin-password
+  service:
+    type: NodePort
+    nodePort: 30030
+  sidecar:
+    dashboards:
+      enabled: true
+      label: grafana_dashboard
+  grafana.ini:
+    auth.anonymous:
+      enabled: true
+      org_role: Viewer
+prometheusOperator:
+  resources:
+    requests: { cpu: 50m, memory: 128Mi }

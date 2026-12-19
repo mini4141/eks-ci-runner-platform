@@ -1,0 +1,82 @@
+# Scrape the ARC listener (queue, scale and job metrics), alert when runner queue time stays above 2 minutes.
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: arc-listener
+  namespace: monitoring
+spec:
+  namespaceSelector:
+    matchNames: [arc-systems]
+  selector:
+    matchLabels:
+      ecrp/metrics: listener
+  podMetricsEndpoints:
+    - port: metrics
+      path: /metrics
+      interval: 10s
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: runner-queue
+  namespace: monitoring
+spec:
+  groups:
+    - name: ci-runners
+      rules:
+        - alert: RunnerQueueTimeHigh
+          # p95 of the time between a job being assigned to the scale set and starting on a runner.
+          expr: |
+            histogram_quantile(0.95, sum by (le) (rate(gha_job_startup_duration_seconds_bucket[5m]))) > 120
+          for: 1m
+          labels:
+            severity: page
+            team: ci-platform
+          annotations:
+            summary: "CI jobs wait more than 2 minutes for a runner"
+            runbook_url: https://github.com/mini4141/eks-ci-runner-platform/blob/main/docs/runbooks/runner-queue.md
+---
+# A tiny webhook receiver that logs every alert it gets, standing in for the paging tool.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: oncall-webhook
+  namespace: monitoring
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: oncall-webhook }
+  template:
+    metadata:
+      labels: { app: oncall-webhook }
+    spec:
+      securityContext: { runAsNonRoot: true, runAsUser: 65532 }
+      containers:
+        - name: webhook
+          image: python:3.12-slim
+          command: ["python", "-c"]
+          args:
+            - |
+              import http.server, json, sys
+              class H(http.server.BaseHTTPRequestHandler):
+                  def do_POST(self):
+                      body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+                      for a in body.get("alerts", []):
+                          print(json.dumps({"page": a["labels"].get("alertname"), "status": a["status"], "summary": a["annotations"].get("summary"), "runbook": a["annotations"].get("runbook_url")}), flush=True)
+                      self.send_response(200); self.end_headers()
+                  def log_message(self, *a): pass
+              http.server.HTTPServer(("", 8080), H).serve_forever()
+          ports: [{ containerPort: 8080 }]
+          resources:
+            requests: { cpu: 10m, memory: 32Mi }
+            limits: { memory: 64Mi }
+          securityContext: { allowPrivilegeEscalation: false, privileged: false }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: oncall-webhook
+  namespace: monitoring
+spec:
+  selector: { app: oncall-webhook }
+  ports: [{ port: 8080, targetPort: 8080 }]

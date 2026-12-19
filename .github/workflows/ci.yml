@@ -27,7 +27,7 @@ jobs:
         run: |
           curl -sSL https://github.com/terraform-linters/tflint/releases/download/v0.66.0/tflint_linux_amd64.zip -o /tmp/tflint.zip
           sudo unzip -o -q /tmp/tflint.zip -d /usr/local/bin
-          curl -sSL https://github.com/open-policy-agent/conftest/releases/download/v0.62.0/conftest_0.62.0_Linux_x86_64.tar.gz | sudo tar -xz -C /usr/local/bin conftest
+          curl -sSL https://github.com/open-policy-agent/conftest/releases/download/v0.71.1/conftest_0.71.1_Linux_x86_64.tar.gz | sudo tar -xz -C /usr/local/bin conftest
       - name: Cloud-free test layers
         env:
           CI_MODE: "1"

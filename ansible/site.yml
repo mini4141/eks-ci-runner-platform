@@ -1,0 +1,8 @@
+# On-prem host: harden Linux, patch it, install k3s with Artifactory as its registry mirror.
+- name: Configure the on-prem k3s host
+  hosts: k3s
+  become: true
+  roles:
+    - hardening
+    - patch
+    - k3s

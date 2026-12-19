@@ -1,0 +1,42 @@
+- name: Kernel and network hardening settings
+  ansible.builtin.copy:
+    dest: /etc/sysctl.d/90-hardening.conf
+    mode: "0644"
+    content: |
+      {% for k, v in hardening_sysctl | dictsort %}
+      {{ k }} = {{ v }}
+      {% endfor %}
+  register: sysctl_file
+
+- name: Apply sysctl settings (hosts only; a container shares the host kernel)
+  ansible.builtin.command: sysctl --system
+  when: sysctl_file.changed and not (k3s_container_mode | default(false))
+  changed_when: true
+
+- name: Remove legacy clear-text clients
+  ansible.builtin.apt:
+    name: "{{ hardening_remove_packages }}"
+    state: absent
+
+- name: Restrictive default umask
+  ansible.builtin.lineinfile:
+    path: /etc/login.defs
+    regexp: '^UMASK'
+    line: 'UMASK 027'
+
+- name: No SSH server on this host (SSM only)
+  ansible.builtin.apt:
+    name: openssh-server
+    state: absent
+  when: not (k3s_container_mode | default(false))
+
+- name: Login banner
+  ansible.builtin.copy:
+    dest: /etc/issue.net
+    mode: "0644"
+    content: "Authorised use only. Activity is logged.\n"
+
+- name: Lock root password login
+  ansible.builtin.user:
+    name: root
+    password_lock: true

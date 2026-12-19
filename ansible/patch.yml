@@ -1,0 +1,6 @@
+# Standalone patch play (monthly run or after a CVE): security updates, reboot only when needed.
+- name: Patch the on-prem hosts
+  hosts: k3s
+  become: true
+  roles:
+    - patch

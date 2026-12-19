@@ -1,0 +1,8 @@
+k3s_version: v1.35.12+k3s1
+k3s_container_mode: false
+k3s_registry_name: artifactory.artifactory.svc.cluster.local:8082
+k3s_registry_endpoint: ""
+k3s_registry_user: admin
+k3s_registry_password: ""
+k3s_node_port_range: 30000-32767
+k3s_access_file: /local/k3s-argocd.json

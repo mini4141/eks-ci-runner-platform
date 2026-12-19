@@ -1,0 +1,10 @@
+write-kubeconfig-mode: "0600"
+disable:
+  - traefik
+  - metrics-server
+service-node-port-range: "{{ k3s_node_port_range }}"
+tls-san:
+  - "{{ ansible_default_ipv4.address | default(inventory_hostname) }}"
+  - "{{ inventory_hostname }}"
+protect-kernel-defaults: false
+secrets-encryption: true

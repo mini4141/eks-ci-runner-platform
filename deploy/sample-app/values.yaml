@@ -1,0 +1,3 @@
+# The release version both clusters run. scripts/release.sh bumps it after the build job publishes the image.
+image:
+  tag: v1.0.0

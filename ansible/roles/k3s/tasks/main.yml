@@ -1,0 +1,104 @@
+- name: k3s config directory
+  ansible.builtin.file:
+    path: /etc/rancher/k3s
+    state: directory
+    mode: "0700"
+
+- name: k3s server config
+  ansible.builtin.template:
+    src: config.yaml.j2
+    dest: /etc/rancher/k3s/config.yaml
+    mode: "0600"
+
+- name: Artifactory as the registry mirror
+  ansible.builtin.template:
+    src: registries.yaml.j2
+    dest: /etc/rancher/k3s/registries.yaml
+    mode: "0600"
+  when: k3s_registry_endpoint | length > 0
+  no_log: true
+
+- name: Install k3s with systemd (real host)
+  ansible.builtin.shell: |
+    set -o pipefail
+    curl -sfL https://get.k3s.io | INSTALL_K3S_VERSION={{ k3s_version }} sh -s - server
+  args:
+    executable: /bin/bash
+    creates: /usr/local/bin/k3s
+  when: not k3s_container_mode
+
+- name: Download the k3s binary (container stand-in, no systemd)
+  ansible.builtin.get_url:
+    url: "https://github.com/k3s-io/k3s/releases/download/{{ k3s_version | urlencode }}/k3s"
+    dest: /usr/local/bin/k3s
+    mode: "0755"
+  when: k3s_container_mode
+
+- name: Start k3s in the background (container stand-in)
+  ansible.builtin.shell: |
+    pgrep -x k3s-server >/dev/null || \
+      setsid -f /usr/local/bin/k3s server --snapshotter=native > /var/log/k3s.log 2>&1 < /dev/null
+  when: k3s_container_mode and not ansible_check_mode
+  changed_when: false
+
+- name: Wait for the node to be Ready
+  ansible.builtin.command: /usr/local/bin/k3s kubectl get nodes --no-headers
+  register: nodes
+  retries: 30
+  delay: 5
+  until: nodes.rc == 0 and ' Ready ' in nodes.stdout
+  changed_when: false
+  when: not ansible_check_mode
+
+- name: Argo CD manager service account, binding and pull secret on k3s
+  ansible.builtin.shell: |
+    set -e
+    K="/usr/local/bin/k3s kubectl"
+    $K -n kube-system create serviceaccount argocd-manager --dry-run=client -o yaml | $K apply -f -
+    $K create clusterrolebinding argocd-manager --clusterrole=cluster-admin --serviceaccount=kube-system:argocd-manager --dry-run=client -o yaml | $K apply -f -
+    cat <<'YAML' | $K apply -f -
+    apiVersion: v1
+    kind: Secret
+    metadata:
+      name: argocd-manager-token
+      namespace: kube-system
+      annotations:
+        kubernetes.io/service-account.name: argocd-manager
+    type: kubernetes.io/service-account-token
+    YAML
+    $K create namespace sample-app --dry-run=client -o yaml | $K apply -f -
+    $K -n sample-app create secret docker-registry artifactory-pull --docker-server={{ k3s_registry_name }} \
+      --docker-username={{ k3s_registry_user }} --docker-password='{{ k3s_registry_password }}' --dry-run=client -o yaml | $K apply -f -
+  args:
+    executable: /bin/bash
+  when: not ansible_check_mode
+  changed_when: false
+  no_log: true
+
+- name: Read the Argo CD manager token and cluster CA
+  ansible.builtin.shell: |
+    set -e
+    for i in $(seq 1 30); do
+      t=$(/usr/local/bin/k3s kubectl -n kube-system get secret argocd-manager-token -o jsonpath='{.data.token}')
+      [ -n "$t" ] && break; sleep 2
+    done
+    printf '{"token":"%s","ca":"%s","server":"https://%s:6443"}' \
+      "$(echo "$t" | base64 -d)" \
+      "$(/usr/local/bin/k3s kubectl -n kube-system get secret argocd-manager-token -o jsonpath='{.data.ca\.crt}')" \
+      "{{ ansible_default_ipv4.address }}"
+  args:
+    executable: /bin/bash
+  register: argocd_access
+  when: not ansible_check_mode
+  changed_when: false
+  no_log: true
+
+- name: Hand the access file to the operator (gitignored .local/)
+  ansible.builtin.copy:
+    content: "{{ argocd_access.stdout }}"
+    dest: "{{ k3s_access_file }}"
+    mode: "0600"
+  delegate_to: localhost
+  become: false
+  when: not ansible_check_mode
+  no_log: true
