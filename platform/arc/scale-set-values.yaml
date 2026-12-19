@@ -10,9 +10,7 @@ listenerTemplate:
       ecrp/metrics: listener
   spec:
     containers:
-      - name: listener
-        ports:
-          - { name: metrics, containerPort: 8080 }
+      - name: listener   # the controller adds the `metrics` port (controller-values.yaml)
 template:
   spec:
     nodeSelector:
@@ -26,7 +24,8 @@ template:
       fsGroup: 123
     containers:
       - name: runner
-        image: artifactory.artifactory.svc.cluster.local:8082/docker-local/ecrp-runner:2.339.1
+        image: ecrp-runner:2.339.1   # local: loaded into kind by scripts/dev-up.sh; cloud: ECR, set by platform-up.sh
+        imagePullPolicy: IfNotPresent
         command: ["/home/runner/run.sh"]
         envFrom:
           - secretRef: { name: runner-env }

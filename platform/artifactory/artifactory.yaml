@@ -1,6 +1,6 @@
 # JFrog Container Registry (Artifactory JCR edition): one Artifactory pod and one PostgreSQL pod, emptyDir storage (showcase only).
 # Artifactory 7.1xx refuses any database other than PostgreSQL.
-# The secret `artifactory-admin` (keys: password, db-password) is created by scripts/platform-up.sh, never committed.
+# The secret `artifactory-admin` (keys: password, db-password, master-key, join-key) is created by scripts/platform-up.sh, never committed.
 apiVersion: v1
 kind: Namespace
 metadata:
@@ -104,7 +104,10 @@ spec:
           command: ["sh", "-c"]
           args:
             - |
-              mkdir -p /var/opt/jfrog/artifactory/etc/access /var/opt/jfrog/artifactory/etc/artifactory
+              mkdir -p /var/opt/jfrog/artifactory/etc/access /var/opt/jfrog/artifactory/etc/artifactory /var/opt/jfrog/artifactory/etc/security
+              printf '%s' "$MASTER_KEY" > /var/opt/jfrog/artifactory/etc/security/master.key
+              printf '%s' "$JOIN_KEY" > /var/opt/jfrog/artifactory/etc/security/join.key
+              chmod 600 /var/opt/jfrog/artifactory/etc/security/*.key
               cp /config/system.yaml /var/opt/jfrog/artifactory/etc/system.yaml
               sed -i "s|^\\( *\\)username: artifactory|&\\n\\1password: $DB_PASSWORD|" /var/opt/jfrog/artifactory/etc/system.yaml
               cp /config/artifactory.config.import.yml /var/opt/jfrog/artifactory/etc/artifactory/
@@ -115,6 +118,10 @@ spec:
               valueFrom: { secretKeyRef: { name: artifactory-admin, key: password } }
             - name: DB_PASSWORD
               valueFrom: { secretKeyRef: { name: artifactory-admin, key: db-password } }
+            - name: MASTER_KEY
+              valueFrom: { secretKeyRef: { name: artifactory-admin, key: master-key } }
+            - name: JOIN_KEY
+              valueFrom: { secretKeyRef: { name: artifactory-admin, key: join-key } }
           volumeMounts:
             - { name: data, mountPath: /var/opt/jfrog/artifactory }
             - { name: config, mountPath: /config }
@@ -122,6 +129,9 @@ spec:
       containers:
         - name: artifactory
           image: releases-docker.jfrog.io/jfrog/artifactory-jcr:7.161.26
+          env:
+            # The side JVMs (jfconfig, topology) otherwise take a quarter of the limit each; the main JVM keeps its -Xmx.
+            - { name: JAVA_TOOL_OPTIONS, value: "-XX:MaxRAMPercentage=8" }
           ports:
             - { name: router, containerPort: 8082 }
           readinessProbe:
@@ -131,7 +141,7 @@ spec:
             failureThreshold: 60
           resources:
             requests: { cpu: 250m, memory: 2Gi }
-            limits: { memory: 4Gi }
+            limits: { memory: 4608Mi }
           securityContext: { allowPrivilegeEscalation: false, privileged: false }
           volumeMounts:
             - { name: data, mountPath: /var/opt/jfrog/artifactory }

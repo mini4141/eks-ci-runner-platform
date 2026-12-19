@@ -16,9 +16,13 @@ for n in artifactory arc-systems arc-runners kafka monitoring argocd; do ns "$n"
 for f in artifactory-password artifactory-db-password grafana-password; do
   [ -s "$LOCAL/$f" ] || openssl rand -hex 16 | tr -d '\r\n' > "$LOCAL/$f"
 done
+for f in artifactory-master-key artifactory-join-key; do
+  [ -s "$LOCAL/$f" ] || openssl rand -hex 32 | tr -d '\r\n' > "$LOCAL/$f"
+done
 AF_PW="$(cat "$LOCAL/artifactory-password")"
 kubectl -n artifactory create secret generic artifactory-admin --from-literal=password="$AF_PW" \
-  --from-literal=db-password="$(cat "$LOCAL/artifactory-db-password")" --dry-run=client -o yaml | kubectl apply -f - >/dev/null
+  --from-literal=db-password="$(cat "$LOCAL/artifactory-db-password")" \
+  --from-literal=master-key="$(cat "$LOCAL/artifactory-master-key")" --from-literal=join-key="$(cat "$LOCAL/artifactory-join-key")" --dry-run=client -o yaml | kubectl apply -f - >/dev/null
 kubectl -n arc-runners create secret generic arc-github --from-literal=github_token="$GH_TOKEN_VALUE" --dry-run=client -o yaml | kubectl apply -f - >/dev/null
 kubectl -n monitoring create secret generic grafana-admin --from-literal=admin-user=admin \
   --from-literal=admin-password="$(cat "$LOCAL/grafana-password")" --dry-run=client -o yaml | kubectl apply -f - >/dev/null
