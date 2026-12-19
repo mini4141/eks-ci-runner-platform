@@ -62,3 +62,10 @@ Phase 2 notes: the first deploy put Artifactory on t3.medium system nodes; one n
 ## Phase 4: write-up
 
 - [x] docs/PORTFOLIO.md, README.md, proof/README.md
+
+## Disk check (2026-12-19)
+
+- Removed: kind cluster, on-prem container and volume, 6 project images (runner, Ansible, on-prem, kindest/node, conftest, skopeo), 3.3 GB build cache, repo `.local/` (Go, Helm, Terraform, npm caches, kubeconfigs, generated passwords), `.terraform/`, plans, destroyed-stack state, `node_modules`, Playwright temp profiles. Docker back to baseline (3 images, 10 volumes, 0 B cache).
+- Kept: `infra/github/terraform.tfstate` (tracks the live ruleset and `prod` environment on GitHub).
+- Compaction (user said yes): fstrim 8.2 GiB, Docker stopped, `wsl --shutdown`, diskpart compact: `docker_data.vhdx` 28.80 GB -> 7.58 GB. Docker restarted, other projects' 3 containers healthy.
+- Free 46.19 GB vs baseline 43.06 GB (kept source + proof 3.7 MB): PASS.
