@@ -38,3 +38,22 @@ Every artifact on one line, with what it proves. Captured by `scripts/capture-pr
 - [06-conftest-blocked.png](phase1-local/screenshots/06-conftest-blocked.png): infra-plan on the `demo/noncompliant` branch failing at the Conftest gate.
 - [07-argocd-k3s-app.png](phase1-local/screenshots/07-argocd-k3s-app.png): the sample app resource tree on the k3s cluster.
 - [08-alertmanager-firing.png](phase1-local/screenshots/08-alertmanager-firing.png): Alertmanager with the runner queue alert firing.
+
+## Phase 2: cloud (AWS ap-southeast-2, EKS + k3s on EC2)
+
+- [tests/cloud-burst.txt](phase2-cloud/tests/cloud-burst.txt): headline on EKS: 20 burst jobs all `success`; runner pods 0 -> max 6 -> 0 at 473 s.
+- [logs/cloud-runner-pods.txt](phase2-cloud/logs/cloud-runner-pods.txt): runner pods sampled every 5 s on EKS and the pod events (runner node group scaled from 0 by cluster-autoscaler).
+- [logs/cloud-arc-listener.log](phase2-cloud/logs/cloud-arc-listener.log): ARC listener on EKS.
+- [tests/cloud-smoke.txt](phase2-cloud/tests/cloud-smoke.txt): EKS load balancer and the k3s host both answer `v1.0.1`; Argo CD apps, nodes (system + runner group), every pod, ECR images, S3 cache, cluster-autoscaler log.
+- [logs/cloud-conftest-gate.txt](phase2-cloud/logs/cloud-conftest-gate.txt): the live Terraform plan passing the Conftest gate before apply.
+- [logs/cloud-ansible-check.txt](phase2-cloud/logs/cloud-ansible-check.txt), [logs/cloud-ansible-run.txt](phase2-cloud/logs/cloud-ansible-run.txt): Ansible over SSM: check mode, then hardening, patch and k3s install on the EC2 host.
+- [logs/cloud-build.txt](phase2-cloud/logs/cloud-build.txt): build on EKS runners: Artifactory push, ECR mirror and S3 build cache through IRSA.
+- [resources.txt](phase2-cloud/resources.txt): Terraform outputs and every resource in the live plan.
+- [screenshots/01-cloud-actions-burst.png](phase2-cloud/screenshots/01-cloud-actions-burst.png): the EKS burst run on GitHub Actions.
+- [screenshots/02-cloud-build-irsa.png](phase2-cloud/screenshots/02-cloud-build-irsa.png): the build run with the ECR mirror and S3 cache steps green.
+- Missing: Grafana and Argo CD screenshots from EKS (a network outage on the PC during capture; the 2-hour window was reached and the stack was destroyed first).
+
+## Phase 3: destroy
+
+- [verify-destroyed.txt](phase3-destroy/verify-destroyed.txt): `scripts/verify-destroyed.sh`: nothing tagged for the project, no EKS cluster, EC2 instance, EBS volume, load balancer, ECR repository, S3 bucket, VPC or NAT gateway, and no self-hosted runner registered on GitHub.
+- [destroy.log](phase3-destroy/destroy.log): `scripts/destroy.sh` output.

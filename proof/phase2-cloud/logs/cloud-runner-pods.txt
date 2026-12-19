@@ -1,0 +1,211 @@
+== runner pods sampled every 5 s on EKS (elapsed_s,runner_pods,desired_runners,run_status)
+elapsed_s,runner_pods,desired_runners,run_status
+11,6,6,queued
+23,6,6,queued
+35,6,6,queued
+47,6,6,queued
+59,6,6,queued
+71,6,6,queued
+82,6,6,queued
+94,6,6,queued
+105,6,6,queued
+117,6,6,queued
+129,6,6,queued
+141,6,6,queued
+152,6,6,queued
+164,6,6,queued
+175,2,5,queued
+186,6,6,queued
+198,6,6,queued
+210,6,6,queued
+221,6,6,queued
+234,6,6,queued
+245,6,6,queued
+259,6,6,queued
+271,4,6,queued
+284,4,6,queued
+296,4,6,queued
+308,4,6,queued
+319,4,6,queued
+331,6,6,queued
+344,6,6,queued
+356,5,5,queued
+368,5,5,queued
+380,5,5,in_progress
+391,5,5,in_progress
+403,5,4,in_progress
+415,3,3,in_progress
+427,3,3,in_progress
+439,3,2,in_progress
+450,1,1,completed
+462,1,0,completed
+473,0,0,completed
+
+== arc-runners events
+LAST SEEN   TYPE      REASON                 OBJECT                             MESSAGE
+11m         Normal    Scheduled              pod/runner-health-29961258-tjd5s   Successfully assigned arc-runners/runner-health-29961258-tjd5s to ip-10-60-12-75.ap-southeast-2.compute.internal
+11m         Normal    SuccessfulCreate       cronjob/runner-health              Created job runner-health-29961258
+11m         Normal    SuccessfulCreate       job/runner-health-29961258         Created pod: runner-health-29961258-tjd5s
+11m         Normal    Pulling                pod/runner-health-29961258-tjd5s   Pulling image "python:3.12-slim"
+11m         Normal    Started                pod/runner-health-29961258-tjd5s   Container started
+11m         Normal    Created                pod/runner-health-29961258-tjd5s   Container created
+11m         Normal    Pulled                 pod/runner-health-29961258-tjd5s   Successfully pulled image "python:3.12-slim" in 5.971s (5.971s including waiting). Image size: 43323465 bytes.
+11m         Normal    Completed              job/runner-health-29961258         Job completed
+11m         Normal    SawCompletedJob        cronjob/runner-health              Saw completed job: runner-health-29961258, condition: Complete
+9m22s       Normal    Scheduled              pod/runner-health-29961260-cz79m   Successfully assigned arc-runners/runner-health-29961260-cz79m to ip-10-60-25-206.ap-southeast-2.compute.internal
+9m22s       Normal    SuccessfulCreate       job/runner-health-29961260         Created pod: runner-health-29961260-cz79m
+9m22s       Normal    Started                pod/runner-health-29961260-cz79m   Container started
+9m22s       Normal    SuccessfulCreate       cronjob/runner-health              Created job runner-health-29961260
+9m22s       Normal    Created                pod/runner-health-29961260-cz79m   Container created
+9m22s       Normal    Pulled                 pod/runner-health-29961260-cz79m   Container image "python:3.12-slim" already present on machine and can be accessed by the pod
+9m17s       Normal    Completed              job/runner-health-29961260         Job completed
+9m17s       Normal    SawCompletedJob        cronjob/runner-health              Saw completed job: runner-health-29961260, condition: Complete
+7m52s       Warning   FailedScheduling       pod/eks-ephemeral-runner-lzwsv     0/2 nodes are available: 2 node(s) didn't match Pod's node affinity/selector. no new claims to deallocate, preemption: 0/2 nodes are available: 2 Preemption is not helpful for scheduling.
+7m52s       Warning   FailedScheduling       pod/eks-ephemeral-runner-25zk5     0/2 nodes are available: 2 node(s) didn't match Pod's node affinity/selector. no new claims to deallocate, preemption: 0/2 nodes are available: 2 Preemption is not helpful for scheduling.
+7m52s       Warning   FailedScheduling       pod/eks-ephemeral-runner-5lt74     0/2 nodes are available: 2 node(s) didn't match Pod's node affinity/selector. no new claims to deallocate, preemption: 0/2 nodes are available: 2 Preemption is not helpful for scheduling.
+7m52s       Warning   FailedScheduling       pod/eks-ephemeral-runner-xlc56     0/2 nodes are available: 2 node(s) didn't match Pod's node affinity/selector. no new claims to deallocate, preemption: 0/2 nodes are available: 2 Preemption is not helpful for scheduling.
+7m51s       Warning   FailedScheduling       pod/eks-ephemeral-runner-xp7kk     0/2 nodes are available: 2 node(s) didn't match Pod's node affinity/selector. no new claims to deallocate, preemption: 0/2 nodes are available: 2 Preemption is not helpful for scheduling.
+7m51s       Warning   FailedScheduling       pod/eks-ephemeral-runner-clwlm     0/2 nodes are available: 2 node(s) didn't match Pod's node affinity/selector. no new claims to deallocate, preemption: 0/2 nodes are available: 2 Preemption is not helpful for scheduling.
+7m41s       Normal    TriggeredScaleUp       pod/eks-ephemeral-runner-xlc56     pod triggered scale-up: [{eks-runners-ead146cc-5812-4459-b64d-c796c647de01 0->1 (max: 3)}]
+7m41s       Normal    TriggeredScaleUp       pod/eks-ephemeral-runner-5lt74     pod triggered scale-up: [{eks-runners-ead146cc-5812-4459-b64d-c796c647de01 0->1 (max: 3)}]
+7m41s       Normal    TriggeredScaleUp       pod/eks-ephemeral-runner-25zk5     pod triggered scale-up: [{eks-runners-ead146cc-5812-4459-b64d-c796c647de01 0->1 (max: 3)}]
+7m41s       Normal    TriggeredScaleUp       pod/eks-ephemeral-runner-clwlm     pod triggered scale-up: [{eks-runners-ead146cc-5812-4459-b64d-c796c647de01 0->1 (max: 3)}]
+7m41s       Normal    TriggeredScaleUp       pod/eks-ephemeral-runner-xp7kk     pod triggered scale-up: [{eks-runners-ead146cc-5812-4459-b64d-c796c647de01 0->1 (max: 3)}]
+7m41s       Normal    TriggeredScaleUp       pod/eks-ephemeral-runner-lzwsv     pod triggered scale-up: [{eks-runners-ead146cc-5812-4459-b64d-c796c647de01 0->1 (max: 3)}]
+7m22s       Normal    Created                pod/runner-health-29961262-c7qx5   Container created
+7m22s       Normal    Started                pod/runner-health-29961262-c7qx5   Container started
+7m22s       Normal    Pulled                 pod/runner-health-29961262-c7qx5   Container image "python:3.12-slim" already present on machine and can be accessed by the pod
+7m22s       Normal    SuccessfulCreate       job/runner-health-29961262         Created pod: runner-health-29961262-c7qx5
+7m22s       Normal    Scheduled              pod/runner-health-29961262-c7qx5   Successfully assigned arc-runners/runner-health-29961262-c7qx5 to ip-10-60-25-206.ap-southeast-2.compute.internal
+7m22s       Normal    SuccessfulCreate       cronjob/runner-health              Created job runner-health-29961262
+7m17s       Warning   FailedScheduling       pod/eks-ephemeral-runner-25zk5     0/3 nodes are available: 1 node(s) had untolerated taint(s), 2 node(s) didn't match Pod's node affinity/selector. no new claims to deallocate, preemption: 0/3 nodes are available: 3 Preemption is not helpful for scheduling.
+7m17s       Warning   FailedScheduling       pod/eks-ephemeral-runner-xp7kk     0/3 nodes are available: 1 node(s) had untolerated taint(s), 2 node(s) didn't match Pod's node affinity/selector. no new claims to deallocate, preemption: 0/3 nodes are available: 3 Preemption is not helpful for scheduling.
+7m17s       Warning   BackoffLimitExceeded   job/runner-health-29961262         Job has reached the specified backoff limit
+7m17s       Warning   FailedScheduling       pod/eks-ephemeral-runner-lzwsv     0/3 nodes are available: 1 node(s) had untolerated taint(s), 2 node(s) didn't match Pod's node affinity/selector. no new claims to deallocate, preemption: 0/3 nodes are available: 3 Preemption is not helpful for scheduling.
+7m17s       Normal    SawCompletedJob        cronjob/runner-health              Saw completed job: runner-health-29961262, condition: Failed
+7m17s       Warning   FailedScheduling       pod/eks-ephemeral-runner-clwlm     0/3 nodes are available: 1 node(s) had untolerated taint(s), 2 node(s) didn't match Pod's node affinity/selector. no new claims to deallocate, preemption: 0/3 nodes are available: 3 Preemption is not helpful for scheduling.
+7m17s       Warning   FailedScheduling       pod/eks-ephemeral-runner-5lt74     0/3 nodes are available: 1 node(s) had untolerated taint(s), 2 node(s) didn't match Pod's node affinity/selector. no new claims to deallocate, preemption: 0/3 nodes are available: 3 Preemption is not helpful for scheduling.
+7m17s       Warning   FailedScheduling       pod/eks-ephemeral-runner-xlc56     0/3 nodes are available: 1 node(s) had untolerated taint(s), 2 node(s) didn't match Pod's node affinity/selector. no new claims to deallocate, preemption: 0/3 nodes are available: 3 Preemption is not helpful for scheduling.
+7m11s       Normal    Scheduled              pod/eks-ephemeral-runner-clwlm     Successfully assigned arc-runners/eks-ephemeral-runner-clwlm to ip-10-60-6-85.ap-southeast-2.compute.internal
+7m11s       Normal    Scheduled              pod/eks-ephemeral-runner-xlc56     Successfully assigned arc-runners/eks-ephemeral-runner-xlc56 to ip-10-60-6-85.ap-southeast-2.compute.internal
+7m11s       Normal    Scheduled              pod/eks-ephemeral-runner-25zk5     Successfully assigned arc-runners/eks-ephemeral-runner-25zk5 to ip-10-60-6-85.ap-southeast-2.compute.internal
+7m11s       Normal    Scheduled              pod/eks-ephemeral-runner-5lt74     Successfully assigned arc-runners/eks-ephemeral-runner-5lt74 to ip-10-60-6-85.ap-southeast-2.compute.internal
+7m11s       Normal    Scheduled              pod/eks-ephemeral-runner-lzwsv     Successfully assigned arc-runners/eks-ephemeral-runner-lzwsv to ip-10-60-6-85.ap-southeast-2.compute.internal
+7m10s       Normal    Pulling                pod/eks-ephemeral-runner-25zk5     Pulling image "<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/eks-ci-runner-platform/ecrp-runner:2.339.1"
+7m10s       Normal    Scheduled              pod/eks-ephemeral-runner-xp7kk     Successfully assigned arc-runners/eks-ephemeral-runner-xp7kk to ip-10-60-6-85.ap-southeast-2.compute.internal
+7m10s       Normal    Pulling                pod/eks-ephemeral-runner-5lt74     Pulling image "<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/eks-ci-runner-platform/ecrp-runner:2.339.1"
+7m9s        Normal    Pulling                pod/eks-ephemeral-runner-clwlm     Pulling image "<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/eks-ci-runner-platform/ecrp-runner:2.339.1"
+7m9s        Normal    Pulling                pod/eks-ephemeral-runner-xlc56     Pulling image "<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/eks-ci-runner-platform/ecrp-runner:2.339.1"
+7m9s        Normal    Pulling                pod/eks-ephemeral-runner-xp7kk     Pulling image "<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/eks-ci-runner-platform/ecrp-runner:2.339.1"
+7m9s        Normal    Pulling                pod/eks-ephemeral-runner-lzwsv     Pulling image "<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/eks-ci-runner-platform/ecrp-runner:2.339.1"
+7m7s        Normal    TaintManagerEviction   pod/eks-ephemeral-runner-lzwsv     Cancelling deletion of Pod arc-runners/eks-ephemeral-runner-lzwsv
+7m7s        Normal    TaintManagerEviction   pod/eks-ephemeral-runner-5lt74     Cancelling deletion of Pod arc-runners/eks-ephemeral-runner-5lt74
+7m7s        Normal    TaintManagerEviction   pod/eks-ephemeral-runner-clwlm     Cancelling deletion of Pod arc-runners/eks-ephemeral-runner-clwlm
+7m7s        Normal    TaintManagerEviction   pod/eks-ephemeral-runner-25zk5     Cancelling deletion of Pod arc-runners/eks-ephemeral-runner-25zk5
+7m7s        Normal    TaintManagerEviction   pod/eks-ephemeral-runner-xp7kk     Cancelling deletion of Pod arc-runners/eks-ephemeral-runner-xp7kk
+7m7s        Normal    TaintManagerEviction   pod/eks-ephemeral-runner-xlc56     Cancelling deletion of Pod arc-runners/eks-ephemeral-runner-xlc56
+6m46s       Normal    Pulled                 pod/eks-ephemeral-runner-5lt74     Successfully pulled image "<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/eks-ci-runner-platform/ecrp-runner:2.339.1" in 24.036s (24.036s including waiting). Image size: 623823092 bytes.
+6m45s       Normal    Started                pod/eks-ephemeral-runner-25zk5     Container started
+6m45s       Normal    Created                pod/eks-ephemeral-runner-25zk5     Container created
+6m45s       Normal    Started                pod/eks-ephemeral-runner-5lt74     Container started
+6m45s       Normal    Pulled                 pod/eks-ephemeral-runner-lzwsv     Successfully pulled image "<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/eks-ci-runner-platform/ecrp-runner:2.339.1" in 24.09s (24.09s including waiting). Image size: 623823092 bytes.
+6m45s       Normal    Created                pod/eks-ephemeral-runner-lzwsv     Container created
+6m45s       Normal    Started                pod/eks-ephemeral-runner-lzwsv     Container started
+6m45s       Normal    Created                pod/eks-ephemeral-runner-xlc56     Container created
+6m45s       Normal    Started                pod/eks-ephemeral-runner-xlc56     Container started
+6m45s       Normal    Pulled                 pod/eks-ephemeral-runner-xlc56     Successfully pulled image "<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/eks-ci-runner-platform/ecrp-runner:2.339.1" in 24.015s (24.015s including waiting). Image size: 623823092 bytes.
+6m45s       Normal    Pulled                 pod/eks-ephemeral-runner-clwlm     Successfully pulled image "<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/eks-ci-runner-platform/ecrp-runner:2.339.1" in 24.073s (24.073s including waiting). Image size: 623823092 bytes.
+6m45s       Normal    Started                pod/eks-ephemeral-runner-clwlm     Container started
+6m45s       Normal    Created                pod/eks-ephemeral-runner-5lt74     Container created
+6m45s       Normal    Started                pod/eks-ephemeral-runner-xp7kk     Container started
+6m45s       Normal    Created                pod/eks-ephemeral-runner-xp7kk     Container created
+6m45s       Normal    Pulled                 pod/eks-ephemeral-runner-xp7kk     Successfully pulled image "<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/eks-ci-runner-platform/ecrp-runner:2.339.1" in 24.082s (24.082s including waiting). Image size: 623823092 bytes.
+6m45s       Normal    Pulled                 pod/eks-ephemeral-runner-25zk5     Successfully pulled image "<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/eks-ci-runner-platform/ecrp-runner:2.339.1" in 24.048s (24.048s including waiting). Image size: 623823092 bytes.
+6m45s       Normal    Created                pod/eks-ephemeral-runner-clwlm     Container created
+5m22s       Normal    SuccessfulCreate       cronjob/runner-health              Created job runner-health-29961264
+5m22s       Normal    SuccessfulCreate       job/runner-health-29961264         Created pod: runner-health-29961264-5vjzw
+5m22s       Normal    Scheduled              pod/runner-health-29961264-5vjzw   Successfully assigned arc-runners/runner-health-29961264-5vjzw to ip-10-60-25-206.ap-southeast-2.compute.internal
+5m22s       Normal    Pulled                 pod/runner-health-29961264-5vjzw   Container image "python:3.12-slim" already present on machine and can be accessed by the pod
+5m22s       Normal    Created                pod/runner-health-29961264-5vjzw   Container created
+5m22s       Normal    Started                pod/runner-health-29961264-5vjzw   Container started
+5m16s       Normal    SawCompletedJob        cronjob/runner-health              Saw completed job: runner-health-29961264, condition: Complete
+5m16s       Normal    SuccessfulDelete       cronjob/runner-health              Deleted job runner-health-29961258
+5m16s       Normal    Completed              job/runner-health-29961264         Job completed
+5m10s       Normal    Scheduled              pod/eks-ephemeral-runner-72p2t     Successfully assigned arc-runners/eks-ephemeral-runner-72p2t to ip-10-60-6-85.ap-southeast-2.compute.internal
+5m9s        Normal    Started                pod/eks-ephemeral-runner-72p2t     Container started
+5m9s        Normal    Created                pod/eks-ephemeral-runner-72p2t     Container created
+5m9s        Normal    Pulled                 pod/eks-ephemeral-runner-72p2t     Container image "<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/eks-ci-runner-platform/ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+5m9s        Normal    Scheduled              pod/eks-ephemeral-runner-tcjbj     Successfully assigned arc-runners/eks-ephemeral-runner-tcjbj to ip-10-60-6-85.ap-southeast-2.compute.internal
+5m8s        Normal    Created                pod/eks-ephemeral-runner-tcjbj     Container created
+5m8s        Normal    Pulled                 pod/eks-ephemeral-runner-tcjbj     Container image "<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/eks-ci-runner-platform/ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+5m8s        Normal    Started                pod/eks-ephemeral-runner-tcjbj     Container started
+5m3s        Normal    Scheduled              pod/eks-ephemeral-runner-7wnrq     Successfully assigned arc-runners/eks-ephemeral-runner-7wnrq to ip-10-60-6-85.ap-southeast-2.compute.internal
+5m3s        Normal    Scheduled              pod/eks-ephemeral-runner-z7dcr     Successfully assigned arc-runners/eks-ephemeral-runner-z7dcr to ip-10-60-6-85.ap-southeast-2.compute.internal
+5m3s        Normal    Scheduled              pod/eks-ephemeral-runner-tpzv4     Successfully assigned arc-runners/eks-ephemeral-runner-tpzv4 to ip-10-60-6-85.ap-southeast-2.compute.internal
+5m2s        Normal    Created                pod/eks-ephemeral-runner-7wnrq     Container created
+5m2s        Normal    Pulled                 pod/eks-ephemeral-runner-7wnrq     Container image "<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/eks-ci-runner-platform/ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+5m2s        Normal    Started                pod/eks-ephemeral-runner-7wnrq     Container started
+5m2s        Normal    Created                pod/eks-ephemeral-runner-tpzv4     Container created
+5m2s        Normal    Scheduled              pod/eks-ephemeral-runner-n6sdl     Successfully assigned arc-runners/eks-ephemeral-runner-n6sdl to ip-10-60-6-85.ap-southeast-2.compute.internal
+5m2s        Normal    Started                pod/eks-ephemeral-runner-tpzv4     Container started
+5m2s        Normal    Started                pod/eks-ephemeral-runner-z7dcr     Container started
+5m2s        Normal    Pulled                 pod/eks-ephemeral-runner-tpzv4     Container image "<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/eks-ci-runner-platform/ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+5m2s        Normal    Pulled                 pod/eks-ephemeral-runner-z7dcr     Container image "<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/eks-ci-runner-platform/ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+5m2s        Normal    Created                pod/eks-ephemeral-runner-z7dcr     Container created
+5m1s        Normal    Started                pod/eks-ephemeral-runner-n6sdl     Container started
+5m1s        Normal    Pulled                 pod/eks-ephemeral-runner-n6sdl     Container image "<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/eks-ci-runner-platform/ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+5m1s        Normal    Created                pod/eks-ephemeral-runner-n6sdl     Container created
+3m32s       Normal    Pulled                 pod/eks-ephemeral-runner-t6qbr     Container image "<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/eks-ci-runner-platform/ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+3m32s       Normal    Created                pod/eks-ephemeral-runner-t6qbr     Container created
+3m32s       Normal    Started                pod/eks-ephemeral-runner-t6qbr     Container started
+3m32s       Normal    Scheduled              pod/eks-ephemeral-runner-t6qbr     Successfully assigned arc-runners/eks-ephemeral-runner-t6qbr to ip-10-60-6-85.ap-southeast-2.compute.internal
+3m31s       Normal    Scheduled              pod/eks-ephemeral-runner-btzgx     Successfully assigned arc-runners/eks-ephemeral-runner-btzgx to ip-10-60-6-85.ap-southeast-2.compute.internal
+3m31s       Normal    Scheduled              pod/eks-ephemeral-runner-7lglw     Successfully assigned arc-runners/eks-ephemeral-runner-7lglw to ip-10-60-6-85.ap-southeast-2.compute.internal
+3m30s       Normal    Scheduled              pod/eks-ephemeral-runner-6hpm6     Successfully assigned arc-runners/eks-ephemeral-runner-6hpm6 to ip-10-60-6-85.ap-southeast-2.compute.internal
+3m30s       Normal    Started                pod/eks-ephemeral-runner-btzgx     Container started
+3m30s       Normal    Pulled                 pod/eks-ephemeral-runner-7lglw     Container image "<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/eks-ci-runner-platform/ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+3m30s       Normal    Created                pod/eks-ephemeral-runner-7lglw     Container created
+3m30s       Normal    Started                pod/eks-ephemeral-runner-7lglw     Container started
+3m30s       Normal    Pulled                 pod/eks-ephemeral-runner-btzgx     Container image "<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/eks-ci-runner-platform/ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+3m30s       Normal    Created                pod/eks-ephemeral-runner-btzgx     Container created
+3m29s       Normal    Started                pod/eks-ephemeral-runner-6hpm6     Container started
+3m29s       Normal    Created                pod/eks-ephemeral-runner-6hpm6     Container created
+3m29s       Normal    Pulled                 pod/eks-ephemeral-runner-6hpm6     Container image "<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/eks-ci-runner-platform/ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+3m22s       Normal    Started                pod/runner-health-29961266-qtpfk   Container started
+3m22s       Normal    Scheduled              pod/runner-health-29961266-qtpfk   Successfully assigned arc-runners/runner-health-29961266-qtpfk to ip-10-60-25-206.ap-southeast-2.compute.internal
+3m22s       Normal    SuccessfulCreate       cronjob/runner-health              Created job runner-health-29961266
+3m22s       Normal    SuccessfulCreate       job/runner-health-29961266         Created pod: runner-health-29961266-qtpfk
+3m22s       Normal    Created                pod/runner-health-29961266-qtpfk   Container created
+3m22s       Normal    Pulled                 pod/runner-health-29961266-qtpfk   Container image "python:3.12-slim" already present on machine and can be accessed by the pod
+3m17s       Normal    Completed              job/runner-health-29961266         Job completed
+3m17s       Normal    SawCompletedJob        cronjob/runner-health              Saw completed job: runner-health-29961266, condition: Complete
+3m17s       Normal    SuccessfulDelete       cronjob/runner-health              Deleted job runner-health-29961260
+2m39s       Normal    Scheduled              pod/eks-ephemeral-runner-c2xdw     Successfully assigned arc-runners/eks-ephemeral-runner-c2xdw to ip-10-60-6-85.ap-southeast-2.compute.internal
+2m39s       Normal    Scheduled              pod/eks-ephemeral-runner-cm4kr     Successfully assigned arc-runners/eks-ephemeral-runner-cm4kr to ip-10-60-6-85.ap-southeast-2.compute.internal
+2m38s       Normal    Pulled                 pod/eks-ephemeral-runner-cm4kr     Container image "<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/eks-ci-runner-platform/ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+2m38s       Normal    Started                pod/eks-ephemeral-runner-c2xdw     Container started
+2m38s       Normal    Started                pod/eks-ephemeral-runner-cm4kr     Container started
+2m38s       Normal    Created                pod/eks-ephemeral-runner-c2xdw     Container created
+2m38s       Normal    Pulled                 pod/eks-ephemeral-runner-c2xdw     Container image "<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/eks-ci-runner-platform/ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+2m38s       Normal    Created                pod/eks-ephemeral-runner-cm4kr     Container created
+2m6s        Normal    Scheduled              pod/eks-ephemeral-runner-l2f5m     Successfully assigned arc-runners/eks-ephemeral-runner-l2f5m to ip-10-60-6-85.ap-southeast-2.compute.internal
+2m5s        Normal    Created                pod/eks-ephemeral-runner-l2f5m     Container created
+2m5s        Normal    Pulled                 pod/eks-ephemeral-runner-l2f5m     Container image "<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/eks-ci-runner-platform/ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+2m5s        Normal    Started                pod/eks-ephemeral-runner-l2f5m     Container started
+117s        Normal    Scheduled              pod/eks-ephemeral-runner-mrtgl     Successfully assigned arc-runners/eks-ephemeral-runner-mrtgl to ip-10-60-6-85.ap-southeast-2.compute.internal
+117s        Normal    Scheduled              pod/eks-ephemeral-runner-zfdcj     Successfully assigned arc-runners/eks-ephemeral-runner-zfdcj to ip-10-60-6-85.ap-southeast-2.compute.internal
+116s        Normal    Created                pod/eks-ephemeral-runner-zfdcj     Container created
+116s        Normal    Started                pod/eks-ephemeral-runner-zfdcj     Container started
+116s        Normal    Pulled                 pod/eks-ephemeral-runner-zfdcj     Container image "<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/eks-ci-runner-platform/ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+116s        Normal    Started                pod/eks-ephemeral-runner-mrtgl     Container started
+116s        Normal    Created                pod/eks-ephemeral-runner-mrtgl     Container created
+116s        Normal    Pulled                 pod/eks-ephemeral-runner-mrtgl     Container image "<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/eks-ci-runner-platform/ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+82s         Normal    Scheduled              pod/runner-health-29961268-dt9tt   Successfully assigned arc-runners/runner-health-29961268-dt9tt to ip-10-60-25-206.ap-southeast-2.compute.internal
+82s         Normal    Pulled                 pod/runner-health-29961268-dt9tt   Container image "python:3.12-slim" already present on machine and can be accessed by the pod
+82s         Normal    Created                pod/runner-health-29961268-dt9tt   Container created
+82s         Normal    SuccessfulCreate       job/runner-health-29961268         Created pod: runner-health-29961268-dt9tt
+82s         Normal    SuccessfulCreate       cronjob/runner-health              Created job runner-health-29961268
+81s         Normal    Started                pod/runner-health-29961268-dt9tt   Container started
+78s         Normal    Completed              job/runner-health-29961268         Job completed
+78s         Normal    SuccessfulDelete       cronjob/runner-health              Deleted job runner-health-29961264
+78s         Normal    SawCompletedJob        cronjob/runner-health              Saw completed job: runner-health-29961268, condition: Complete

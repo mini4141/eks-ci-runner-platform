@@ -1,6 +1,7 @@
 # Progress
 
 Cloud window start: 2026-12-19T09:08:58Z
+Cloud window end (destroy complete): 2026-12-19T11:41:06Z (2 h 32 min: over the 2 h limit because of a network outage on the PC; destroy started as soon as the network came back)
 
 ## Disk baseline (2026-12-19T05:50Z)
 
@@ -19,22 +20,22 @@ Cloud window start: 2026-12-19T09:08:58Z
 
 ## Coverage matrix (SPECS §2)
 
-- [ ] GitHub administration as code
-- [ ] GitHub Actions with self-hosted runners
-- [ ] Runners on Kubernetes (EKS) with ARC
-- [ ] Linux administration and hardening
-- [ ] AWS EC2, EKS, IAM, VPC
-- [ ] Terraform at scale
-- [ ] Artifactory or artifact management
-- [ ] Docker and Kubernetes
-- [ ] Reusable Terraform modules consumed by others
-- [ ] CI guardrails: policy checks, approval gates
-- [ ] Kubernetes with Helm and Argo
-- [ ] Self-managed cluster on-prem
-- [ ] Kafka on Kubernetes
-- [ ] Python or Go with TDD
-- [ ] On-call and incident response
-- [ ] Observability
+- [x] GitHub administration as code
+- [x] GitHub Actions with self-hosted runners
+- [x] Runners on Kubernetes (EKS) with ARC
+- [x] Linux administration and hardening
+- [x] AWS EC2, EKS, IAM, VPC
+- [x] Terraform at scale
+- [x] Artifactory or artifact management
+- [x] Docker and Kubernetes
+- [x] Reusable Terraform modules consumed by others
+- [x] CI guardrails: policy checks, approval gates
+- [x] Kubernetes with Helm and Argo
+- [x] Self-managed cluster on-prem
+- [x] Kafka on Kubernetes
+- [x] Python or Go with TDD
+- [x] On-call and incident response
+- [x] Observability
 
 ## Phase 1: local (SPECS §9)
 
@@ -47,13 +48,17 @@ Phase 1 done 2026-12-19: test-all 7/7 layers + headline (20 jobs, pods 0 -> 6 ->
 
 ## Phase 2: cloud (SPECS §10)
 
-- [ ] screenshots/01-cloud-actions-burst.png, 02-cloud-grafana-scale.png, 03-cloud-argocd.png
-- [ ] logs/cloud-runner-pods.txt, resources.txt
+- [x] screenshots/01-cloud-actions-burst.png (plus 02-cloud-build-irsa.png)
+- [ ] 02-cloud-grafana-scale.png, 03-cloud-argocd.png: MISSING (network outage on the PC during capture; window limit reached; destroyed first)
+- [x] logs/cloud-runner-pods.txt, resources.txt, tests/cloud-burst.txt (20/20, pods 0 -> 6 -> 0 in 473 s), tests/cloud-smoke.txt (EKS and k3s both v1.0.1)
+
+Phase 2 notes: the first deploy put Artifactory on t3.medium system nodes; one node ran out of memory and went NotReady, so the system nodes became t3.large (replacing the node group took about 15 minutes). An interrupted Helm install of monitoring had to be removed and re-run. A network outage on the PC (DNS failing for EKS and GitHub) stopped the session from about 10:34 to 11:21 UTC; by then the window had passed 2 hours, so destroy started at once at 11:22 and the Grafana and Argo CD cloud screenshots were not taken.
 
 ## Phase 3: destroy (SPECS §11)
 
-- [ ] destroy.sh run, verify-destroyed.sh exit 0, no self-hosted runner left on GitHub
+- [x] destroy.sh run (44 resources destroyed, re-run destroys 0), verify-destroyed.sh exit 0, no self-hosted runner left on GitHub
+- Note: one Classic Load Balancer created by the cloud controller for `sample-app` outlived its Service and blocked the subnets; it and its `k8s-elb-*` security group were deleted by hand (both tagged `kubernetes.io/cluster/eks-ci-runner-platform=owned`). `destroy.sh` now does this itself.
 
 ## Phase 4: write-up
 
-- [ ] docs/PORTFOLIO.md, README.md, proof/README.md
+- [x] docs/PORTFOLIO.md, README.md, proof/README.md

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Exit non-zero if anything billable tagged Project=eks-ci-runner-platform remains, or a self-hosted runner is still registered.
+# Output redacts the account id. Exit non-zero if anything billable tagged Project=eks-ci-runner-platform remains, or a self-hosted runner is still registered.
 . "$(dirname "$0")/env.sh"
+exec > >(sed -E 's/[0-9]{12}/<account-id>/g') 2>&1
 fail=0
 echo "== tagging API: resources tagged Project=$PROJECT in $AWS_REGION"
 arns=$(aws resourcegroupstaggingapi get-resources --region "$AWS_REGION" --tag-filters "Key=Project,Values=$PROJECT" \
@@ -11,7 +12,10 @@ for a in $arns; do
     *:eks:*:cluster/*) aws eks describe-cluster --name "${a##*/}" --region "$AWS_REGION" >/dev/null 2>&1 && { echo "LIVE $a"; fail=1; } || echo "stale index entry: $a";;
     *:ec2:*:instance/*) st=$(aws ec2 describe-instances --instance-ids "${a##*/}" --region "$AWS_REGION" --query 'Reservations[].Instances[].State.Name' --output text 2>/dev/null)
        [ -n "$st" ] && [ "$st" != terminated ] && { echo "LIVE $a ($st)"; fail=1; } || echo "stale index entry: $a ($st)";;
-    *) echo "check $a"; fail=1;;
+    *:ec2:*:volume/*) aws ec2 describe-volumes --volume-ids "${a##*/}" --region "$AWS_REGION" >/dev/null 2>&1 && { echo "LIVE $a"; fail=1; } || echo "stale index entry: $a";;
+    *:ec2:*:security-group-rule/*) aws ec2 describe-security-group-rules --security-group-rule-ids "${a##*/}" --region "$AWS_REGION" >/dev/null 2>&1 && { echo "LIVE $a"; fail=1; } || echo "stale index entry: $a";;
+    *:ec2:*:security-group/*) aws ec2 describe-security-groups --group-ids "${a##*/}" --region "$AWS_REGION" >/dev/null 2>&1 && { echo "LIVE $a"; fail=1; } || echo "stale index entry: $a";;
+    *) echo "unconfirmed $a"; fail=1;;
   esac
 done
 [ -z "$arns" ] && echo "none"

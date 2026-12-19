@@ -1,0 +1,107 @@
+[WARNING]: Ansible is being run in a world writable directory (/work), ignoring it as an ansible.cfg source. For more information see https://docs.ansible.com/ansible/devel/reference_appendices/config.html#cfg-in-world-writable-dir
+/usr/local/lib/python3.12/site-packages/ansible/_internal/_ssh/_ssh_agent.py:18: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import (
+
+PLAY [Configure the on-prem k3s host] ******************************************
+
+TASK [Gathering Facts] *********************************************************
+[WARNING]: Host 'k3s-onprem' is using the discovered Python interpreter at '/usr/bin/python3.12', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.20/reference_appendices/interpreter_discovery.html for more information.
+[WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.
+[DEPRECATION WARNING]: Importing 'to_bytes' from 'ansible.module_utils._text' is deprecated. This feature will be removed from ansible-core version 2.24. Use ansible.module_utils.common.text.converters instead.
+[DEPRECATION WARNING]: Importing 'to_text' from 'ansible.module_utils._text' is deprecated. This feature will be removed from ansible-core version 2.24. Use ansible.module_utils.common.text.converters instead.
+[DEPRECATION WARNING]: Importing 'to_native' from 'ansible.module_utils._text' is deprecated. This feature will be removed from ansible-core version 2.24. Use ansible.module_utils.common.text.converters instead.
+ok: [k3s-onprem]
+
+TASK [hardening : Kernel and network hardening settings] ***********************
+changed: [k3s-onprem]
+
+TASK [hardening : Apply sysctl settings (hosts only; a container shares the host kernel)] ***
+skipping: [k3s-onprem]
+
+TASK [hardening : Remove legacy clear-text clients] ****************************
+changed: [k3s-onprem]
+
+TASK [hardening : Restrictive default umask] ***********************************
+changed: [k3s-onprem]
+
+TASK [hardening : No SSH server on this host (SSM only)] ***********************
+changed: [k3s-onprem]
+
+TASK [hardening : Login banner] ************************************************
+changed: [k3s-onprem]
+
+TASK [hardening : Lock root password login] ************************************
+changed: [k3s-onprem]
+
+TASK [patch : Refresh the package index] ***************************************
+changed: [k3s-onprem]
+
+TASK [patch : Install security and regular updates] ****************************
+ok: [k3s-onprem]
+
+TASK [patch : Unattended security upgrades stay on] ****************************
+ok: [k3s-onprem]
+
+TASK [patch : Check whether a reboot is required] ******************************
+ok: [k3s-onprem]
+
+TASK [patch : Reboot when the kernel was patched (real hosts only)] ************
+skipping: [k3s-onprem]
+
+TASK [patch : Report a pending reboot when rebooting is deferred to the maintenance window] ***
+skipping: [k3s-onprem]
+
+TASK [k3s : k3s config directory] **********************************************
+changed: [k3s-onprem]
+
+TASK [k3s : k3s server config] *************************************************
+[DEPRECATION WARNING]: INJECT_FACTS_AS_VARS default to `True` is deprecated, top-level facts will not be auto injected after the change. This feature will be removed from ansible-core version 2.24.
+Origin: /work/roles/k3s/templates/config.yaml.j2
+
+Use `ansible_facts["fact_name"]` (no `ansible_` prefix) instead.
+
+changed: [k3s-onprem]
+
+TASK [k3s : Artifactory as the registry mirror] ********************************
+changed: [k3s-onprem]
+
+TASK [k3s : Restart k3s so it reads the new registry config (systemd host)] ****
+[DEPRECATION WARNING]: INJECT_FACTS_AS_VARS default to `True` is deprecated, top-level facts will not be auto injected after the change. This feature will be removed from ansible-core version 2.24.
+Origin: /work/roles/k3s/tasks/main.yml:26:9
+
+24     name: k3s
+25     state: restarted
+26   when: k3s_registries.changed and not k3s_container_mode and ansible_service_mgr == 'systemd' and not ansible_che...
+           ^ column 9
+
+Use `ansible_facts["fact_name"]` (no `ansible_` prefix) instead.
+
+skipping: [k3s-onprem]
+
+TASK [k3s : Stop k3s so it restarts with the new registry config (container stand-in)] ***
+skipping: [k3s-onprem]
+
+TASK [k3s : Install k3s with systemd (real host)] ******************************
+changed: [k3s-onprem]
+
+TASK [k3s : Download the k3s binary (container stand-in, no systemd)] **********
+skipping: [k3s-onprem]
+
+TASK [k3s : Start k3s in the background (container stand-in)] ******************
+skipping: [k3s-onprem]
+
+TASK [k3s : Wait for the node to be Ready] *************************************
+skipping: [k3s-onprem]
+
+TASK [k3s : Argo CD manager service account, binding and pull secret on k3s] ***
+skipping: [k3s-onprem]
+
+TASK [k3s : Read the Argo CD manager token and cluster CA] *********************
+skipping: [k3s-onprem]
+
+TASK [k3s : Hand the access file to the operator (gitignored .local/)] *********
+skipping: [k3s-onprem]
+
+PLAY RECAP *********************************************************************
+k3s-onprem                 : ok=15   changed=11   unreachable=0    failed=0    skipped=11   rescued=0    ignored=0   
+

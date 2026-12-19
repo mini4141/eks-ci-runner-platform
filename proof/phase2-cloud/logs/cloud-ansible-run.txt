@@ -1,0 +1,84 @@
+
+PLAY [Configure the on-prem k3s host] ******************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [k3s-onprem]
+
+TASK [hardening : Kernel and network hardening settings] ***********************
+changed: [k3s-onprem]
+
+TASK [hardening : Apply sysctl settings (hosts only; a container shares the host kernel)] ***
+changed: [k3s-onprem]
+
+TASK [hardening : Remove legacy clear-text clients] ****************************
+changed: [k3s-onprem]
+
+TASK [hardening : Restrictive default umask] ***********************************
+changed: [k3s-onprem]
+
+TASK [hardening : No SSH server on this host (SSM only)] ***********************
+changed: [k3s-onprem]
+
+TASK [hardening : Login banner] ************************************************
+changed: [k3s-onprem]
+
+TASK [hardening : Lock root password login] ************************************
+changed: [k3s-onprem]
+
+TASK [patch : Refresh the package index] ***************************************
+ok: [k3s-onprem]
+
+TASK [patch : Install security and regular updates] ****************************
+ok: [k3s-onprem]
+
+TASK [patch : Unattended security upgrades stay on] ****************************
+ok: [k3s-onprem]
+
+TASK [patch : Check whether a reboot is required] ******************************
+ok: [k3s-onprem]
+
+TASK [patch : Reboot when the kernel was patched (real hosts only)] ************
+skipping: [k3s-onprem]
+
+TASK [patch : Report a pending reboot when rebooting is deferred to the maintenance window] ***
+skipping: [k3s-onprem]
+
+TASK [k3s : k3s config directory] **********************************************
+changed: [k3s-onprem]
+
+TASK [k3s : k3s server config] *************************************************
+changed: [k3s-onprem]
+
+TASK [k3s : Artifactory as the registry mirror] ********************************
+changed: [k3s-onprem]
+
+TASK [k3s : Restart k3s so it reads the new registry config (systemd host)] ****
+ok: [k3s-onprem]
+
+TASK [k3s : Stop k3s so it restarts with the new registry config (container stand-in)] ***
+skipping: [k3s-onprem]
+
+TASK [k3s : Install k3s with systemd (real host)] ******************************
+changed: [k3s-onprem]
+
+TASK [k3s : Download the k3s binary (container stand-in, no systemd)] **********
+skipping: [k3s-onprem]
+
+TASK [k3s : Start k3s in the background (container stand-in)] ******************
+skipping: [k3s-onprem]
+
+TASK [k3s : Wait for the node to be Ready] *************************************
+ok: [k3s-onprem]
+
+TASK [k3s : Argo CD manager service account, binding and pull secret on k3s] ***
+ok: [k3s-onprem]
+
+TASK [k3s : Read the Argo CD manager token and cluster CA] *********************
+ok: [k3s-onprem]
+
+TASK [k3s : Hand the access file to the operator (gitignored .local/)] *********
+changed: [k3s-onprem -> localhost]
+
+PLAY RECAP *********************************************************************
+k3s-onprem                 : ok=21   changed=12   unreachable=0    failed=0    skipped=5    rescued=0    ignored=0   
+

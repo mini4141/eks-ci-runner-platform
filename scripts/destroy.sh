@@ -20,6 +20,16 @@ if [ -f "$OUT" ]; then
   B=$(python -c "import json;print(json.load(open('$(winpath "$OUT")'))['cache_bucket']['value'])" | tr -d '\r')
   log "empty s3://$B"; aws s3 rm "s3://$B" --recursive --region "$AWS_REGION" >/dev/null 2>&1 || true
 fi
+# Fallback: load balancers the cloud controller created for this cluster can outlive their Service and block the VPC.
+for lb in $(aws elb describe-load-balancers --region "$AWS_REGION" --query 'LoadBalancerDescriptions[].LoadBalancerName' --output text 2>/dev/null); do
+  if aws elb describe-tags --region "$AWS_REGION" --load-balancer-names "$lb" --query 'TagDescriptions[0].Tags[].Key' --output text | grep -q "kubernetes.io/cluster/$PROJECT"; then
+    log "deleting leftover load balancer $lb"; aws elb delete-load-balancer --region "$AWS_REGION" --load-balancer-name "$lb"
+  fi
+done
+sleep 30
+for sg in $(aws ec2 describe-security-groups --region "$AWS_REGION" --filters "Name=tag-key,Values=kubernetes.io/cluster/$PROJECT" "Name=group-name,Values=k8s-elb-*" --query 'SecurityGroups[].GroupId' --output text 2>/dev/null); do
+  log "deleting leftover security group $sg"; aws ec2 delete-security-group --region "$AWS_REGION" --group-id "$sg" || true
+done
 log "terraform destroy infra/live"
 OPIP="$(cat "$LOCAL/operator-ip" 2>/dev/null || echo 127.0.0.1)"
 (cd infra/live && terraform init -input=false >/dev/null && terraform destroy -input=false -auto-approve -var "operator_cidr=$OPIP/32")

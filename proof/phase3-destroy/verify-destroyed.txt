@@ -1,0 +1,16 @@
+== tagging API: resources tagged Project=eks-ci-runner-platform in ap-southeast-2
+stale index entry: arn:aws:ec2:ap-southeast-2:<account-id>:instance/i-0e43e2ee4d8ae6475 (terminated)
+stale index entry: arn:aws:ec2:ap-southeast-2:<account-id>:security-group-rule/sgr-0b4436d6b46a1b30a
+stale index entry: arn:aws:ec2:ap-southeast-2:<account-id>:security-group-rule/sgr-0369c8b712af766c1
+stale index entry: arn:aws:ec2:ap-southeast-2:<account-id>:volume/vol-081971f80bf8a33be
+stale index entry: arn:aws:ec2:ap-southeast-2:<account-id>:security-group-rule/sgr-03b<account-id>fe
+EKS clusters named eks-ci-runner-platform: 0
+EC2 instances tagged (not terminated): 0
+EBS volumes tagged: 0
+load balancers in the project VPC: 0
+ECR repositories eks-ci-runner-platform/*: 0
+S3 buckets eks-ci-runner-platform-*: 0
+VPCs tagged: 0
+NAT gateways in tagged VPCs: 0
+self-hosted runners on GitHub: 0
+RESULT: nothing billable remains

@@ -1,0 +1,69 @@
+== terraform outputs at deploy
+autoscaler_role_arn = arn:aws:iam::<account-id>:role/eks-ci-runner-platform-autoscaler
+cache_bucket = eks-ci-runner-platform-cache-<account-id>
+cluster_name = eks-ci-runner-platform
+ecr_repositories = {'ecrp-runner': '<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/eks-ci-runner-platform/ecrp-runner', 'sample-app': '<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/eks-ci-runner-platform/sample-app'}
+k3s_instance_id = i-0e43e2ee4d8ae6475
+k3s_private_ip = 10.60.8.127
+k3s_public_ip = 3.107.27.126
+runner_asg = eks-runners-ead146cc-5812-4459-b64d-c796c647de01
+runner_role_arn = arn:aws:iam::<account-id>:role/eks-ci-runner-platform-runner
+
+== terraform apply summary
+module.eks.aws_eks_node_group.system: Creation complete after 1m42s [id=eks-ci-runner-platform:system]
+Apply complete! Resources: 1 added, 0 changed, 1 destroyed.
+Apply complete! Resources: 0 added, 0 changed, 0 destroyed.
+
+== resources in the live plan (infra/live, 44 managed by Terraform)
+aws_ecr_repository.this["ecrp-runner"] 
+aws_ecr_repository.this["sample-app"] 
+aws_iam_role.autoscaler 
+aws_iam_role.runner 
+aws_iam_role_policy.autoscaler 
+aws_iam_role_policy.runner 
+aws_s3_bucket.cache 
+aws_s3_bucket_lifecycle_configuration.cache 
+aws_s3_bucket_public_access_block.cache 
+module.eks.aws_eks_cluster.this 1.35
+module.eks.aws_eks_node_group.system ['t3.large']
+module.eks.aws_iam_openid_connect_provider.this 
+module.eks.aws_iam_role.cluster 
+module.eks.aws_iam_role.node 
+module.eks.aws_iam_role_policy_attachment.cluster 
+module.eks.aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"] 
+module.eks.aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy"] 
+module.eks.aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy"] 
+module.k3s_host.aws_iam_instance_profile.this 
+module.k3s_host.aws_iam_role.this 
+module.k3s_host.aws_iam_role_policy.transfer 
+module.k3s_host.aws_iam_role_policy_attachment.ssm 
+module.k3s_host.aws_instance.this t3.small
+module.k3s_host.aws_security_group.this 
+module.k3s_host.aws_vpc_security_group_egress_rule.all 
+module.k3s_host.aws_vpc_security_group_ingress_rule.api 
+module.k3s_host.aws_vpc_security_group_ingress_rule.app["<operator-ip>/32"] 
+module.runner_pool.aws_autoscaling_group_tag.template["Ephemeral"] 
+module.runner_pool.aws_autoscaling_group_tag.template["ManagedBy"] 
+module.runner_pool.aws_autoscaling_group_tag.template["Owner"] 
+module.runner_pool.aws_autoscaling_group_tag.template["Project"] 
+module.runner_pool.aws_autoscaling_group_tag.template["k8s.io/cluster-autoscaler/eks-ci-runner-platform"] 
+module.runner_pool.aws_autoscaling_group_tag.template["k8s.io/cluster-autoscaler/enabled"] 
+module.runner_pool.aws_autoscaling_group_tag.template["k8s.io/cluster-autoscaler/node-template/label/role"] 
+module.runner_pool.aws_autoscaling_group_tag.template["k8s.io/cluster-autoscaler/node-template/resources/memory"] 
+module.runner_pool.aws_autoscaling_group_tag.template["k8s.io/cluster-autoscaler/node-template/taint/runners"] 
+module.runner_pool.aws_eks_node_group.runners ['t3.large']
+module.vpc.aws_internet_gateway.this 
+module.vpc.aws_route_table.public 
+module.vpc.aws_route_table_association.public[0] 
+module.vpc.aws_route_table_association.public[1] 
+module.vpc.aws_subnet.public[0] 
+module.vpc.aws_subnet.public[1] 
+module.vpc.aws_vpc.this 
+
+== nodes and pods at the end of the window
+$ kubectl get nodes -L role
+NAME                                              STATUS   ROLES    AGE   VERSION                ROLE     INSTANCE-TYPE
+ip-10-60-12-75.ap-southeast-2.compute.internal    Ready    <none>   90m   v1.35.11-eks-609cc31   system   t3.large
+ip-10-60-25-206.ap-southeast-2.compute.internal   Ready    <none>   90m   v1.35.11-eks-609cc31   system   t3.large
+
+$ kubectl -n argocd get applications

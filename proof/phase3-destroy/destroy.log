@@ -1,0 +1,1948 @@
+[11:22:15] deregister the runner scale set (no runner stays registered on GitHub)
+release "eks-ephemeral" uninstalled
+release "arc" uninstalled
+[11:22:38] delete Argo CD applications and LoadBalancer services
+applicationset.argoproj.io "sample-app" deleted from argocd namespace
+application.argoproj.io "root" deleted from argocd namespace
+application.argoproj.io "sample-app-eks" deleted from argocd namespace
+application.argoproj.io "sample-app-k3s-onprem" deleted from argocd namespace
+service "artifactory-internal" deleted from artifactory namespace
+service "sample-app" deleted from sample-app namespace
+release "cluster-autoscaler" uninstalled
+[11:23:47] empty s3://eks-ci-runner-platform-cache-<account-id>
+[11:23:49] terraform destroy infra/live
+module.k3s_host.data.aws_iam_policy_document.assume: Reading...
+data.aws_caller_identity.current: Reading...
+module.k3s_host.data.aws_ssm_parameter.ubuntu: Reading...
+data.aws_availability_zones.available: Reading...
+module.eks.data.aws_iam_policy_document.node_assume: Reading...
+module.eks.data.aws_iam_policy_document.cluster_assume: Reading...
+aws_ecr_repository.this["ecrp-runner"]: Refreshing state... [id=eks-ci-runner-platform/ecrp-runner]
+module.vpc.aws_vpc.this: Refreshing state... [id=vpc-0e53fd70d19c7bc30]
+module.k3s_host.data.aws_iam_policy_document.assume: Read complete after 0s [id=2851119427]
+module.eks.data.aws_iam_policy_document.cluster_assume: Read complete after 0s [id=3552664922]
+module.eks.data.aws_iam_policy_document.node_assume: Read complete after 0s [id=2851119427]
+aws_ecr_repository.this["sample-app"]: Refreshing state... [id=eks-ci-runner-platform/sample-app]
+module.eks.aws_iam_role.cluster: Refreshing state... [id=eks-ci-runner-platform-cluster]
+module.eks.aws_iam_role.node: Refreshing state... [id=eks-ci-runner-platform-node]
+module.k3s_host.aws_iam_role.this: Refreshing state... [id=eks-ci-runner-platform-k3s-role]
+data.aws_caller_identity.current: Read complete after 0s [id=<account-id>]
+aws_s3_bucket.cache: Refreshing state... [id=eks-ci-runner-platform-cache-<account-id>]
+module.k3s_host.data.aws_ssm_parameter.ubuntu: Read complete after 1s [id=/aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id]
+data.aws_availability_zones.available: Read complete after 1s [id=ap-southeast-2]
+module.eks.aws_iam_role_policy_attachment.cluster: Refreshing state... [id=eks-ci-runner-platform-cluster/arn:aws:iam::aws:policy/AmazonEKSClusterPolicy]
+module.eks.aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"]: Refreshing state... [id=eks-ci-runner-platform-node/arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly]
+module.eks.aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy"]: Refreshing state... [id=eks-ci-runner-platform-node/arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy]
+module.eks.aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy"]: Refreshing state... [id=eks-ci-runner-platform-node/arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy]
+module.k3s_host.aws_iam_role_policy_attachment.ssm: Refreshing state... [id=eks-ci-runner-platform-k3s-role/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore]
+module.k3s_host.aws_iam_instance_profile.this: Refreshing state... [id=eks-ci-runner-platform-k3s-profile]
+module.vpc.aws_internet_gateway.this: Refreshing state... [id=igw-0adcecca749450585]
+module.vpc.aws_subnet.public[1]: Refreshing state... [id=subnet-06f446462fa27ff48]
+module.vpc.aws_subnet.public[0]: Refreshing state... [id=subnet-0edf3d59028c49c3f]
+module.k3s_host.aws_security_group.this: Refreshing state... [id=sg-0d57b5d126cb4afea]
+module.vpc.aws_route_table.public: Refreshing state... [id=rtb-0fa23c205a9e98c26]
+module.eks.aws_eks_cluster.this: Refreshing state... [id=eks-ci-runner-platform]
+module.k3s_host.aws_vpc_security_group_egress_rule.all: Refreshing state... [id=sgr-0369c8b712af766c1]
+module.k3s_host.aws_vpc_security_group_ingress_rule.api: Refreshing state... [id=sgr-0b4436d6b46a1b30a]
+module.k3s_host.aws_vpc_security_group_ingress_rule.app["<operator-ip>/32"]: Refreshing state... [id=sgr-03b<account-id>fe]
+module.k3s_host.aws_instance.this: Refreshing state... [id=i-0e43e2ee4d8ae6475]
+module.vpc.aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-0363a0a5657a4098d]
+module.vpc.aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-0d1a20d975e62ac06]
+module.eks.aws_iam_openid_connect_provider.this: Refreshing state... [id=arn:aws:iam::<account-id>:oidc-provider/oidc.eks.ap-southeast-2.amazonaws.com/id/5E1C22B51184BD484585BD711AF14CEB]
+data.aws_iam_policy_document.autoscaler: Reading...
+module.eks.aws_eks_node_group.system: Refreshing state... [id=eks-ci-runner-platform:system]
+module.runner_pool.aws_eks_node_group.runners: Refreshing state... [id=eks-ci-runner-platform:runners]
+data.aws_iam_policy_document.autoscaler: Read complete after 0s [id=461343324]
+data.aws_iam_policy_document.irsa["autoscaler"]: Reading...
+data.aws_iam_policy_document.irsa["runner"]: Reading...
+data.aws_iam_policy_document.irsa["autoscaler"]: Read complete after 0s [id=2838552820]
+data.aws_iam_policy_document.irsa["runner"]: Read complete after 0s [id=3346036190]
+aws_iam_role.runner: Refreshing state... [id=eks-ci-runner-platform-runner]
+aws_iam_role.autoscaler: Refreshing state... [id=eks-ci-runner-platform-autoscaler]
+module.runner_pool.aws_autoscaling_group_tag.template["Project"]: Refreshing state... [id=eks-runners-ead146cc-5812-4459-b64d-c796c647de01,Project]
+module.runner_pool.aws_autoscaling_group_tag.template["k8s.io/cluster-autoscaler/node-template/label/role"]: Refreshing state... [id=eks-runners-ead146cc-5812-4459-b64d-c796c647de01,k8s.io/cluster-autoscaler/node-template/label/role]
+module.runner_pool.aws_autoscaling_group_tag.template["Owner"]: Refreshing state... [id=eks-runners-ead146cc-5812-4459-b64d-c796c647de01,Owner]
+module.runner_pool.aws_autoscaling_group_tag.template["Ephemeral"]: Refreshing state... [id=eks-runners-ead146cc-5812-4459-b64d-c796c647de01,Ephemeral]
+module.runner_pool.aws_autoscaling_group_tag.template["k8s.io/cluster-autoscaler/node-template/resources/memory"]: Refreshing state... [id=eks-runners-ead146cc-5812-4459-b64d-c796c647de01,k8s.io/cluster-autoscaler/node-template/resources/memory]
+module.runner_pool.aws_autoscaling_group_tag.template["ManagedBy"]: Refreshing state... [id=eks-runners-ead146cc-5812-4459-b64d-c796c647de01,ManagedBy]
+module.runner_pool.aws_autoscaling_group_tag.template["k8s.io/cluster-autoscaler/eks-ci-runner-platform"]: Refreshing state... [id=eks-runners-ead146cc-5812-4459-b64d-c796c647de01,k8s.io/cluster-autoscaler/eks-ci-runner-platform]
+module.runner_pool.aws_autoscaling_group_tag.template["k8s.io/cluster-autoscaler/enabled"]: Refreshing state... [id=eks-runners-ead146cc-5812-4459-b64d-c796c647de01,k8s.io/cluster-autoscaler/enabled]
+module.runner_pool.aws_autoscaling_group_tag.template["k8s.io/cluster-autoscaler/node-template/taint/runners"]: Refreshing state... [id=eks-runners-ead146cc-5812-4459-b64d-c796c647de01,k8s.io/cluster-autoscaler/node-template/taint/runners]
+data.aws_iam_policy_document.runner: Reading...
+aws_s3_bucket_lifecycle_configuration.cache: Refreshing state... [id=eks-ci-runner-platform-cache-<account-id>]
+data.aws_iam_policy_document.runner: Read complete after 0s [id=3153231510]
+aws_s3_bucket_public_access_block.cache: Refreshing state... [id=eks-ci-runner-platform-cache-<account-id>]
+module.k3s_host.data.aws_iam_policy_document.transfer: Reading...
+module.k3s_host.data.aws_iam_policy_document.transfer: Read complete after 0s [id=3651045445]
+module.k3s_host.aws_iam_role_policy.transfer: Refreshing state... [id=eks-ci-runner-platform-k3s-role:ansible-ssm-transfer]
+aws_iam_role_policy.runner: Refreshing state... [id=eks-ci-runner-platform-runner:ci-runner]
+aws_iam_role_policy.autoscaler: Refreshing state... [id=eks-ci-runner-platform-autoscaler:cluster-autoscaler]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_ecr_repository.this["ecrp-runner"] will be destroyed
+  - resource "aws_ecr_repository" "this" {
+      - arn                  = "arn:aws:ecr:ap-southeast-2:<account-id>:repository/eks-ci-runner-platform/ecrp-runner" -> null
+      - force_delete         = true -> null
+      - id                   = "eks-ci-runner-platform/ecrp-runner" -> null
+      - image_tag_mutability = "MUTABLE" -> null
+      - name                 = "eks-ci-runner-platform/ecrp-runner" -> null
+      - region               = "ap-southeast-2" -> null
+      - registry_id          = "<account-id>" -> null
+      - repository_url       = "<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/eks-ci-runner-platform/ecrp-runner" -> null
+      - tags                 = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "eks-ci-runner-platform"
+        } -> null
+      - tags_all             = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "eks-ci-runner-platform"
+        } -> null
+
+      - encryption_configuration {
+          - encryption_type = "AES256" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - image_scanning_configuration {
+          - scan_on_push = true -> null
+        }
+    }
+
+  # aws_ecr_repository.this["sample-app"] will be destroyed
+  - resource "aws_ecr_repository" "this" {
+      - arn                  = "arn:aws:ecr:ap-southeast-2:<account-id>:repository/eks-ci-runner-platform/sample-app" -> null
+      - force_delete         = true -> null
+      - id                   = "eks-ci-runner-platform/sample-app" -> null
+      - image_tag_mutability = "MUTABLE" -> null
+      - name                 = "eks-ci-runner-platform/sample-app" -> null
+      - region               = "ap-southeast-2" -> null
+      - registry_id          = "<account-id>" -> null
+      - repository_url       = "<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/eks-ci-runner-platform/sample-app" -> null
+      - tags                 = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "eks-ci-runner-platform"
+        } -> null
+      - tags_all             = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "eks-ci-runner-platform"
+        } -> null
+
+      - encryption_configuration {
+          - encryption_type = "AES256" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - image_scanning_configuration {
+          - scan_on_push = true -> null
+        }
+    }
+
+  # aws_iam_role.autoscaler will be destroyed
+  - resource "aws_iam_role" "autoscaler" {
+      - arn                   = "arn:aws:iam::<account-id>:role/eks-ci-runner-platform-autoscaler" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRoleWithWebIdentity"
+                      - Condition = {
+                          - StringEquals = {
+                              - "oidc.eks.ap-southeast-2.amazonaws.com/id/5E1C22B51184BD484585BD711AF14CEB:aud" = "sts.amazonaws.com"
+                              - "oidc.eks.ap-southeast-2.amazonaws.com/id/5E1C22B51184BD484585BD711AF14CEB:sub" = "system:serviceaccount:kube-system:cluster-autoscaler"
+                            }
+                        }
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Federated = "arn:aws:iam::<account-id>:oidc-provider/oidc.eks.ap-southeast-2.amazonaws.com/id/5E1C22B51184BD484585BD711AF14CEB"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-12-19T09:18:46Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "eks-ci-runner-platform-autoscaler" -> null
+      - managed_policy_arns   = [] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "eks-ci-runner-platform-autoscaler" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "eks-ci-runner-platform"
+        } -> null
+      - unique_id             = "AROAV2ONOHGTU3VHRCMYF" -> null
+        # (3 unchanged attributes hidden)
+
+      - inline_policy {
+          - name   = "cluster-autoscaler" -> null
+          - policy = jsonencode(
+                {
+                  - Statement = [
+                      - {
+                          - Action   = [
+                              - "eks:DescribeNodegroup",
+                              - "ec2:GetInstanceTypesFromInstanceRequirements",
+                              - "ec2:DescribeLaunchTemplateVersions",
+                              - "ec2:DescribeInstanceTypes",
+                              - "ec2:DescribeImages",
+                              - "autoscaling:DescribeTags",
+                              - "autoscaling:DescribeScalingActivities",
+                              - "autoscaling:DescribeLaunchConfigurations",
+                              - "autoscaling:DescribeAutoScalingInstances",
+                              - "autoscaling:DescribeAutoScalingGroups",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "*"
+                        },
+                      - {
+                          - Action    = [
+                              - "autoscaling:TerminateInstanceInAutoScalingGroup",
+                              - "autoscaling:SetDesiredCapacity",
+                            ]
+                          - Condition = {
+                              - StringEquals = {
+                                  - "aws:ResourceTag/k8s.io/cluster-autoscaler/eks-ci-runner-platform" = "owned"
+                                }
+                            }
+                          - Effect    = "Allow"
+                          - Resource  = "*"
+                        },
+                    ]
+                  - Version   = "2012-10-17"
+                }
+            ) -> null
+        }
+    }
+
+  # aws_iam_role.runner will be destroyed
+  - resource "aws_iam_role" "runner" {
+      - arn                   = "arn:aws:iam::<account-id>:role/eks-ci-runner-platform-runner" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRoleWithWebIdentity"
+                      - Condition = {
+                          - StringEquals = {
+                              - "oidc.eks.ap-southeast-2.amazonaws.com/id/5E1C22B51184BD484585BD711AF14CEB:aud" = "sts.amazonaws.com"
+                              - "oidc.eks.ap-southeast-2.amazonaws.com/id/5E1C22B51184BD484585BD711AF14CEB:sub" = "system:serviceaccount:arc-runners:ci-runner"
+                            }
+                        }
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Federated = "arn:aws:iam::<account-id>:oidc-provider/oidc.eks.ap-southeast-2.amazonaws.com/id/5E1C22B51184BD484585BD711AF14CEB"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-12-19T09:18:47Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "eks-ci-runner-platform-runner" -> null
+      - managed_policy_arns   = [] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "eks-ci-runner-platform-runner" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "eks-ci-runner-platform"
+        } -> null
+      - unique_id             = "AROAV2ONOHGTT7RZLFJFT" -> null
+        # (3 unchanged attributes hidden)
+
+      - inline_policy {
+          - name   = "ci-runner" -> null
+          - policy = jsonencode(
+                {
+                  - Statement = [
+                      - {
+                          - Action   = "ecr:GetAuthorizationToken"
+                          - Effect   = "Allow"
+                          - Resource = "*"
+                        },
+                      - {
+                          - Action   = [
+                              - "ecr:UploadLayerPart",
+                              - "ecr:PutImage",
+                              - "ecr:InitiateLayerUpload",
+                              - "ecr:GetDownloadUrlForLayer",
+                              - "ecr:DescribeImages",
+                              - "ecr:CompleteLayerUpload",
+                              - "ecr:BatchGetImage",
+                              - "ecr:BatchCheckLayerAvailability",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = [
+                              - "arn:aws:ecr:ap-southeast-2:<account-id>:repository/eks-ci-runner-platform/sample-app",
+                              - "arn:aws:ecr:ap-southeast-2:<account-id>:repository/eks-ci-runner-platform/ecrp-runner",
+                            ]
+                        },
+                      - {
+                          - Action   = [
+                              - "s3:PutObject",
+                              - "s3:ListBucket",
+                              - "s3:GetObject",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = [
+                              - "arn:aws:s3:::eks-ci-runner-platform-cache-<account-id>/*",
+                              - "arn:aws:s3:::eks-ci-runner-platform-cache-<account-id>",
+                            ]
+                        },
+                    ]
+                  - Version   = "2012-10-17"
+                }
+            ) -> null
+        }
+    }
+
+  # aws_iam_role_policy.autoscaler will be destroyed
+  - resource "aws_iam_role_policy" "autoscaler" {
+      - id          = "eks-ci-runner-platform-autoscaler:cluster-autoscaler" -> null
+      - name        = "cluster-autoscaler" -> null
+      - policy      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = [
+                          - "eks:DescribeNodegroup",
+                          - "ec2:GetInstanceTypesFromInstanceRequirements",
+                          - "ec2:DescribeLaunchTemplateVersions",
+                          - "ec2:DescribeInstanceTypes",
+                          - "ec2:DescribeImages",
+                          - "autoscaling:DescribeTags",
+                          - "autoscaling:DescribeScalingActivities",
+                          - "autoscaling:DescribeLaunchConfigurations",
+                          - "autoscaling:DescribeAutoScalingInstances",
+                          - "autoscaling:DescribeAutoScalingGroups",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "*"
+                    },
+                  - {
+                      - Action    = [
+                          - "autoscaling:TerminateInstanceInAutoScalingGroup",
+                          - "autoscaling:SetDesiredCapacity",
+                        ]
+                      - Condition = {
+                          - StringEquals = {
+                              - "aws:ResourceTag/k8s.io/cluster-autoscaler/eks-ci-runner-platform" = "owned"
+                            }
+                        }
+                      - Effect    = "Allow"
+                      - Resource  = "*"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - role        = "eks-ci-runner-platform-autoscaler" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_iam_role_policy.runner will be destroyed
+  - resource "aws_iam_role_policy" "runner" {
+      - id          = "eks-ci-runner-platform-runner:ci-runner" -> null
+      - name        = "ci-runner" -> null
+      - policy      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = "ecr:GetAuthorizationToken"
+                      - Effect   = "Allow"
+                      - Resource = "*"
+                    },
+                  - {
+                      - Action   = [
+                          - "ecr:UploadLayerPart",
+                          - "ecr:PutImage",
+                          - "ecr:InitiateLayerUpload",
+                          - "ecr:GetDownloadUrlForLayer",
+                          - "ecr:DescribeImages",
+                          - "ecr:CompleteLayerUpload",
+                          - "ecr:BatchGetImage",
+                          - "ecr:BatchCheckLayerAvailability",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = [
+                          - "arn:aws:ecr:ap-southeast-2:<account-id>:repository/eks-ci-runner-platform/sample-app",
+                          - "arn:aws:ecr:ap-southeast-2:<account-id>:repository/eks-ci-runner-platform/ecrp-runner",
+                        ]
+                    },
+                  - {
+                      - Action   = [
+                          - "s3:PutObject",
+                          - "s3:ListBucket",
+                          - "s3:GetObject",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = [
+                          - "arn:aws:s3:::eks-ci-runner-platform-cache-<account-id>/*",
+                          - "arn:aws:s3:::eks-ci-runner-platform-cache-<account-id>",
+                        ]
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - role        = "eks-ci-runner-platform-runner" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_s3_bucket.cache will be destroyed
+  - resource "aws_s3_bucket" "cache" {
+      - arn                         = "arn:aws:s3:::eks-ci-runner-platform-cache-<account-id>" -> null
+      - bucket                      = "eks-ci-runner-platform-cache-<account-id>" -> null
+      - bucket_domain_name          = "eks-ci-runner-platform-cache-<account-id>.s3.amazonaws.com" -> null
+      - bucket_namespace            = "global" -> null
+      - bucket_region               = "ap-southeast-2" -> null
+      - bucket_regional_domain_name = "eks-ci-runner-platform-cache-<account-id>.s3.ap-southeast-2.amazonaws.com" -> null
+      - force_destroy               = true -> null
+      - hosted_zone_id              = "Z1WCIGYICN2BYD" -> null
+      - id                          = "eks-ci-runner-platform-cache-<account-id>" -> null
+      - object_lock_enabled         = false -> null
+      - region                      = "ap-southeast-2" -> null
+      - request_payer               = "BucketOwner" -> null
+      - tags                        = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "eks-ci-runner-platform"
+        } -> null
+      - tags_all                    = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "eks-ci-runner-platform"
+        } -> null
+        # (3 unchanged attributes hidden)
+
+      - grant {
+          - id          = "976a2444ae947687fe05a9dcc7e5de1a5e03fa9ccf7a3a09cec8fd013cafc38e" -> null
+          - permissions = [
+              - "FULL_CONTROL",
+            ] -> null
+          - type        = "CanonicalUser" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - lifecycle_rule {
+          - abort_incomplete_multipart_upload_days = 0 -> null
+          - enabled                                = true -> null
+          - id                                     = "expire-cache" -> null
+          - tags                                   = {} -> null
+            # (1 unchanged attribute hidden)
+
+          - expiration {
+              - days                         = 1 -> null
+              - expired_object_delete_marker = false -> null
+                # (1 unchanged attribute hidden)
+            }
+        }
+
+      - server_side_encryption_configuration {
+          - rule {
+              - bucket_key_enabled = false -> null
+
+              - apply_server_side_encryption_by_default {
+                  - sse_algorithm     = "AES256" -> null
+                    # (1 unchanged attribute hidden)
+                }
+            }
+        }
+
+      - versioning {
+          - enabled    = false -> null
+          - mfa_delete = false -> null
+        }
+    }
+
+  # aws_s3_bucket_lifecycle_configuration.cache will be destroyed
+  - resource "aws_s3_bucket_lifecycle_configuration" "cache" {
+      - bucket                                 = "eks-ci-runner-platform-cache-<account-id>" -> null
+      - id                                     = "eks-ci-runner-platform-cache-<account-id>" -> null
+      - region                                 = "ap-southeast-2" -> null
+      - transition_default_minimum_object_size = "all_storage_classes_128K" -> null
+        # (1 unchanged attribute hidden)
+
+      - rule {
+          - id     = "expire-cache" -> null
+          - status = "Enabled" -> null
+            # (1 unchanged attribute hidden)
+
+          - expiration {
+              - days                         = 1 -> null
+              - expired_object_delete_marker = false -> null
+            }
+
+          - filter {
+                # (1 unchanged attribute hidden)
+            }
+        }
+    }
+
+  # aws_s3_bucket_public_access_block.cache will be destroyed
+  - resource "aws_s3_bucket_public_access_block" "cache" {
+      - block_public_acls       = true -> null
+      - block_public_policy     = true -> null
+      - bucket                  = "eks-ci-runner-platform-cache-<account-id>" -> null
+      - id                      = "eks-ci-runner-platform-cache-<account-id>" -> null
+      - ignore_public_acls      = true -> null
+      - region                  = "ap-southeast-2" -> null
+      - restrict_public_buckets = true -> null
+    }
+
+  # module.eks.aws_eks_cluster.this will be destroyed
+  - resource "aws_eks_cluster" "this" {
+      - arn                           = "arn:aws:eks:ap-southeast-2:<account-id>:cluster/eks-ci-runner-platform" -> null
+      - bootstrap_self_managed_addons = true -> null
+      - certificate_authority         = [
+          - {
+              - data = "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURNVENDQWhtZ0F3SUJBZ0lRT3RSUUFXdVpHWXJ4Z3BpeElLYklTREFOQmdrcWhraUc5dzBCQVFzRkFEQW4KTVJBd0RnWURWUVFLRXdkQlYxTWdSVXRUTVJNd0VRWURWUVFERXdwcmRXSmxjbTVsZEdWek1CNFhEVEkyTVRJeApPVEE1TVRBeU5Wb1hEVE14TVRJeE9EQTVNVEF5TlZvd0p6RVFNQTRHQTFVRUNoTUhRVmRUSUVWTFV6RVRNQkVHCkExVUVBeE1LYTNWaVpYSnVaWFJsY3pDQ0FTSXdEUVlKS29aSWh2Y05BUUVCQlFBRGdnRVBBRENDQVFvQ2dnRUIKQU9ZckZSVE9Cc2o0c1M2Z0pHZkZHanZGalJLUFRrOHR4SUNUeU4xSWFtSFFRaTltMjJQVVJaeS9vT0hvYnRxZQpEVFBjN3BCNnJUTmVkN0UzNFhnbGduQkJKUURyTkpDMjBRSHVaeHRBM3dyekFRQ2tzdVdWaTN4bkZFSy9VYkIrCkUvUjVFK0NuZ3JORnZ4UXRJMnJQUkk1MHNoNUlWOHZzeDMzTlVSNmU4UEEzUC9oODkzOW5lMU1JWE1EZ2NZd0cKWVRtdjdsWS9NVWpYQlZJUFIvTjFSaHVnYjlSckloelV5eHEvNzUvZlF3MTIvRjlGQy9reXNRdUdOR21tVW5EWQp6UXV1Y21CNmVvamZndVc2aVJsNy9GRWdCNG5KNHF4cVpMeEhQSFR2S3R5UnVaUjJTdVhxYUVEUWxEMzEwV0lrCjZ3dkRDUXRRS284K0duRDdoa01XTkprQ0F3RUFBYU5aTUZjd0RnWURWUjBQQVFIL0JBUURBZ0trTUE4R0ExVWQKRXdFQi93UUZNQU1CQWY4d0hRWURWUjBPQkJZRUZFZ1JBelU2Y2dCdW1kcWphdlVVOVExem85MVZNQlVHQTFVZApFUVFPTUF5Q0NtdDFZbVZ5Ym1WMFpYTXdEUVlKS29aSWh2Y05BUUVMQlFBRGdnRUJBTS9vQUxhVDFXS0hDZUQ3CkptN2VmOWpYVWRRZE4vNWVQZjdOSFIzeHVxNDJGVXdjdU84WS9MOG5kQzZkaVlReitvb3p4SzZlbWVYek5QWVoKbERYTXJSVkZUSEt4VzBFUGVpelBmOXJ1V1hoRWZCaXdDdUpwMTVhUGlqOFVXbUREZ2RZNXlMNzZVMGt3R3lydgp4c1g2VDIwd3dTZkxpNEcrRldaajBtYWgvNUFtbUZGcnJxZEpFVnhoZFlIckVCOVVrZ3dGbXptbXljZmdGV1Q0CkJFeGxGbkpLbE02bTVsZStLZGdkSGM1NGNFd0l3bTM4MWJ2cnVBWStMdXFndTlkOGtQZThnUWlwN0JjVW5wcWcKaUgxY1N3OUl2b0FJYW5sWDlQTFlEMmNZdm5IeVNES2xhQWk3dUhhQlFJRkU2S1JTd2ppOW9yL3FVa1JPOFZubwpvNm5QdkdJPQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg=="
+            },
+        ] -> null
+      - created_at                    = "2026-12-19T09:10:19Z" -> null
+      - deletion_protection           = false -> null
+      - enabled_cluster_log_types     = [] -> null
+      - endpoint                      = "https://5E1C22B51184BD484585BD711AF14CEB.gr7.ap-southeast-2.eks.amazonaws.com" -> null
+      - id                            = "eks-ci-runner-platform" -> null
+      - identity                      = [
+          - {
+              - oidc = [
+                  - {
+                      - issuer = "https://oidc.eks.ap-southeast-2.amazonaws.com/id/5E1C22B51184BD484585BD711AF14CEB"
+                    },
+                ]
+            },
+        ] -> null
+      - name                          = "eks-ci-runner-platform" -> null
+      - platform_version              = "eks.29" -> null
+      - region                        = "ap-southeast-2" -> null
+      - role_arn                      = "arn:aws:iam::<account-id>:role/eks-ci-runner-platform-cluster" -> null
+      - status                        = "ACTIVE" -> null
+      - tags                          = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "eks-ci-runner-platform"
+        } -> null
+      - tags_all                      = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "eks-ci-runner-platform"
+        } -> null
+      - version                       = "1.35" -> null
+
+      - access_config {
+          - authentication_mode                         = "API" -> null
+          - bootstrap_cluster_creator_admin_permissions = true -> null
+        }
+
+      - compute_config {
+          - enabled       = false -> null
+          - node_pools    = [] -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - control_plane_scaling_config {
+          - tier = "standard" -> null
+        }
+
+      - kube_api_server_config {
+          - event_ttl = "60m" -> null
+
+          - service_node_port_range {
+              - max_port = 32767 -> null
+              - min_port = 30000 -> null
+            }
+        }
+
+      - kube_controller_manager_config {
+          - horizontal_pod_autoscaler_controller_config {
+              - horizontal_pod_autoscaler_sync_period = "15s" -> null
+            }
+          - pod_gc_controller_config {
+              - terminated_pod_gc_threshold = 12500 -> null
+            }
+        }
+
+      - kube_scheduler_config {
+          - node_resources_fit {
+              - scoring_strategy {
+                  - type = "LeastAllocated" -> null
+
+                  - resource {
+                      - name   = "cpu" -> null
+                      - weight = 1 -> null
+                    }
+                  - resource {
+                      - name   = "memory" -> null
+                      - weight = 1 -> null
+                    }
+                }
+            }
+        }
+
+      - kubernetes_network_config {
+          - ip_family         = "ipv4" -> null
+          - service_ipv4_cidr = "172.20.0.0/16" -> null
+            # (1 unchanged attribute hidden)
+
+          - elastic_load_balancing {
+              - enabled = false -> null
+            }
+        }
+
+      - storage_config {
+          - block_storage {
+              - enabled = false -> null
+            }
+        }
+
+      - upgrade_policy {
+          - support_type = "EXTENDED" -> null
+        }
+
+      - vpc_config {
+          - cluster_security_group_id = "sg-00a8accb03aefc36f" -> null
+          - control_plane_egress_mode = "AWS_MANAGED" -> null
+          - endpoint_private_access   = true -> null
+          - endpoint_public_access    = true -> null
+          - public_access_cidrs       = [
+              - "<operator-ip>/32",
+            ] -> null
+          - security_group_ids        = [] -> null
+          - subnet_ids                = [
+              - "subnet-06f446462fa27ff48",
+              - "subnet-0edf3d59028c49c3f",
+            ] -> null
+          - vpc_id                    = "vpc-0e53fd70d19c7bc30" -> null
+        }
+    }
+
+  # module.eks.aws_eks_node_group.system will be destroyed
+  - resource "aws_eks_node_group" "system" {
+      - ami_type               = "AL2023_x86_64_STANDARD" -> null
+      - arn                    = "arn:aws:eks:ap-southeast-2:<account-id>:nodegroup/eks-ci-runner-platform/system/dcd146da-94fe-49b4-7181-bf4217b05bab" -> null
+      - capacity_type          = "ON_DEMAND" -> null
+      - cluster_name           = "eks-ci-runner-platform" -> null
+      - disk_size              = 20 -> null
+      - id                     = "eks-ci-runner-platform:system" -> null
+      - instance_types         = [
+          - "t3.large",
+        ] -> null
+      - labels                 = {
+          - "role" = "system"
+        } -> null
+      - node_group_name        = "system" -> null
+      - node_role_arn          = "arn:aws:iam::<account-id>:role/eks-ci-runner-platform-node" -> null
+      - region                 = "ap-southeast-2" -> null
+      - release_version        = "1.35.11-20261216" -> null
+      - resources              = [
+          - {
+              - autoscaling_groups              = [
+                  - {
+                      - name = "eks-system-dcd146da-94fe-49b4-7181-bf4217b05bab"
+                    },
+                ]
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - status                 = "ACTIVE" -> null
+      - subnet_ids             = [
+          - "subnet-06f446462fa27ff48",
+          - "subnet-0edf3d59028c49c3f",
+        ] -> null
+      - tags                   = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "eks-ci-runner-platform"
+        } -> null
+      - tags_all               = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "eks-ci-runner-platform"
+        } -> null
+      - version                = "1.35" -> null
+        # (1 unchanged attribute hidden)
+
+      - scaling_config {
+          - desired_size = 2 -> null
+          - max_size     = 2 -> null
+          - min_size     = 2 -> null
+        }
+
+      - update_config {
+          - max_unavailable            = 1 -> null
+          - max_unavailable_percentage = 0 -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # module.eks.aws_iam_openid_connect_provider.this will be destroyed
+  - resource "aws_iam_openid_connect_provider" "this" {
+      - arn             = "arn:aws:iam::<account-id>:oidc-provider/oidc.eks.ap-southeast-2.amazonaws.com/id/5E1C22B51184BD484585BD711AF14CEB" -> null
+      - client_id_list  = [
+          - "sts.amazonaws.com",
+        ] -> null
+      - id              = "arn:aws:iam::<account-id>:oidc-provider/oidc.eks.ap-southeast-2.amazonaws.com/id/5E1C22B51184BD484585BD711AF14CEB" -> null
+      - tags            = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "eks-ci-runner-platform"
+        } -> null
+      - tags_all        = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "eks-ci-runner-platform"
+        } -> null
+      - thumbprint_list = [
+          - "06b25927c42a721631c1efd9431e648fa62e1e39",
+        ] -> null
+      - url             = "oidc.eks.ap-southeast-2.amazonaws.com/id/5E1C22B51184BD484585BD711AF14CEB" -> null
+    }
+
+  # module.eks.aws_iam_role.cluster will be destroyed
+  - resource "aws_iam_role" "cluster" {
+      - arn                   = "arn:aws:iam::<account-id>:role/eks-ci-runner-platform-cluster" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "eks.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-12-19T09:09:59Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "eks-ci-runner-platform-cluster" -> null
+      - managed_policy_arns   = [
+          - "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy",
+        ] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "eks-ci-runner-platform-cluster" -> null
+      - path                  = "/" -> null
+      - tags                  = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "eks-ci-runner-platform"
+        } -> null
+      - tags_all              = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "eks-ci-runner-platform"
+        } -> null
+      - unique_id             = "AROAV2ONOHGT7N2MVZRK4" -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # module.eks.aws_iam_role.node will be destroyed
+  - resource "aws_iam_role" "node" {
+      - arn                   = "arn:aws:iam::<account-id>:role/eks-ci-runner-platform-node" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "ec2.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-12-19T09:09:59Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "eks-ci-runner-platform-node" -> null
+      - managed_policy_arns   = [
+          - "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly",
+          - "arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy",
+          - "arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy",
+        ] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "eks-ci-runner-platform-node" -> null
+      - path                  = "/" -> null
+      - tags                  = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "eks-ci-runner-platform"
+        } -> null
+      - tags_all              = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "eks-ci-runner-platform"
+        } -> null
+      - unique_id             = "AROAV2ONOHGT256C33RMQ" -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # module.eks.aws_iam_role_policy_attachment.cluster will be destroyed
+  - resource "aws_iam_role_policy_attachment" "cluster" {
+      - id         = "eks-ci-runner-platform-cluster/arn:aws:iam::aws:policy/AmazonEKSClusterPolicy" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy" -> null
+      - role       = "eks-ci-runner-platform-cluster" -> null
+    }
+
+  # module.eks.aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"] will be destroyed
+  - resource "aws_iam_role_policy_attachment" "node" {
+      - id         = "eks-ci-runner-platform-node/arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly" -> null
+      - role       = "eks-ci-runner-platform-node" -> null
+    }
+
+  # module.eks.aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy"] will be destroyed
+  - resource "aws_iam_role_policy_attachment" "node" {
+      - id         = "eks-ci-runner-platform-node/arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy" -> null
+      - role       = "eks-ci-runner-platform-node" -> null
+    }
+
+  # module.eks.aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy"] will be destroyed
+  - resource "aws_iam_role_policy_attachment" "node" {
+      - id         = "eks-ci-runner-platform-node/arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy" -> null
+      - role       = "eks-ci-runner-platform-node" -> null
+    }
+
+  # module.k3s_host.aws_iam_instance_profile.this will be destroyed
+  - resource "aws_iam_instance_profile" "this" {
+      - arn         = "arn:aws:iam::<account-id>:instance-profile/eks-ci-runner-platform-k3s-profile" -> null
+      - create_date = "2026-12-19T09:10:01Z" -> null
+      - id          = "eks-ci-runner-platform-k3s-profile" -> null
+      - name        = "eks-ci-runner-platform-k3s-profile" -> null
+      - path        = "/" -> null
+      - role        = "eks-ci-runner-platform-k3s-role" -> null
+      - tags        = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "eks-ci-runner-platform"
+        } -> null
+      - tags_all    = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "eks-ci-runner-platform"
+        } -> null
+      - unique_id   = "AIPAV2ONOHGT222MLO4R3" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.k3s_host.aws_iam_role.this will be destroyed
+  - resource "aws_iam_role" "this" {
+      - arn                   = "arn:aws:iam::<account-id>:role/eks-ci-runner-platform-k3s-role" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "ec2.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-12-19T09:09:59Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "eks-ci-runner-platform-k3s-role" -> null
+      - managed_policy_arns   = [
+          - "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore",
+        ] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "eks-ci-runner-platform-k3s-role" -> null
+      - path                  = "/" -> null
+      - tags                  = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "eks-ci-runner-platform"
+        } -> null
+      - tags_all              = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "eks-ci-runner-platform"
+        } -> null
+      - unique_id             = "AROAV2ONOHGTWSXM7SAQU" -> null
+        # (3 unchanged attributes hidden)
+
+      - inline_policy {
+          - name   = "ansible-ssm-transfer" -> null
+          - policy = jsonencode(
+                {
+                  - Statement = [
+                      - {
+                          - Action   = [
+                              - "s3:PutObject",
+                              - "s3:ListBucket",
+                              - "s3:GetObject",
+                              - "s3:DeleteObject",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = [
+                              - "arn:aws:s3:::eks-ci-runner-platform-cache-<account-id>/*",
+                              - "arn:aws:s3:::eks-ci-runner-platform-cache-<account-id>",
+                            ]
+                        },
+                    ]
+                  - Version   = "2012-10-17"
+                }
+            ) -> null
+        }
+    }
+
+  # module.k3s_host.aws_iam_role_policy.transfer will be destroyed
+  - resource "aws_iam_role_policy" "transfer" {
+      - id          = "eks-ci-runner-platform-k3s-role:ansible-ssm-transfer" -> null
+      - name        = "ansible-ssm-transfer" -> null
+      - policy      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = [
+                          - "s3:PutObject",
+                          - "s3:ListBucket",
+                          - "s3:GetObject",
+                          - "s3:DeleteObject",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = [
+                          - "arn:aws:s3:::eks-ci-runner-platform-cache-<account-id>/*",
+                          - "arn:aws:s3:::eks-ci-runner-platform-cache-<account-id>",
+                        ]
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - role        = "eks-ci-runner-platform-k3s-role" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.k3s_host.aws_iam_role_policy_attachment.ssm will be destroyed
+  - resource "aws_iam_role_policy_attachment" "ssm" {
+      - id         = "eks-ci-runner-platform-k3s-role/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore" -> null
+      - role       = "eks-ci-runner-platform-k3s-role" -> null
+    }
+
+  # module.k3s_host.aws_instance.this will be destroyed
+  - resource "aws_instance" "this" {
+      - ami                                  = (sensitive value) -> null
+      - arn                                  = "arn:aws:ec2:ap-southeast-2:<account-id>:instance/i-0e43e2ee4d8ae6475" -> null
+      - associate_public_ip_address          = true -> null
+      - availability_zone                    = "ap-southeast-2a" -> null
+      - disable_api_stop                     = false -> null
+      - disable_api_termination              = false -> null
+      - ebs_optimized                        = false -> null
+      - force_destroy                        = false -> null
+      - get_password_data                    = false -> null
+      - hibernation                          = false -> null
+      - iam_instance_profile                 = "eks-ci-runner-platform-k3s-profile" -> null
+      - id                                   = "i-0e43e2ee4d8ae6475" -> null
+      - instance_initiated_shutdown_behavior = "stop" -> null
+      - instance_state                       = "running" -> null
+      - instance_type                        = "t3.small" -> null
+      - ipv6_address_count                   = 0 -> null
+      - ipv6_addresses                       = [] -> null
+      - monitoring                           = false -> null
+      - placement_partition_number           = 0 -> null
+      - primary_network_interface_id         = "eni-05a71f5f2f3cd44c5" -> null
+      - private_dns                          = "ip-10-60-8-127.ap-southeast-2.compute.internal" -> null
+      - private_ip                           = "10.60.8.127" -> null
+      - public_dns                           = "ec2-3-107-27-126.ap-southeast-2.compute.amazonaws.com" -> null
+      - public_ip                            = "3.107.27.126" -> null
+      - region                               = "ap-southeast-2" -> null
+      - secondary_private_ips                = [] -> null
+      - security_groups                      = [] -> null
+      - source_dest_check                    = true -> null
+      - subnet_id                            = "subnet-0edf3d59028c49c3f" -> null
+      - tags                                 = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Name"      = "eks-ci-runner-platform-k3s"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "eks-ci-runner-platform"
+          - "Role"      = "k3s-onprem"
+        } -> null
+      - tags_all                             = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Name"      = "eks-ci-runner-platform-k3s"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "eks-ci-runner-platform"
+          - "Role"      = "k3s-onprem"
+        } -> null
+      - tenancy                              = "default" -> null
+      - user_data_replace_on_change          = false -> null
+      - vpc_security_group_ids               = [
+          - "sg-0d57b5d126cb4afea",
+        ] -> null
+        # (8 unchanged attributes hidden)
+
+      - capacity_reservation_specification {
+          - capacity_reservation_preference = "open" -> null
+        }
+
+      - cpu_options {
+          - core_count            = 1 -> null
+          - threads_per_core      = 2 -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - credit_specification {
+          - cpu_credits = "unlimited" -> null
+        }
+
+      - enclave_options {
+          - enabled = false -> null
+        }
+
+      - maintenance_options {
+          - auto_recovery = "default" -> null
+        }
+
+      - metadata_options {
+          - http_endpoint               = "enabled" -> null
+          - http_protocol_ipv6          = "disabled" -> null
+          - http_put_response_hop_limit = 2 -> null
+          - http_tokens                 = "required" -> null
+          - instance_metadata_tags      = "disabled" -> null
+        }
+
+      - primary_network_interface {
+          - delete_on_termination = true -> null
+          - network_interface_id  = "eni-05a71f5f2f3cd44c5" -> null
+        }
+
+      - private_dns_name_options {
+          - enable_resource_name_dns_a_record    = false -> null
+          - enable_resource_name_dns_aaaa_record = false -> null
+          - hostname_type                        = "ip-name" -> null
+        }
+
+      - root_block_device {
+          - delete_on_termination = true -> null
+          - device_name           = "/dev/sda1" -> null
+          - encrypted             = true -> null
+          - iops                  = 3000 -> null
+          - kms_key_id            = "arn:aws:kms:ap-southeast-2:<account-id>:key/8d38d972-aa40-41ef-b391-99f43e52e376" -> null
+          - tags                  = {
+              - "Ephemeral" = "true"
+              - "ManagedBy" = "terraform"
+              - "Owner"     = "alvieirvansyah"
+              - "Project"   = "eks-ci-runner-platform"
+            } -> null
+          - tags_all              = {
+              - "Ephemeral" = "true"
+              - "ManagedBy" = "terraform"
+              - "Owner"     = "alvieirvansyah"
+              - "Project"   = "eks-ci-runner-platform"
+            } -> null
+          - throughput            = 125 -> null
+          - volume_id             = "vol-081971f80bf8a33be" -> null
+          - volume_size           = 20 -> null
+          - volume_type           = "gp3" -> null
+        }
+    }
+
+  # module.k3s_host.aws_security_group.this will be destroyed
+  - resource "aws_security_group" "this" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:<account-id>:security-group/sg-0d57b5d126cb4afea" -> null
+      - description            = "k3s host: API from the VPC, app NodePort from the operator" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "outbound for packages, SSM and image pulls"
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+            },
+        ] -> null
+      - id                     = "sg-0d57b5d126cb4afea" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "10.60.0.0/16",
+                ]
+              - description      = "k3s API from inside the VPC (Argo CD on EKS)"
+              - from_port        = 6443
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 6443
+            },
+          - {
+              - cidr_blocks      = [
+                  - "<operator-ip>/32",
+                ]
+              - description      = "sample-app NodePort"
+              - from_port        = 30080
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 30080
+            },
+        ] -> null
+      - name                   = "eks-ci-runner-platform-k3s-sg" -> null
+      - owner_id               = "<account-id>" -> null
+      - region                 = "ap-southeast-2" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Name"      = "eks-ci-runner-platform-k3s-sg"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "eks-ci-runner-platform"
+        } -> null
+      - tags_all               = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Name"      = "eks-ci-runner-platform-k3s-sg"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "eks-ci-runner-platform"
+        } -> null
+      - vpc_id                 = "vpc-0e53fd70d19c7bc30" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.k3s_host.aws_vpc_security_group_egress_rule.all will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "all" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:<account-id>:security-group-rule/sgr-0369c8b712af766c1" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "outbound for packages, SSM and image pulls" -> null
+      - id                     = "sgr-0369c8b712af766c1" -> null
+      - ip_protocol            = "-1" -> null
+      - region                 = "ap-southeast-2" -> null
+      - security_group_id      = "sg-0d57b5d126cb4afea" -> null
+      - security_group_rule_id = "sgr-0369c8b712af766c1" -> null
+      - tags                   = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "eks-ci-runner-platform"
+        } -> null
+      - tags_all               = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "eks-ci-runner-platform"
+        } -> null
+    }
+
+  # module.k3s_host.aws_vpc_security_group_ingress_rule.api will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "api" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:<account-id>:security-group-rule/sgr-0b4436d6b46a1b30a" -> null
+      - cidr_ipv4              = "10.60.0.0/16" -> null
+      - description            = "k3s API from inside the VPC (Argo CD on EKS)" -> null
+      - from_port              = 6443 -> null
+      - id                     = "sgr-0b4436d6b46a1b30a" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "ap-southeast-2" -> null
+      - security_group_id      = "sg-0d57b5d126cb4afea" -> null
+      - security_group_rule_id = "sgr-0b4436d6b46a1b30a" -> null
+      - tags                   = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "eks-ci-runner-platform"
+        } -> null
+      - tags_all               = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "eks-ci-runner-platform"
+        } -> null
+      - to_port                = 6443 -> null
+    }
+
+  # module.k3s_host.aws_vpc_security_group_ingress_rule.app["<operator-ip>/32"] will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "app" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:<account-id>:security-group-rule/sgr-03b<account-id>fe" -> null
+      - cidr_ipv4              = "<operator-ip>/32" -> null
+      - description            = "sample-app NodePort" -> null
+      - from_port              = 30080 -> null
+      - id                     = "sgr-03b<account-id>fe" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "ap-southeast-2" -> null
+      - security_group_id      = "sg-0d57b5d126cb4afea" -> null
+      - security_group_rule_id = "sgr-03b<account-id>fe" -> null
+      - tags                   = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "eks-ci-runner-platform"
+        } -> null
+      - tags_all               = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "eks-ci-runner-platform"
+        } -> null
+      - to_port                = 30080 -> null
+    }
+
+  # module.runner_pool.aws_autoscaling_group_tag.template["Ephemeral"] will be destroyed
+  - resource "aws_autoscaling_group_tag" "template" {
+      - autoscaling_group_name = "eks-runners-ead146cc-5812-4459-b64d-c796c647de01" -> null
+      - id                     = "eks-runners-ead146cc-5812-4459-b64d-c796c647de01,Ephemeral" -> null
+      - region                 = "ap-southeast-2" -> null
+
+      - tag {
+          - key                 = "Ephemeral" -> null
+          - propagate_at_launch = false -> null
+          - value               = "true" -> null
+        }
+    }
+
+  # module.runner_pool.aws_autoscaling_group_tag.template["ManagedBy"] will be destroyed
+  - resource "aws_autoscaling_group_tag" "template" {
+      - autoscaling_group_name = "eks-runners-ead146cc-5812-4459-b64d-c796c647de01" -> null
+      - id                     = "eks-runners-ead146cc-5812-4459-b64d-c796c647de01,ManagedBy" -> null
+      - region                 = "ap-southeast-2" -> null
+
+      - tag {
+          - key                 = "ManagedBy" -> null
+          - propagate_at_launch = false -> null
+          - value               = "terraform" -> null
+        }
+    }
+
+  # module.runner_pool.aws_autoscaling_group_tag.template["Owner"] will be destroyed
+  - resource "aws_autoscaling_group_tag" "template" {
+      - autoscaling_group_name = "eks-runners-ead146cc-5812-4459-b64d-c796c647de01" -> null
+      - id                     = "eks-runners-ead146cc-5812-4459-b64d-c796c647de01,Owner" -> null
+      - region                 = "ap-southeast-2" -> null
+
+      - tag {
+          - key                 = "Owner" -> null
+          - propagate_at_launch = false -> null
+          - value               = "alvieirvansyah" -> null
+        }
+    }
+
+  # module.runner_pool.aws_autoscaling_group_tag.template["Project"] will be destroyed
+  - resource "aws_autoscaling_group_tag" "template" {
+      - autoscaling_group_name = "eks-runners-ead146cc-5812-4459-b64d-c796c647de01" -> null
+      - id                     = "eks-runners-ead146cc-5812-4459-b64d-c796c647de01,Project" -> null
+      - region                 = "ap-southeast-2" -> null
+
+      - tag {
+          - key                 = "Project" -> null
+          - propagate_at_launch = false -> null
+          - value               = "eks-ci-runner-platform" -> null
+        }
+    }
+
+  # module.runner_pool.aws_autoscaling_group_tag.template["k8s.io/cluster-autoscaler/eks-ci-runner-platform"] will be destroyed
+  - resource "aws_autoscaling_group_tag" "template" {
+      - autoscaling_group_name = "eks-runners-ead146cc-5812-4459-b64d-c796c647de01" -> null
+      - id                     = "eks-runners-ead146cc-5812-4459-b64d-c796c647de01,k8s.io/cluster-autoscaler/eks-ci-runner-platform" -> null
+      - region                 = "ap-southeast-2" -> null
+
+      - tag {
+          - key                 = "k8s.io/cluster-autoscaler/eks-ci-runner-platform" -> null
+          - propagate_at_launch = false -> null
+          - value               = "owned" -> null
+        }
+    }
+
+  # module.runner_pool.aws_autoscaling_group_tag.template["k8s.io/cluster-autoscaler/enabled"] will be destroyed
+  - resource "aws_autoscaling_group_tag" "template" {
+      - autoscaling_group_name = "eks-runners-ead146cc-5812-4459-b64d-c796c647de01" -> null
+      - id                     = "eks-runners-ead146cc-5812-4459-b64d-c796c647de01,k8s.io/cluster-autoscaler/enabled" -> null
+      - region                 = "ap-southeast-2" -> null
+
+      - tag {
+          - key                 = "k8s.io/cluster-autoscaler/enabled" -> null
+          - propagate_at_launch = false -> null
+          - value               = "true" -> null
+        }
+    }
+
+  # module.runner_pool.aws_autoscaling_group_tag.template["k8s.io/cluster-autoscaler/node-template/label/role"] will be destroyed
+  - resource "aws_autoscaling_group_tag" "template" {
+      - autoscaling_group_name = "eks-runners-ead146cc-5812-4459-b64d-c796c647de01" -> null
+      - id                     = "eks-runners-ead146cc-5812-4459-b64d-c796c647de01,k8s.io/cluster-autoscaler/node-template/label/role" -> null
+      - region                 = "ap-southeast-2" -> null
+
+      - tag {
+          - key                 = "k8s.io/cluster-autoscaler/node-template/label/role" -> null
+          - propagate_at_launch = false -> null
+          - value               = "runners" -> null
+        }
+    }
+
+  # module.runner_pool.aws_autoscaling_group_tag.template["k8s.io/cluster-autoscaler/node-template/resources/memory"] will be destroyed
+  - resource "aws_autoscaling_group_tag" "template" {
+      - autoscaling_group_name = "eks-runners-ead146cc-5812-4459-b64d-c796c647de01" -> null
+      - id                     = "eks-runners-ead146cc-5812-4459-b64d-c796c647de01,k8s.io/cluster-autoscaler/node-template/resources/memory" -> null
+      - region                 = "ap-southeast-2" -> null
+
+      - tag {
+          - key                 = "k8s.io/cluster-autoscaler/node-template/resources/memory" -> null
+          - propagate_at_launch = false -> null
+          - value               = "8Gi" -> null
+        }
+    }
+
+  # module.runner_pool.aws_autoscaling_group_tag.template["k8s.io/cluster-autoscaler/node-template/taint/runners"] will be destroyed
+  - resource "aws_autoscaling_group_tag" "template" {
+      - autoscaling_group_name = "eks-runners-ead146cc-5812-4459-b64d-c796c647de01" -> null
+      - id                     = "eks-runners-ead146cc-5812-4459-b64d-c796c647de01,k8s.io/cluster-autoscaler/node-template/taint/runners" -> null
+      - region                 = "ap-southeast-2" -> null
+
+      - tag {
+          - key                 = "k8s.io/cluster-autoscaler/node-template/taint/runners" -> null
+          - propagate_at_launch = false -> null
+          - value               = "true:NoSchedule" -> null
+        }
+    }
+
+  # module.runner_pool.aws_eks_node_group.runners will be destroyed
+  - resource "aws_eks_node_group" "runners" {
+      - ami_type               = "AL2023_x86_64_STANDARD" -> null
+      - arn                    = "arn:aws:eks:ap-southeast-2:<account-id>:nodegroup/eks-ci-runner-platform/runners/ead146cc-5812-4459-b64d-c796c647de01" -> null
+      - capacity_type          = "ON_DEMAND" -> null
+      - cluster_name           = "eks-ci-runner-platform" -> null
+      - disk_size              = 20 -> null
+      - id                     = "eks-ci-runner-platform:runners" -> null
+      - instance_types         = [
+          - "t3.large",
+        ] -> null
+      - labels                 = {
+          - "role" = "runners"
+        } -> null
+      - node_group_name        = "runners" -> null
+      - node_role_arn          = "arn:aws:iam::<account-id>:role/eks-ci-runner-platform-node" -> null
+      - region                 = "ap-southeast-2" -> null
+      - release_version        = "1.35.11-20261216" -> null
+      - resources              = [
+          - {
+              - autoscaling_groups              = [
+                  - {
+                      - name = "eks-runners-ead146cc-5812-4459-b64d-c796c647de01"
+                    },
+                ]
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - status                 = "ACTIVE" -> null
+      - subnet_ids             = [
+          - "subnet-06f446462fa27ff48",
+          - "subnet-0edf3d59028c49c3f",
+        ] -> null
+      - tags                   = {
+          - "Ephemeral"                                        = "true"
+          - "ManagedBy"                                        = "terraform"
+          - "Owner"                                            = "alvieirvansyah"
+          - "Project"                                          = "eks-ci-runner-platform"
+          - "k8s.io/cluster-autoscaler/eks-ci-runner-platform" = "owned"
+          - "k8s.io/cluster-autoscaler/enabled"                = "true"
+        } -> null
+      - tags_all               = {
+          - "Ephemeral"                                        = "true"
+          - "ManagedBy"                                        = "terraform"
+          - "Owner"                                            = "alvieirvansyah"
+          - "Project"                                          = "eks-ci-runner-platform"
+          - "k8s.io/cluster-autoscaler/eks-ci-runner-platform" = "owned"
+          - "k8s.io/cluster-autoscaler/enabled"                = "true"
+        } -> null
+      - version                = "1.35" -> null
+        # (1 unchanged attribute hidden)
+
+      - scaling_config {
+          - desired_size = 0 -> null
+          - max_size     = 3 -> null
+          - min_size     = 0 -> null
+        }
+
+      - taint {
+          - effect = "NO_SCHEDULE" -> null
+          - key    = "runners" -> null
+          - value  = "true" -> null
+        }
+
+      - update_config {
+          - max_unavailable            = 1 -> null
+          - max_unavailable_percentage = 0 -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # module.vpc.aws_internet_gateway.this will be destroyed
+  - resource "aws_internet_gateway" "this" {
+      - arn      = "arn:aws:ec2:ap-southeast-2:<account-id>:internet-gateway/igw-0adcecca749450585" -> null
+      - id       = "igw-0adcecca749450585" -> null
+      - owner_id = "<account-id>" -> null
+      - region   = "ap-southeast-2" -> null
+      - tags     = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Name"      = "eks-ci-runner-platform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "eks-ci-runner-platform"
+        } -> null
+      - tags_all = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Name"      = "eks-ci-runner-platform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "eks-ci-runner-platform"
+        } -> null
+      - vpc_id   = "vpc-0e53fd70d19c7bc30" -> null
+    }
+
+  # module.vpc.aws_route_table.public will be destroyed
+  - resource "aws_route_table" "public" {
+      - arn              = "arn:aws:ec2:ap-southeast-2:<account-id>:route-table/rtb-0fa23c205a9e98c26" -> null
+      - id               = "rtb-0fa23c205a9e98c26" -> null
+      - owner_id         = "<account-id>" -> null
+      - propagating_vgws = [] -> null
+      - region           = "ap-southeast-2" -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - gateway_id                 = "igw-0adcecca749450585"
+                # (12 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Name"      = "eks-ci-runner-platform-public"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "eks-ci-runner-platform"
+        } -> null
+      - tags_all         = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Name"      = "eks-ci-runner-platform-public"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "eks-ci-runner-platform"
+        } -> null
+      - vpc_id           = "vpc-0e53fd70d19c7bc30" -> null
+    }
+
+  # module.vpc.aws_route_table_association.public[0] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-0363a0a5657a4098d" -> null
+      - region         = "ap-southeast-2" -> null
+      - route_table_id = "rtb-0fa23c205a9e98c26" -> null
+      - subnet_id      = "subnet-0edf3d59028c49c3f" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.vpc.aws_route_table_association.public[1] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-0d1a20d975e62ac06" -> null
+      - region         = "ap-southeast-2" -> null
+      - route_table_id = "rtb-0fa23c205a9e98c26" -> null
+      - subnet_id      = "subnet-06f446462fa27ff48" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.vpc.aws_subnet.public[0] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:ap-southeast-2:<account-id>:subnet/subnet-0edf3d59028c49c3f" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "ap-southeast-2a" -> null
+      - availability_zone_id                           = "apse2-az1" -> null
+      - cidr_block                                     = "10.60.0.0/20" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0edf3d59028c49c3f" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = true -> null
+      - owner_id                                       = "<account-id>" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "ap-southeast-2" -> null
+      - tags                                           = {
+          - "Ephemeral"              = "true"
+          - "ManagedBy"              = "terraform"
+          - "Name"                   = "eks-ci-runner-platform-public-0"
+          - "Owner"                  = "alvieirvansyah"
+          - "Project"                = "eks-ci-runner-platform"
+          - "kubernetes.io/role/elb" = "1"
+        } -> null
+      - tags_all                                       = {
+          - "Ephemeral"              = "true"
+          - "ManagedBy"              = "terraform"
+          - "Name"                   = "eks-ci-runner-platform-public-0"
+          - "Owner"                  = "alvieirvansyah"
+          - "Project"                = "eks-ci-runner-platform"
+          - "kubernetes.io/role/elb" = "1"
+        } -> null
+      - vpc_id                                         = "vpc-0e53fd70d19c7bc30" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_subnet.public[1] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:ap-southeast-2:<account-id>:subnet/subnet-06f446462fa27ff48" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "ap-southeast-2b" -> null
+      - availability_zone_id                           = "apse2-az3" -> null
+      - cidr_block                                     = "10.60.16.0/20" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-06f446462fa27ff48" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = true -> null
+      - owner_id                                       = "<account-id>" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "ap-southeast-2" -> null
+      - tags                                           = {
+          - "Ephemeral"              = "true"
+          - "ManagedBy"              = "terraform"
+          - "Name"                   = "eks-ci-runner-platform-public-1"
+          - "Owner"                  = "alvieirvansyah"
+          - "Project"                = "eks-ci-runner-platform"
+          - "kubernetes.io/role/elb" = "1"
+        } -> null
+      - tags_all                                       = {
+          - "Ephemeral"              = "true"
+          - "ManagedBy"              = "terraform"
+          - "Name"                   = "eks-ci-runner-platform-public-1"
+          - "Owner"                  = "alvieirvansyah"
+          - "Project"                = "eks-ci-runner-platform"
+          - "kubernetes.io/role/elb" = "1"
+        } -> null
+      - vpc_id                                         = "vpc-0e53fd70d19c7bc30" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_vpc.this will be destroyed
+  - resource "aws_vpc" "this" {
+      - arn                                  = "arn:aws:ec2:ap-southeast-2:<account-id>:vpc/vpc-0e53fd70d19c7bc30" -> null
+      - assign_generated_ipv6_cidr_block     = false -> null
+      - cidr_block                           = "10.60.0.0/16" -> null
+      - default_network_acl_id               = "acl-02faaf131ff3e1eb0" -> null
+      - default_route_table_id               = "rtb-010f41b72f323d8f9" -> null
+      - default_security_group_id            = "sg-08a09f724ec4d341a" -> null
+      - dhcp_options_id                      = "dopt-0cc6daaaa6dc5ca73" -> null
+      - enable_dns_hostnames                 = true -> null
+      - enable_dns_support                   = true -> null
+      - enable_network_address_usage_metrics = false -> null
+      - id                                   = "vpc-0e53fd70d19c7bc30" -> null
+      - instance_tenancy                     = "default" -> null
+      - ipv6_netmask_length                  = 0 -> null
+      - main_route_table_id                  = "rtb-010f41b72f323d8f9" -> null
+      - network_firewall_association         = [] -> null
+      - owner_id                             = "<account-id>" -> null
+      - region                               = "ap-southeast-2" -> null
+      - tags                                 = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Name"      = "eks-ci-runner-platform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "eks-ci-runner-platform"
+        } -> null
+      - tags_all                             = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Name"      = "eks-ci-runner-platform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "eks-ci-runner-platform"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 0 to change, 44 to destroy.
+
+Changes to Outputs:
+  - autoscaler_role_arn = "arn:aws:iam::<account-id>:role/eks-ci-runner-platform-autoscaler" -> null
+  - cache_bucket        = "eks-ci-runner-platform-cache-<account-id>" -> null
+  - cluster_name        = "eks-ci-runner-platform" -> null
+  - ecr_repositories    = {
+      - ecrp-runner = "<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/eks-ci-runner-platform/ecrp-runner"
+      - sample-app  = "<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/eks-ci-runner-platform/sample-app"
+    } -> null
+  - k3s_instance_id     = "i-0e43e2ee4d8ae6475" -> null
+  - k3s_private_ip      = "10.60.8.127" -> null
+  - k3s_public_ip       = "3.107.27.126" -> null
+  - runner_asg          = "eks-runners-ead146cc-5812-4459-b64d-c796c647de01" -> null
+  - runner_role_arn     = "arn:aws:iam::<account-id>:role/eks-ci-runner-platform-runner" -> null
+module.k3s_host.aws_iam_role_policy_attachment.ssm: Destroying... [id=eks-ci-runner-platform-k3s-role/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore]
+module.runner_pool.aws_autoscaling_group_tag.template["Owner"]: Destroying... [id=eks-runners-ead146cc-5812-4459-b64d-c796c647de01,Owner]
+module.runner_pool.aws_autoscaling_group_tag.template["k8s.io/cluster-autoscaler/eks-ci-runner-platform"]: Destroying... [id=eks-runners-ead146cc-5812-4459-b64d-c796c647de01,k8s.io/cluster-autoscaler/eks-ci-runner-platform]
+module.runner_pool.aws_autoscaling_group_tag.template["k8s.io/cluster-autoscaler/node-template/label/role"]: Destroying... [id=eks-runners-ead146cc-5812-4459-b64d-c796c647de01,k8s.io/cluster-autoscaler/node-template/label/role]
+module.runner_pool.aws_autoscaling_group_tag.template["Project"]: Destroying... [id=eks-runners-ead146cc-5812-4459-b64d-c796c647de01,Project]
+module.k3s_host.aws_vpc_security_group_ingress_rule.api: Destroying... [id=sgr-0b4436d6b46a1b30a]
+module.k3s_host.aws_vpc_security_group_egress_rule.all: Destroying... [id=sgr-0369c8b712af766c1]
+module.runner_pool.aws_autoscaling_group_tag.template["ManagedBy"]: Destroying... [id=eks-runners-ead146cc-5812-4459-b64d-c796c647de01,ManagedBy]
+module.runner_pool.aws_autoscaling_group_tag.template["k8s.io/cluster-autoscaler/enabled"]: Destroying... [id=eks-runners-ead146cc-5812-4459-b64d-c796c647de01,k8s.io/cluster-autoscaler/enabled]
+module.k3s_host.aws_instance.this: Destroying... [id=i-0e43e2ee4d8ae6475]
+module.runner_pool.aws_autoscaling_group_tag.template["Owner"]: Destruction complete after 1s
+module.runner_pool.aws_autoscaling_group_tag.template["k8s.io/cluster-autoscaler/node-template/label/role"]: Destruction complete after 1s
+module.runner_pool.aws_autoscaling_group_tag.template["k8s.io/cluster-autoscaler/enabled"]: Destruction complete after 1s
+module.runner_pool.aws_autoscaling_group_tag.template["Project"]: Destruction complete after 1s
+module.runner_pool.aws_autoscaling_group_tag.template["ManagedBy"]: Destruction complete after 1s
+module.runner_pool.aws_autoscaling_group_tag.template["k8s.io/cluster-autoscaler/eks-ci-runner-platform"]: Destruction complete after 1s
+module.runner_pool.aws_autoscaling_group_tag.template["Ephemeral"]: Destroying... [id=eks-runners-ead146cc-5812-4459-b64d-c796c647de01,Ephemeral]
+module.eks.aws_eks_node_group.system: Destroying... [id=eks-ci-runner-platform:system]
+module.k3s_host.aws_iam_role_policy.transfer: Destroying... [id=eks-ci-runner-platform-k3s-role:ansible-ssm-transfer]
+aws_s3_bucket_lifecycle_configuration.cache: Destroying... [id=eks-ci-runner-platform-cache-<account-id>]
+module.k3s_host.aws_iam_role_policy_attachment.ssm: Destruction complete after 2s
+aws_s3_bucket_public_access_block.cache: Destroying... [id=eks-ci-runner-platform-cache-<account-id>]
+aws_iam_role_policy.autoscaler: Destroying... [id=eks-ci-runner-platform-autoscaler:cluster-autoscaler]
+module.k3s_host.aws_vpc_security_group_ingress_rule.api: Destruction complete after 2s
+module.runner_pool.aws_autoscaling_group_tag.template["k8s.io/cluster-autoscaler/node-template/resources/memory"]: Destroying... [id=eks-runners-ead146cc-5812-4459-b64d-c796c647de01,k8s.io/cluster-autoscaler/node-template/resources/memory]
+aws_iam_role_policy.runner: Destroying... [id=eks-ci-runner-platform-runner:ci-runner]
+module.k3s_host.aws_vpc_security_group_egress_rule.all: Destruction complete after 2s
+module.runner_pool.aws_autoscaling_group_tag.template["k8s.io/cluster-autoscaler/node-template/taint/runners"]: Destroying... [id=eks-runners-ead146cc-5812-4459-b64d-c796c647de01,k8s.io/cluster-autoscaler/node-template/taint/runners]
+module.runner_pool.aws_autoscaling_group_tag.template["Ephemeral"]: Destruction complete after 1s
+module.k3s_host.aws_vpc_security_group_ingress_rule.app["<operator-ip>/32"]: Destroying... [id=sgr-03b<account-id>fe]
+module.k3s_host.aws_iam_role_policy.transfer: Destruction complete after 1s
+module.vpc.aws_route_table_association.public[1]: Destroying... [id=rtbassoc-0d1a20d975e62ac06]
+module.runner_pool.aws_autoscaling_group_tag.template["k8s.io/cluster-autoscaler/node-template/resources/memory"]: Destruction complete after 0s
+module.vpc.aws_route_table_association.public[0]: Destroying... [id=rtbassoc-0363a0a5657a4098d]
+module.runner_pool.aws_autoscaling_group_tag.template["k8s.io/cluster-autoscaler/node-template/taint/runners"]: Destruction complete after 0s
+module.runner_pool.aws_eks_node_group.runners: Destroying... [id=eks-ci-runner-platform:runners]
+aws_iam_role_policy.autoscaler: Destruction complete after 0s
+aws_iam_role.autoscaler: Destroying... [id=eks-ci-runner-platform-autoscaler]
+module.k3s_host.aws_vpc_security_group_ingress_rule.app["<operator-ip>/32"]: Destruction complete after 0s
+aws_iam_role_policy.runner: Destruction complete after 0s
+aws_ecr_repository.this["sample-app"]: Destroying... [id=eks-ci-runner-platform/sample-app]
+aws_ecr_repository.this["ecrp-runner"]: Destroying... [id=eks-ci-runner-platform/ecrp-runner]
+module.vpc.aws_route_table_association.public[1]: Destruction complete after 1s
+aws_iam_role.runner: Destroying... [id=eks-ci-runner-platform-runner]
+module.vpc.aws_route_table_association.public[0]: Destruction complete after 1s
+module.vpc.aws_route_table.public: Destroying... [id=rtb-0fa23c205a9e98c26]
+aws_s3_bucket_lifecycle_configuration.cache: Destruction complete after 2s
+aws_s3_bucket_public_access_block.cache: Destruction complete after 1s
+aws_s3_bucket.cache: Destroying... [id=eks-ci-runner-platform-cache-<account-id>]
+aws_iam_role.autoscaler: Destruction complete after 1s
+aws_iam_role.runner: Destruction complete after 0s
+module.eks.aws_iam_openid_connect_provider.this: Destroying... [id=arn:aws:iam::<account-id>:oidc-provider/oidc.eks.ap-southeast-2.amazonaws.com/id/5E1C22B51184BD484585BD711AF14CEB]
+aws_ecr_repository.this["sample-app"]: Destruction complete after 2s
+aws_ecr_repository.this["ecrp-runner"]: Destruction complete after 2s
+module.eks.aws_iam_openid_connect_provider.this: Destruction complete after 1s
+aws_s3_bucket.cache: Destruction complete after 1s
+module.vpc.aws_route_table.public: Destruction complete after 1s
+module.vpc.aws_internet_gateway.this: Destroying... [id=igw-0adcecca749450585]
+module.k3s_host.aws_instance.this: Still destroying... [id=i-0e43e2ee4d8ae6475, 00m10s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 00m10s elapsed]
+module.runner_pool.aws_eks_node_group.runners: Still destroying... [id=eks-ci-runner-platform:runners, 00m10s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 00m10s elapsed]
+module.k3s_host.aws_instance.this: Still destroying... [id=i-0e43e2ee4d8ae6475, 00m20s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 00m20s elapsed]
+module.runner_pool.aws_eks_node_group.runners: Still destroying... [id=eks-ci-runner-platform:runners, 00m20s elapsed]
+module.k3s_host.aws_instance.this: Destruction complete after 23s
+module.k3s_host.aws_iam_instance_profile.this: Destroying... [id=eks-ci-runner-platform-k3s-profile]
+module.k3s_host.aws_security_group.this: Destroying... [id=sg-0d57b5d126cb4afea]
+module.k3s_host.aws_iam_instance_profile.this: Destruction complete after 1s
+module.k3s_host.aws_iam_role.this: Destroying... [id=eks-ci-runner-platform-k3s-role]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 00m20s elapsed]
+module.k3s_host.aws_security_group.this: Destruction complete after 2s
+module.k3s_host.aws_iam_role.this: Destruction complete after 1s
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 00m30s elapsed]
+module.runner_pool.aws_eks_node_group.runners: Still destroying... [id=eks-ci-runner-platform:runners, 00m30s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 00m30s elapsed]
+module.runner_pool.aws_eks_node_group.runners: Destruction complete after 36s
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 00m40s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 00m40s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 00m50s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 00m50s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 01m00s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 01m00s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 01m10s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 01m10s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 01m20s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 01m20s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 01m30s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 01m30s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 01m40s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 01m40s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 01m50s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 01m50s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 02m00s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 02m00s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 02m10s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 02m10s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 02m20s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 02m20s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 02m30s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 02m30s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 02m40s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 02m40s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 02m50s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 02m50s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 03m00s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 03m00s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 03m10s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 03m10s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 03m20s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 03m20s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 03m30s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 03m30s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 03m40s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 03m40s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 03m50s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 03m50s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 04m00s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 04m00s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 04m10s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 04m10s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 04m20s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 04m20s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 04m30s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 04m30s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 04m40s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 04m40s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 04m50s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 04m50s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 05m00s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 05m00s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 05m10s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 05m10s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 05m20s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 05m20s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 05m30s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 05m30s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 05m40s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 05m40s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 05m50s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 05m50s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 06m00s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 06m00s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 06m10s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 06m10s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 06m20s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 06m20s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 06m30s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 06m30s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 06m40s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 06m40s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 06m50s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 06m50s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 07m00s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 07m00s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 07m10s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 07m10s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 07m20s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 07m20s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 07m30s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 07m30s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 07m40s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 07m40s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 07m50s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 07m50s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 08m00s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 08m00s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 08m10s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 08m10s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 08m20s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 08m20s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 08m30s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 08m30s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 08m40s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 08m40s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 08m50s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 08m50s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 09m00s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 09m00s elapsed]
+module.eks.aws_eks_node_group.system: Still destroying... [id=eks-ci-runner-platform:system, 09m10s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 09m10s elapsed]
+module.eks.aws_eks_node_group.system: Destruction complete after 9m14s
+module.eks.aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy"]: Destroying... [id=eks-ci-runner-platform-node/arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy]
+module.eks.aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"]: Destroying... [id=eks-ci-runner-platform-node/arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly]
+module.eks.aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy"]: Destroying... [id=eks-ci-runner-platform-node/arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy]
+module.eks.aws_eks_cluster.this: Destroying... [id=eks-ci-runner-platform]
+module.eks.aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy"]: Destruction complete after 1s
+module.eks.aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy"]: Destruction complete after 1s
+module.eks.aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"]: Destruction complete after 1s
+module.eks.aws_iam_role.node: Destroying... [id=eks-ci-runner-platform-node]
+module.eks.aws_iam_role.node: Destruction complete after 1s
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 09m20s elapsed]
+module.eks.aws_eks_cluster.this: Still destroying... [id=eks-ci-runner-platform, 00m10s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 09m30s elapsed]
+module.eks.aws_eks_cluster.this: Still destroying... [id=eks-ci-runner-platform, 00m20s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 09m40s elapsed]
+module.eks.aws_eks_cluster.this: Still destroying... [id=eks-ci-runner-platform, 00m30s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 09m50s elapsed]
+module.eks.aws_eks_cluster.this: Still destroying... [id=eks-ci-runner-platform, 00m40s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 10m00s elapsed]
+module.eks.aws_eks_cluster.this: Still destroying... [id=eks-ci-runner-platform, 00m50s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 10m10s elapsed]
+module.eks.aws_eks_cluster.this: Still destroying... [id=eks-ci-runner-platform, 01m00s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 10m20s elapsed]
+module.eks.aws_eks_cluster.this: Still destroying... [id=eks-ci-runner-platform, 01m10s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 10m30s elapsed]
+module.eks.aws_eks_cluster.this: Still destroying... [id=eks-ci-runner-platform, 01m20s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 10m40s elapsed]
+module.eks.aws_eks_cluster.this: Still destroying... [id=eks-ci-runner-platform, 01m30s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 10m50s elapsed]
+module.eks.aws_eks_cluster.this: Still destroying... [id=eks-ci-runner-platform, 01m40s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 11m00s elapsed]
+module.eks.aws_eks_cluster.this: Still destroying... [id=eks-ci-runner-platform, 01m50s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 11m10s elapsed]
+module.eks.aws_eks_cluster.this: Still destroying... [id=eks-ci-runner-platform, 02m00s elapsed]
+module.eks.aws_eks_cluster.this: Destruction complete after 2m6s
+module.eks.aws_iam_role_policy_attachment.cluster: Destroying... [id=eks-ci-runner-platform-cluster/arn:aws:iam::aws:policy/AmazonEKSClusterPolicy]
+module.vpc.aws_subnet.public[1]: Destroying... [id=subnet-06f446462fa27ff48]
+module.vpc.aws_subnet.public[0]: Destroying... [id=subnet-0edf3d59028c49c3f]
+module.eks.aws_iam_role_policy_attachment.cluster: Destruction complete after 1s
+module.eks.aws_iam_role.cluster: Destroying... [id=eks-ci-runner-platform-cluster]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 11m20s elapsed]
+module.eks.aws_iam_role.cluster: Destruction complete after 1s
+module.vpc.aws_subnet.public[0]: Still destroying... [id=subnet-0edf3d59028c49c3f, 00m10s elapsed]
+module.vpc.aws_subnet.public[1]: Still destroying... [id=subnet-06f446462fa27ff48, 00m10s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 11m30s elapsed]
+module.vpc.aws_subnet.public[1]: Still destroying... [id=subnet-06f446462fa27ff48, 00m20s elapsed]
+module.vpc.aws_subnet.public[0]: Still destroying... [id=subnet-0edf3d59028c49c3f, 00m20s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 11m40s elapsed]
+module.vpc.aws_subnet.public[1]: Still destroying... [id=subnet-06f446462fa27ff48, 00m30s elapsed]
+module.vpc.aws_subnet.public[0]: Still destroying... [id=subnet-0edf3d59028c49c3f, 00m30s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 11m50s elapsed]
+module.vpc.aws_subnet.public[1]: Still destroying... [id=subnet-06f446462fa27ff48, 00m40s elapsed]
+module.vpc.aws_subnet.public[0]: Still destroying... [id=subnet-0edf3d59028c49c3f, 00m40s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 12m00s elapsed]
+module.vpc.aws_subnet.public[1]: Still destroying... [id=subnet-06f446462fa27ff48, 00m50s elapsed]
+module.vpc.aws_subnet.public[0]: Still destroying... [id=subnet-0edf3d59028c49c3f, 00m50s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 12m10s elapsed]
+module.vpc.aws_subnet.public[1]: Still destroying... [id=subnet-06f446462fa27ff48, 01m00s elapsed]
+module.vpc.aws_subnet.public[0]: Still destroying... [id=subnet-0edf3d59028c49c3f, 01m00s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 12m20s elapsed]
+module.vpc.aws_subnet.public[0]: Still destroying... [id=subnet-0edf3d59028c49c3f, 01m10s elapsed]
+module.vpc.aws_subnet.public[1]: Still destroying... [id=subnet-06f446462fa27ff48, 01m10s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 12m30s elapsed]
+module.vpc.aws_subnet.public[1]: Still destroying... [id=subnet-06f446462fa27ff48, 01m20s elapsed]
+module.vpc.aws_subnet.public[0]: Still destroying... [id=subnet-0edf3d59028c49c3f, 01m20s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 12m40s elapsed]
+module.vpc.aws_subnet.public[1]: Still destroying... [id=subnet-06f446462fa27ff48, 01m30s elapsed]
+module.vpc.aws_subnet.public[0]: Still destroying... [id=subnet-0edf3d59028c49c3f, 01m30s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 12m50s elapsed]
+module.vpc.aws_subnet.public[1]: Still destroying... [id=subnet-06f446462fa27ff48, 01m40s elapsed]
+module.vpc.aws_subnet.public[0]: Still destroying... [id=subnet-0edf3d59028c49c3f, 01m40s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 13m00s elapsed]
+module.vpc.aws_subnet.public[0]: Still destroying... [id=subnet-0edf3d59028c49c3f, 01m50s elapsed]
+module.vpc.aws_subnet.public[1]: Still destroying... [id=subnet-06f446462fa27ff48, 01m50s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 13m10s elapsed]
+module.vpc.aws_subnet.public[1]: Still destroying... [id=subnet-06f446462fa27ff48, 02m00s elapsed]
+module.vpc.aws_subnet.public[0]: Still destroying... [id=subnet-0edf3d59028c49c3f, 02m00s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 13m20s elapsed]
+module.vpc.aws_subnet.public[0]: Still destroying... [id=subnet-0edf3d59028c49c3f, 02m10s elapsed]
+module.vpc.aws_subnet.public[1]: Still destroying... [id=subnet-06f446462fa27ff48, 02m10s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 13m30s elapsed]
+module.vpc.aws_subnet.public[0]: Still destroying... [id=subnet-0edf3d59028c49c3f, 02m20s elapsed]
+module.vpc.aws_subnet.public[1]: Still destroying... [id=subnet-06f446462fa27ff48, 02m20s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 13m40s elapsed]
+module.vpc.aws_subnet.public[0]: Still destroying... [id=subnet-0edf3d59028c49c3f, 02m30s elapsed]
+module.vpc.aws_subnet.public[1]: Still destroying... [id=subnet-06f446462fa27ff48, 02m30s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 13m50s elapsed]
+module.vpc.aws_subnet.public[0]: Still destroying... [id=subnet-0edf3d59028c49c3f, 02m40s elapsed]
+module.vpc.aws_subnet.public[1]: Still destroying... [id=subnet-06f446462fa27ff48, 02m40s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 14m00s elapsed]
+module.vpc.aws_subnet.public[0]: Still destroying... [id=subnet-0edf3d59028c49c3f, 02m50s elapsed]
+module.vpc.aws_subnet.public[1]: Still destroying... [id=subnet-06f446462fa27ff48, 02m50s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 14m10s elapsed]
+module.vpc.aws_subnet.public[1]: Still destroying... [id=subnet-06f446462fa27ff48, 03m00s elapsed]
+module.vpc.aws_subnet.public[0]: Still destroying... [id=subnet-0edf3d59028c49c3f, 03m00s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 14m20s elapsed]
+module.vpc.aws_subnet.public[0]: Still destroying... [id=subnet-0edf3d59028c49c3f, 03m10s elapsed]
+module.vpc.aws_subnet.public[1]: Still destroying... [id=subnet-06f446462fa27ff48, 03m10s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 14m30s elapsed]
+module.vpc.aws_subnet.public[1]: Still destroying... [id=subnet-06f446462fa27ff48, 03m20s elapsed]
+module.vpc.aws_subnet.public[0]: Still destroying... [id=subnet-0edf3d59028c49c3f, 03m20s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 14m40s elapsed]
+module.vpc.aws_subnet.public[0]: Still destroying... [id=subnet-0edf3d59028c49c3f, 03m30s elapsed]
+module.vpc.aws_subnet.public[1]: Still destroying... [id=subnet-06f446462fa27ff48, 03m30s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 14m50s elapsed]
+module.vpc.aws_subnet.public[1]: Still destroying... [id=subnet-06f446462fa27ff48, 03m40s elapsed]
+module.vpc.aws_subnet.public[0]: Still destroying... [id=subnet-0edf3d59028c49c3f, 03m40s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 15m00s elapsed]
+module.vpc.aws_subnet.public[1]: Still destroying... [id=subnet-06f446462fa27ff48, 03m50s elapsed]
+module.vpc.aws_subnet.public[0]: Still destroying... [id=subnet-0edf3d59028c49c3f, 03m50s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 15m10s elapsed]
+module.vpc.aws_subnet.public[0]: Still destroying... [id=subnet-0edf3d59028c49c3f, 04m00s elapsed]
+module.vpc.aws_subnet.public[1]: Still destroying... [id=subnet-06f446462fa27ff48, 04m00s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 15m20s elapsed]
+module.vpc.aws_subnet.public[1]: Still destroying... [id=subnet-06f446462fa27ff48, 04m10s elapsed]
+module.vpc.aws_subnet.public[0]: Still destroying... [id=subnet-0edf3d59028c49c3f, 04m10s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 15m30s elapsed]
+module.vpc.aws_subnet.public[0]: Still destroying... [id=subnet-0edf3d59028c49c3f, 04m20s elapsed]
+module.vpc.aws_subnet.public[1]: Still destroying... [id=subnet-06f446462fa27ff48, 04m20s elapsed]
+module.vpc.aws_internet_gateway.this: Still destroying... [id=igw-0adcecca749450585, 15m40s elapsed]
+module.vpc.aws_subnet.public[1]: Destruction complete after 4m24s
+module.vpc.aws_internet_gateway.this: Destruction complete after 15m44s
+module.vpc.aws_subnet.public[0]: Destruction complete after 4m28s
+module.vpc.aws_vpc.this: Destroying... [id=vpc-0e53fd70d19c7bc30]
+module.vpc.aws_vpc.this: Still destroying... [id=vpc-0e53fd70d19c7bc30, 00m10s elapsed]
+module.vpc.aws_vpc.this: Still destroying... [id=vpc-0e53fd70d19c7bc30, 00m20s elapsed]
+module.vpc.aws_vpc.this: Still destroying... [id=vpc-0e53fd70d19c7bc30, 00m30s elapsed]
+module.vpc.aws_vpc.this: Still destroying... [id=vpc-0e53fd70d19c7bc30, 00m40s elapsed]
+module.vpc.aws_vpc.this: Still destroying... [id=vpc-0e53fd70d19c7bc30, 00m50s elapsed]
+module.vpc.aws_vpc.this: Still destroying... [id=vpc-0e53fd70d19c7bc30, 01m00s elapsed]
+module.vpc.aws_vpc.this: Destruction complete after 1m1s
+
+Destroy complete! Resources: 44 destroyed.
+[11:41:06] destroy complete
+exit 1
+[11:41:47] empty s3://eks-ci-runner-platform-cache-<account-id>
+[11:42:24] terraform destroy infra/live
+
+No changes. No objects need to be destroyed.
+
+Either you have not created any objects yet or the existing objects were
+already deleted outside of Terraform.
+
+Destroy complete! Resources: 0 destroyed.
+[11:42:39] destroy complete

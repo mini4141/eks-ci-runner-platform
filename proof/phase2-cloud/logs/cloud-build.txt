@@ -1,0 +1,12 @@
+build run 50476512130 on EKS runners (IRSA: ECR mirror and S3 cache)
+Set up job: success
+Run actions/checkout@v4: success
+Restore Go build cache from S3 (cloud): success
+Test: success
+Image to Artifactory: success
+Mirror image to ECR (cloud): success
+Binary tarball to Artifactory generic repo: success
+Save Go build cache to S3 (cloud): success
+Run ./.github/actions/build-event: success
+Post Run actions/checkout@v4: success
+Complete job: success

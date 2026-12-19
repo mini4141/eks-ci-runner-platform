@@ -1,0 +1,58 @@
+Sat Dec 19 11:21:37 UTC 2026
+$ kubectl get nodes -L role
+NAME                                              STATUS   ROLES    AGE   VERSION                ROLE     INSTANCE-TYPE
+ip-10-60-12-75.ap-southeast-2.compute.internal    Ready    <none>   90m   v1.35.11-eks-609cc31   system   t3.large
+ip-10-60-25-206.ap-southeast-2.compute.internal   Ready    <none>   90m   v1.35.11-eks-609cc31   system   t3.large
+
+$ kubectl -n argocd get applications
+NAME                    SYNC STATUS   HEALTH STATUS
+root                    Synced        Healthy
+sample-app-eks          Synced        Healthy
+sample-app-k3s-onprem   Synced        Healthy
+
+$ curl EKS LoadBalancer
+{"app":"sample-app","cluster":"eks","version":"v1.0.1"}
+
+$ curl k3s host on EC2 :30080
+{"app":"sample-app","cluster":"k3s-onprem","version":"v1.0.1"}
+
+
+$ kubectl get pods -A
+NAMESPACE     NAME                                                        READY   STATUS      RESTARTS      AGE     IP             NODE                                              NOMINATED NODE   READINESS GATES
+arc-runners   runner-health-29961262-c7qx5                                0/1     Error       0             59m     10.60.31.213   ip-10-60-25-206.ap-southeast-2.compute.internal   <none>           <none>
+arc-runners   runner-health-29961318-6zjg2                                0/1     Completed   0             3m56s   10.60.27.51    ip-10-60-25-206.ap-southeast-2.compute.internal   <none>           <none>
+arc-runners   runner-health-29961320-j84gz                                0/1     Completed   0             116s    10.60.28.137   ip-10-60-25-206.ap-southeast-2.compute.internal   <none>           <none>
+arc-systems   arc-gha-rs-controller-5dbfffd4db-fxnjr                      1/1     Running     0             65m     10.60.31.46    ip-10-60-25-206.ap-southeast-2.compute.internal   <none>           <none>
+arc-systems   eks-ephemeral-7855c949-listener                             1/1     Running     0             64m     10.60.28.15    ip-10-60-25-206.ap-southeast-2.compute.internal   <none>           <none>
+argocd        argocd-application-controller-0                             1/1     Running     0             63m     10.60.0.37     ip-10-60-12-75.ap-southeast-2.compute.internal    <none>           <none>
+argocd        argocd-applicationset-controller-5d585b455c-9t78f           1/1     Running     0             63m     10.60.3.32     ip-10-60-12-75.ap-southeast-2.compute.internal    <none>           <none>
+argocd        argocd-redis-5c69ffc977-fj6pl                               1/1     Running     0             63m     10.60.10.158   ip-10-60-12-75.ap-southeast-2.compute.internal    <none>           <none>
+argocd        argocd-repo-server-c997bf84b-ddb2r                          1/1     Running     0             63m     10.60.17.15    ip-10-60-25-206.ap-southeast-2.compute.internal   <none>           <none>
+argocd        argocd-server-bbb8757d-kg4sr                                1/1     Running     0             63m     10.60.18.88    ip-10-60-25-206.ap-southeast-2.compute.internal   <none>           <none>
+artifactory   artifactory-0                                               1/1     Running     0             98m     10.60.31.82    ip-10-60-25-206.ap-southeast-2.compute.internal   <none>           <none>
+artifactory   artifactory-postgres-0                                      1/1     Running     0             103m    10.60.27.146   ip-10-60-25-206.ap-southeast-2.compute.internal   <none>           <none>
+kafka         ecrp-bridge-6bd698b8cc-2wbl9                                1/1     Running     1 (89m ago)   103m    10.60.27.66    ip-10-60-25-206.ap-southeast-2.compute.internal   <none>           <none>
+kafka         ecrp-dual-0                                                 1/1     Running     0             89m     10.60.11.200   ip-10-60-12-75.ap-southeast-2.compute.internal    <none>           <none>
+kafka         ecrp-entity-operator-7c5cc4cffd-mrs9n                       1/1     Running     1 (89m ago)   103m    10.60.19.202   ip-10-60-25-206.ap-southeast-2.compute.internal   <none>           <none>
+kafka         strimzi-cluster-operator-65b568cfb4-pt5pw                   1/1     Running     0             103m    10.60.31.16    ip-10-60-25-206.ap-southeast-2.compute.internal   <none>           <none>
+kube-system   aws-node-64vkn                                              2/2     Running     0             91m     10.60.12.75    ip-10-60-12-75.ap-southeast-2.compute.internal    <none>           <none>
+kube-system   aws-node-wfskj                                              2/2     Running     0             91m     10.60.25.206   ip-10-60-25-206.ap-southeast-2.compute.internal   <none>           <none>
+kube-system   cluster-autoscaler-aws-cluster-autoscaler-65b47c785-h7n2s   1/1     Running     0             103m    10.60.20.45    ip-10-60-25-206.ap-southeast-2.compute.internal   <none>           <none>
+kube-system   coredns-6b99f66f8d-4sbg9                                    1/1     Running     0             102m    10.60.19.109   ip-10-60-25-206.ap-southeast-2.compute.internal   <none>           <none>
+kube-system   coredns-6b99f66f8d-qscw5                                    1/1     Running     0             102m    10.60.20.41    ip-10-60-25-206.ap-southeast-2.compute.internal   <none>           <none>
+kube-system   kube-proxy-fjcs9                                            1/1     Running     0             91m     10.60.25.206   ip-10-60-25-206.ap-southeast-2.compute.internal   <none>           <none>
+kube-system   kube-proxy-mh4kz                                            1/1     Running     0             91m     10.60.12.75    ip-10-60-12-75.ap-southeast-2.compute.internal    <none>           <none>
+monitoring    alertmanager-monitoring-kube-prometheus-alertmanager-0      2/2     Running     0             66m     10.60.3.230    ip-10-60-12-75.ap-southeast-2.compute.internal    <none>           <none>
+monitoring    monitoring-grafana-5c67bb47cb-8b9kz                         3/3     Running     0             72m     10.60.3.193    ip-10-60-12-75.ap-southeast-2.compute.internal    <none>           <none>
+monitoring    monitoring-kube-prometheus-operator-59f965665f-5z6mt        1/1     Running     0             72m     10.60.4.142    ip-10-60-12-75.ap-southeast-2.compute.internal    <none>           <none>
+monitoring    monitoring-kube-state-metrics-b896d647c-5r6kh               1/1     Running     0             72m     10.60.7.111    ip-10-60-12-75.ap-southeast-2.compute.internal    <none>           <none>
+monitoring    oncall-webhook-c44b679c7-xzcph                              1/1     Running     0             65m     10.60.31.40    ip-10-60-25-206.ap-southeast-2.compute.internal   <none>           <none>
+monitoring    prometheus-monitoring-kube-prometheus-prometheus-0          2/2     Running     0             66m     10.60.15.55    ip-10-60-12-75.ap-southeast-2.compute.internal    <none>           <none>
+sample-app    sample-app-676dfbfdd8-27kbx                                 1/1     Running     0             54m     10.60.28.169   ip-10-60-25-206.ap-southeast-2.compute.internal   <none>           <none>
+
+$ ECR images
+v1.0.1	2026-12-19T17:31:51.951000+07:00
+$ S3 cache
+2026-12-19 17:32:01   38302005 go-build-cache.tgz
+
+$ cluster-autoscaler

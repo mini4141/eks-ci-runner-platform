@@ -78,7 +78,9 @@ flowchart LR
 - **On-call:** during the burst the p95 queue time reached 138 s; the alert fired and the webhook received the page with the runbook link.
 - **GitOps:** release v1.0.1 was built on the runners and rolled out by one ApplicationSet; both clusters answered `"version":"v1.0.1"`.
 
-CLOUD_RESULTS_PLACEHOLDER
+- **Headline (AWS):** the same 20-job burst on EKS: all green; cluster-autoscaler grew the tainted runner node group from 0 to 1 t3.large, runner pods went 0 -> 6 -> 0 in 473 s.
+- **AWS delivery:** the live Terraform plan passed the same Conftest gate before apply; Ansible installed and hardened k3s on the EC2 host over SSM (no SSH, no key pair); one ApplicationSet put v1.0.1 on EKS (image from the ECR mirror, behind a load balancer) and on the k3s host (image from Artifactory); both answered `"version":"v1.0.1"`. The build job mirrored the image to ECR and used the S3 build cache through IRSA.
+- **Missing from the cloud proof:** Grafana and Argo CD screenshots from EKS. A network outage on the operator PC stopped the session during capture, the cloud window reached its 2-hour limit, and the stack was destroyed first, as the rules require. The local proof has both screenshots; the cloud run is shown by the burst samples, the Actions runs and the endpoint checks.
 
 ## Screenshots
 
@@ -99,7 +101,7 @@ CLOUD_RESULTS_PLACEHOLDER
 
 ## Cost
 
-COST_PLACEHOLDER
+About **USD 1** for one cloud window of 2 h 32 min (09:09 to 11:41 UTC, longer than planned because of a network outage on the PC): EKS control plane, two system nodes (first t3.medium, then t3.large after the medium nodes ran out of memory), one t3.large runner node for the bursts, one t3.small k3s host, two load balancers, ECR and S3 at a few MB. No NAT gateway, no databases outside the cluster.
 
 ## Reproduce
 
