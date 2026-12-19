@@ -48,3 +48,30 @@ func TestConsumeAggregatesBuildEventsFromBridge(t *testing.T) {
 		t.Fatalf("report:\n%s", s.Report())
 	}
 }
+
+func TestConsumeWaitsForTheGroupToJoin(t *testing.T) {
+	polls := 0
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch {
+		case r.Method == http.MethodPost && r.URL.Path == "/consumers/g":
+			json.NewEncoder(w).Encode(map[string]string{"instance_id": "c1"})
+		case r.URL.Path == "/consumers/g/instances/c1/records":
+			polls++
+			if polls == 4 { // the bridge returns nothing until the consumer group has joined
+				w.Write([]byte(`[{"value":{"job":"burst-1","status":"success","queued_s":5,"duration_s":10}}]`))
+				return
+			}
+			w.Write([]byte(`[]`))
+		default:
+			w.WriteHeader(http.StatusNoContent)
+		}
+	}))
+	defer srv.Close()
+	s, err := Consume(Bridge{URL: srv.URL, Group: "g", HTTP: srv.Client()}, "build-events")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if s.Jobs != 1 {
+		t.Fatalf("expected the record after three empty polls, got %+v", s)
+	}
+}
