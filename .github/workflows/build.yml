@@ -23,8 +23,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Restore Go build cache from S3 (cloud)
-        if: env.S3_CACHE_BUCKET != ''
-        run: aws s3 cp "s3://$S3_CACHE_BUCKET/go-build-cache.tgz" /tmp/cache.tgz && mkdir -p ~/.cache && tar -xzf /tmp/cache.tgz -C ~/.cache || echo "no cache yet"
+        # Runner-pod env (S3_CACHE_BUCKET, ECR_SAMPLE_REPO) is invisible to `if:` expressions, so the shell decides.
+        run: |
+          [ -n "${S3_CACHE_BUCKET:-}" ] || { echo "local runner: no S3 cache"; exit 0; }
+          aws s3 cp "s3://$S3_CACHE_BUCKET/go-build-cache.tgz" /tmp/cache.tgz && mkdir -p ~/.cache && tar -xzf /tmp/cache.tgz -C ~/.cache || echo "no cache yet"
       - name: Test
         working-directory: sample-app
         run: go test ./...
@@ -35,8 +37,8 @@ jobs:
           KO_DOCKER_REPO="$ARTIFACTORY_REGISTRY/docker-local/sample-app" \
             ko build --bare --insecure-registry --tags "$VERSION" --platform linux/amd64 . | tee /tmp/image.txt
       - name: Mirror image to ECR (cloud)
-        if: env.ECR_SAMPLE_REPO != ''
         run: |
+          [ -n "${ECR_SAMPLE_REPO:-}" ] || { echo "local runner: no ECR mirror"; exit 0; }
           aws ecr get-login-password --region "$AWS_REGION" | crane auth login "${ECR_SAMPLE_REPO%%/*}" -u AWS --password-stdin
           crane auth login "$ARTIFACTORY_REGISTRY" -u "$ARTIFACTORY_USER" -p "$ARTIFACTORY_PASSWORD"
           crane copy --insecure "$ARTIFACTORY_REGISTRY/docker-local/sample-app:$VERSION" "$ECR_SAMPLE_REPO:$VERSION"
@@ -48,8 +50,9 @@ jobs:
           curl -fsS -u "$ARTIFACTORY_USER:$ARTIFACTORY_PASSWORD" -T "sample-app-$VERSION-linux-amd64.tgz" \
             "$ARTIFACTORY_URL/artifactory/generic-local/sample-app/$VERSION/sample-app-$VERSION-linux-amd64.tgz"
       - name: Save Go build cache to S3 (cloud)
-        if: env.S3_CACHE_BUCKET != ''
-        run: tar -czf /tmp/cache.tgz -C ~/.cache go-build && aws s3 cp /tmp/cache.tgz "s3://$S3_CACHE_BUCKET/go-build-cache.tgz"
+        run: |
+          [ -n "${S3_CACHE_BUCKET:-}" ] || { echo "local runner: no S3 cache"; exit 0; }
+          tar -czf /tmp/cache.tgz -C ~/.cache go-build && aws s3 cp /tmp/cache.tgz "s3://$S3_CACHE_BUCKET/go-build-cache.tgz"
       - uses: ./.github/actions/build-event
         if: always()
         with:

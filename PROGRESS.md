@@ -1,6 +1,6 @@
 # Progress
 
-Cloud window start: (not started)
+Cloud window start: 2026-12-19T09:08:58Z
 
 ## Disk baseline (2026-12-19T05:50Z)
 

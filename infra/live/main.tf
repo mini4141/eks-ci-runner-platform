@@ -42,7 +42,9 @@ module "eks" {
   name                = local.name
   subnet_ids          = module.vpc.public_subnet_ids
   public_access_cidrs = [var.operator_cidr]
-  tags                = local.tags
+  # t3.medium (4 GiB) ran out of memory with Artifactory + Kafka + monitoring; t3.large is the smallest that holds them.
+  system_instance_type = "t3.large"
+  tags                 = local.tags
 }
 
 module "runner_pool" {
