@@ -8,8 +8,11 @@ if ! grep -q '^Cloud window start: 20' PROGRESS.md; then
   sed -i "s/^Cloud window start: .*/Cloud window start: $(date -u +%FT%TZ)/" PROGRESS.md
 fi
 log "terraform apply infra/live"
-(cd infra/live && terraform init -input=false >/dev/null && terraform apply -input=false -auto-approve -var "operator_cidr=$OPERATOR_IP/32" \
-  && terraform output -json > "$(winpath "$LOCAL/tf-outputs.json")")
+(cd infra/live && terraform init -input=false >/dev/null \
+  && terraform plan -input=false -var "operator_cidr=$OPERATOR_IP/32" -out=tfplan >/dev/null && terraform show -json tfplan > plan.json)
+log "Conftest gate on the live plan"
+bash scripts/conftest.sh test --no-color -p policies/terraform --namespace terraform infra/live/plan.json | tee "$LOCAL/reports/cloud-conftest.txt"
+(cd infra/live && terraform apply -input=false tfplan && terraform output -json > "$(winpath "$LOCAL/tf-outputs.json")")
 OUT="$(winpath "$LOCAL/tf-outputs.json")"
 o() { python -c "import json;v=json.load(open('$OUT'))['$1']['value'];print(v$2)" | tr -d '\r'; }
 CLUSTER=$(o cluster_name ""); ECR_RUNNER=$(o ecr_repositories "['ecrp-runner']")

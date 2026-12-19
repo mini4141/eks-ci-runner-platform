@@ -66,4 +66,65 @@ JSON
   shoot "$(winpath "$LOCAL/shots.json")"
   rm -f "$LOCAL/shots.json"
 fi
+if [ "$PHASE" = phase2 ]; then
+  export KUBECONFIG="$(winpath "$KUBECONFIG_EKS")"
+  OPERATOR_IP="$(cat "$LOCAL/operator-ip")"
+  P=proof/phase2-cloud; mkdir -p $P/tests $P/logs $P/screenshots
+  OUT="$(winpath "$LOCAL/tf-outputs.json")"
+  o() { python -c "import json;print(json.load(open('$OUT'))['$1']['value']$2)" | tr -d '\r'; }
+  B="$R/burst-cloud"
+  { cat "$B/summary.txt"; echo; echo "== jobs"; cat "$B/actions-jobs.tsv"; echo; echo "== recent runs"; cat "$B/actions-runs.txt"; } | redact > $P/tests/cloud-burst.txt
+  { echo "== runner pods sampled every 5 s (elapsed_s,runner_pods,desired_runners,run_status)"; cat "$B/scale.csv"
+    echo; echo "== arc-runners events"; cat "$B/pod-events.txt"
+    echo; echo "== nodes now"; kubectl get nodes -L role,node.kubernetes.io/instance-type
+    echo; echo "== cluster-autoscaler: runner node group scale-up/down"; kubectl -n kube-system logs deploy/cluster-autoscaler-aws-cluster-autoscaler --tail=3000 2>/dev/null | grep -iE 'scale-up|scale up|ScaleUp|scale_down|Scale-down|removing node|Final scale-up plan' | tail -25
+  } | redact > $P/logs/cloud-runner-pods.txt
+  EKS_URL="http://$(kubectl -n sample-app get svc sample-app -o jsonpath='{.status.loadBalancer.ingress[0].hostname}')"
+  K3S_URL="http://$(o k3s_public_ip ""):30080"
+  { echo "\$ curl EKS (LoadBalancer)"; curl -s -m 10 "$EKS_URL/"; echo; echo "\$ curl k3s host on EC2 (NodePort)"; curl -s -m 10 "$K3S_URL/"; echo
+    echo; echo "\$ kubectl -n argocd get applications"; kubectl -n argocd get applications
+    echo; echo "\$ kubectl -n argocd get secret -l argocd.argoproj.io/secret-type=cluster"; kubectl -n argocd get secret -l argocd.argoproj.io/secret-type=cluster
+  } | redact | sed -E 's/[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+:30080/<k3s-public-ip>:30080/g' > $P/tests/cloud-smoke.txt
+  redact < "$R/cloud-ansible-run.txt" > $P/logs/cloud-ansible-run.txt
+  kubectl -n kafka port-forward svc/ecrp-bridge-service 18080:8080 >/dev/null 2>&1 & PF1=$!
+  kubectl -n artifactory port-forward svc/artifactory 18082:8082 >/dev/null 2>&1 & PF2=$!
+  kubectl -n monitoring port-forward svc/monitoring-grafana 13000:80 >/dev/null 2>&1 & PF3=$!
+  kubectl -n argocd port-forward svc/argocd-server 18443:80 >/dev/null 2>&1 & PF4=$!
+  trap 'kill $PF1 $PF2 $PF3 $PF4 2>/dev/null' EXIT
+  sleep 6
+  { echo "\$ platformctl stats (Kafka on EKS through the Strimzi bridge)"; KAFKA_BRIDGE_URL=http://127.0.0.1:18080 "$LOCAL/platformctl.exe" stats
+    echo; echo "\$ last build events"; MSYS_NO_PATHCONV=1 kubectl -n kafka exec ecrp-dual-0 -- /opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic build-events --from-beginning --timeout-ms 10000 2>/dev/null | tail -8
+  } > $P/logs/cloud-kafka-events.txt 2>&1
+  AUTH="admin:$(cat "$LOCAL/artifactory-password")"
+  { echo "\$ Artifactory on EKS: sample-app tags"; curl -s -u "$AUTH" http://127.0.0.1:18082/artifactory/api/docker/docker-local/v2/sample-app/tags/list
+    echo; echo "\$ generic-local"; curl -s -u "$AUTH" "http://127.0.0.1:18082/artifactory/api/storage/generic-local/sample-app?list&deep=1"
+    echo; echo "\$ ECR mirror (aws ecr describe-images)"; aws ecr describe-images --region "$AWS_REGION" --repository-name eks-ci-runner-platform/sample-app --query 'imageDetails[].[imageTags[0],imagePushedAt,imageSizeInBytes]' --output text
+    echo; echo "\$ S3 build cache"; aws s3 ls "s3://$(o cache_bucket "")/" --region "$AWS_REGION"
+  } 2>&1 | redact > $P/logs/cloud-artifacts.txt
+  { echo "== terraform outputs"; python -c "import json;d=json.load(open('$OUT'));[print(k,'=',v['value']) for k,v in d.items()]"
+    echo; echo "== EKS"; aws eks describe-cluster --name "$(o cluster_name "")" --region "$AWS_REGION" --query 'cluster.[name,version,status,platformVersion]' --output text
+    aws eks list-nodegroups --cluster-name "$(o cluster_name "")" --region "$AWS_REGION" --output text
+    for ng in system runners; do aws eks describe-nodegroup --cluster-name "$(o cluster_name "")" --nodegroup-name $ng --region "$AWS_REGION" --query 'nodegroup.[nodegroupName,instanceTypes[0],scalingConfig.minSize,scalingConfig.maxSize,scalingConfig.desiredSize,status]' --output text; done
+    echo; echo "== EC2 instances tagged Project=$PROJECT"; aws ec2 describe-instances --region "$AWS_REGION" --filters "Name=tag:Project,Values=$PROJECT" "Name=instance-state-name,Values=running" --query 'Reservations[].Instances[].[InstanceId,InstanceType,Tags[?Key==`Name`]|[0].Value,MetadataOptions.HttpTokens,KeyName]' --output text
+    echo; echo "== ECR"; aws ecr describe-repositories --region "$AWS_REGION" --query "repositories[?starts_with(repositoryName,'$PROJECT/')].repositoryName" --output text
+    echo; echo "== IAM roles (IRSA)"; aws iam list-roles --query "Roles[?starts_with(RoleName,'$PROJECT')].RoleName" --output text
+    echo; echo "== VPC"; aws ec2 describe-vpcs --region "$AWS_REGION" --filters "Name=tag:Project,Values=$PROJECT" --query 'Vpcs[].[VpcId,CidrBlock]' --output text
+    echo; echo "== NAT gateways (expected none)"; aws ec2 describe-nat-gateways --region "$AWS_REGION" --filter "Name=tag:Project,Values=$PROJECT" --query 'NatGateways[].NatGatewayId' --output text
+    echo; echo "== load balancers"; kubectl get svc -A --field-selector spec.type=LoadBalancer
+    echo; echo "== helm releases"; helm list -A
+    echo; echo "== pods"; kubectl get pods -A -o wide
+  } 2>&1 | redact > $P/resources.txt
+  RUN=$(cat "$B/run-id.txt")
+  START=$(( $(date -d "$(head -1 "$B/actions-jobs.tsv" | cut -f3)" +%s) - 300 ))000; END=$(date +%s)000
+  cat > "$LOCAL/shots.json" <<JSON
+[
+ {"url":"https://github.com/$REPO/actions/runs/$RUN","file":"../../$P/screenshots/01-cloud-actions-burst.png","full":true,"delay":5000},
+ {"url":"http://127.0.0.1:13000/d/ci-runners/ci-runners?orgId=1&from=$START&to=$END&kiosk","file":"../../$P/screenshots/02-cloud-grafana-scale.png","delay":9000},
+ {"url":"http://127.0.0.1:18443/applications","file":"../../$P/screenshots/03-cloud-argocd.png","delay":7000},
+ {"url":"http://127.0.0.1:18082/ui/login/","file":"../../$P/screenshots/04-cloud-artifactory.png","login":{"user":"admin","pass":"$(cat "$LOCAL/artifactory-password")"},"after":"http://127.0.0.1:18082/ui/repos/tree/General/docker-local/sample-app","delay":9000}
+]
+JSON
+  shoot "$(winpath "$LOCAL/shots.json")" || true
+  rm -f "$LOCAL/shots.json"
+fi
 log "proof captured for $PHASE"

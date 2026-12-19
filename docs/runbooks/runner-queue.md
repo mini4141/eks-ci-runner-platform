@@ -17,7 +17,7 @@ Developers are waiting for CI. Either the scale set is at its ceiling (`maxRunne
 ## Fixes
 
 - **At the ceiling:** a temporary burst is fine; the alert resolves when the queue drains. If it repeats daily, raise `maxRunners` in `platform/arc/scale-set-values.yaml` and `max_size` of the `runner-pool` module together (`platformctl new-repo-config` renders the inputs), plan, pass Conftest, get `prod` approval, apply.
-- **Pods cannot schedule:** `kubectl describe pod` on a pending runner. `Insufficient cpu/memory` with the node group at its max: same as above. Node group at 0 and not growing: check cluster-autoscaler logs (`kubectl -n kube-system logs deploy/cluster-autoscaler`) for IAM or ASG tag errors.
+- **Pods cannot schedule:** `kubectl describe pod` on a pending runner. `Insufficient cpu/memory` with the node group at its max: same as above. Node group at 0 and not growing: check cluster-autoscaler logs (`kubectl -n kube-system logs deploy/cluster-autoscaler-aws-cluster-autoscaler`) for IAM or ASG tag errors.
 - **Runners do not register:** rotate the token: `scripts/platform-up.sh cloud` re-creates `arc-github` from `gh auth token`; then delete the listener pod so it restarts.
 - **Image pulls slow:** runner image comes from ECR (cloud) or Artifactory (local); check `kubectl get events -n arc-runners` for `Pulling` taking minutes.
 
