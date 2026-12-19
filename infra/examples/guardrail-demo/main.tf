@@ -29,13 +29,12 @@ locals {
 
 resource "aws_s3_bucket" "reports" {
   bucket = "ecrp-team-reports-example"
-  tags   = local.tags
 }
 
 resource "aws_s3_bucket_public_access_block" "reports" {
   bucket                  = aws_s3_bucket.reports.id
-  block_public_acls       = true
-  block_public_policy     = true
+  block_public_acls       = false
+  block_public_policy     = false
   ignore_public_acls      = true
   restrict_public_buckets = true
 }
@@ -45,6 +44,14 @@ resource "aws_security_group" "app" {
   description = "team app"
   vpc_id      = "vpc-00000000000000000"
   tags        = local.tags
+
+  ingress {
+    description = "SSH for debugging"
+    from_port   = 22
+    to_port     = 22
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
 
   ingress {
     description = "HTTPS from the office"
