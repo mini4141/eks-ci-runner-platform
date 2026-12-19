@@ -1,0 +1,17 @@
+# cluster-autoscaler 9.61.0: scales the runner node group 0..3 when runner pods are pending.
+autoDiscovery:
+  clusterName: eks-ci-runner-platform
+awsRegion: ap-southeast-2
+rbac:
+  serviceAccount:
+    name: cluster-autoscaler
+extraArgs:
+  scale-down-unneeded-time: 3m
+  scale-down-delay-after-add: 3m
+  skip-nodes-with-system-pods: "false"
+  balance-similar-node-groups: "false"
+nodeSelector:
+  role: system
+resources:
+  requests: { cpu: 50m, memory: 128Mi }
+  limits: { memory: 256Mi }

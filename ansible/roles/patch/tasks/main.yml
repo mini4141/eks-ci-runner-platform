@@ -22,4 +22,9 @@
 - name: Reboot when the kernel was patched (real hosts only)
   ansible.builtin.reboot:
     reboot_timeout: 600
-  when: reboot_flag.stat.exists and not (k3s_container_mode | default(false))
+  when: reboot_flag.stat.exists and (patch_reboot | default(true)) and not (k3s_container_mode | default(false))
+
+- name: Report a pending reboot when rebooting is deferred to the maintenance window
+  ansible.builtin.debug:
+    msg: "reboot required, deferred (patch_reboot=false)"
+  when: reboot_flag.stat.exists and not (patch_reboot | default(true))

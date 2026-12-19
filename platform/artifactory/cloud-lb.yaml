@@ -1,0 +1,13 @@
+# AWS only: an internal load balancer so the k3s host in the same VPC can pull from Artifactory.
+apiVersion: v1
+kind: Service
+metadata:
+  name: artifactory-internal
+  namespace: artifactory
+  annotations:
+    service.beta.kubernetes.io/aws-load-balancer-internal: "true"
+spec:
+  type: LoadBalancer
+  selector: { app: artifactory }
+  ports:
+    - { name: router, port: 8082, targetPort: router }

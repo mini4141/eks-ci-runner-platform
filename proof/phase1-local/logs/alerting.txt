@@ -1,0 +1,79 @@
+$ GET alertmanager /api/v2/alerts
+[
+    {
+        "annotations": {
+            "runbook_url": "https://github.com/mini4141/eks-ci-runner-platform/blob/main/docs/runbooks/runner-queue.md",
+            "summary": "CI jobs wait more than 2 minutes for a runner"
+        },
+        "endsAt": "2026-12-19T08:39:35.811Z",
+        "fingerprint": "8927115983f3705c",
+        "receivers": [
+            {
+                "name": "oncall"
+            }
+        ],
+        "startsAt": "2026-12-19T08:35:35.811Z",
+        "status": {
+            "inhibitedBy": [],
+            "mutedBy": [],
+            "silencedBy": [],
+            "state": "active"
+        },
+        "updatedAt": "2026-12-19T08:35:35.869Z",
+        "generatorURL": "http://monitoring-kube-prometheus-prometheus.monitoring:9090/graph?g0.expr=histogram_quantile%280.95%2C+sum+by+%28le%29+%28rate%28gha_job_startup_duration_seconds_bucket%5B5m%5D%29%29%29+%3E+120&g0.tab=1",
+        "labels": {
+            "alertname": "RunnerQueueTimeHigh",
+            "prometheus": "monitoring/monitoring-kube-prometheus-prometheus",
+            "severity": "page",
+            "team": "ci-platform"
+        }
+    }
+]
+
+$ Prometheus: p95 queue time (s) = histogram_quantile(0.95, sum by (le) (rate(gha_job_startup_duration_seconds_bucket[5m])))
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{},"value":[1797669391.489,"70"]}]}}
+
+$ Prometheus alert rules
+{
+    "status": "success",
+    "data": {
+        "groups": [
+            {
+                "name": "ci-runners",
+                "file": "/etc/prometheus/rules/prometheus-monitoring-kube-prometheus-prometheus-rulefiles-0/monitoring-runner-queue-b45de6d9-7783-45ec-ae11-bc6da995072c.yaml",
+                "rules": [
+                    {
+                        "state": "firing",
+                        "name": "RunnerQueueTimeHigh",
+                        "query": "histogram_quantile(0.95, sum by (le) (rate(gha_job_startup_duration_seconds_bucket[5m]))) > 120",
+                        "duration": 60,
+                        "keepFiringFor": 0,
+                        "labels": {
+                            "severity": "page",
+                            "team": "ci-platform"
+                        },
+                        "annotations": {
+                            "runbook_url": "https://github.com/mini4141/eks-ci-runner-platform/blob/main/docs/runbooks/runner-queue.md",
+                            "summary": "CI jobs wait more than 2 minutes for a runner"
+                        },
+                        "alerts": [
+                            {
+                                "labels": {
+                                    "alertname": "RunnerQueueTimeHigh",
+                                    "severity": "page",
+                                    "team": "ci-platform"
+                                },
+                                "annotations": {
+                                    "runbook_url": "https://github.com/mini4141/eks-ci-runner-platform/blob/main/docs/runbooks/runner-queue.md",
+                                    "summary": "CI jobs wait more than 2 minutes for a runner"
+                                },
+                                "state": "firing",
+                                "activeAt": "2026-12-19T08:34:35.811319687Z",
+                                "value": "1.41e+02"
+                            }
+                        ],
+                        "health": "ok",
+                        "evaluationTime": 0.0048721,
+
+$ kubectl -n monitoring logs deploy/oncall-webhook (pages received)
+{"page": "RunnerQueueTimeHigh", "status": "firing", "summary": "CI jobs wait more than 2 minutes for a runner", "runbook": "https://github.com/mini4141/eks-ci-runner-platform/blob/main/docs/runbooks/runner-queue.md"}
