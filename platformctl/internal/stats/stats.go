@@ -92,8 +92,9 @@ func Consume(b Bridge, topic string) (Summary, error) {
 		return Summary{}, err
 	}
 	var events []Event
-	empty := 0
-	for empty < 2 {
+	// The bridge returns nothing until the consumer group has joined: allow more empty polls before the first record.
+	empty, limit := 0, 15
+	for empty < limit {
 		var recs []struct {
 			Value Event `json:"value"`
 		}
@@ -104,7 +105,7 @@ func Consume(b Bridge, topic string) (Summary, error) {
 			empty++
 			continue
 		}
-		empty = 0
+		empty, limit = 0, 2
 		for _, r := range recs {
 			events = append(events, r.Value)
 		}
