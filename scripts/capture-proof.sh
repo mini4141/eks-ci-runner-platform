@@ -54,9 +54,9 @@ if [ "$PHASE" = phase1 ]; then
   START=$(( $(date -d "$(head -1 "$B/actions-jobs.tsv" | cut -f3)" +%s) - 180 ))000; END=$(( $(date +%s) ))000
   cat > "$LOCAL/shots.json" <<JSON
 [
+ {"url":"http://127.0.0.1:30082/ui/login/","file":"../../$P/screenshots/03-artifactory.png","login":{"user":"admin","pass":"$(cat "$LOCAL/artifactory-password")"},"after":"http://127.0.0.1:30082/ui/repos/tree/General/docker-local/sample-app","delay":9000},
  {"url":"https://github.com/$REPO/actions/runs/$RUN","file":"../../$P/screenshots/01-actions-burst.png","full":true,"delay":5000},
  {"url":"http://127.0.0.1:30030/d/ci-runners/ci-runners?orgId=1&from=$START&to=$END&kiosk","file":"../../$P/screenshots/02-grafana-scale.png","delay":9000},
- {"url":"http://127.0.0.1:30082/ui/login/","file":"../../$P/screenshots/03-artifactory.png","login":{"user":"admin","pass":"$(cat "$LOCAL/artifactory-password")"},"after":"http://127.0.0.1:30082/ui/repos/tree/General/docker-local/sample-app","delay":9000},
  {"url":"http://127.0.0.1:30443/applications?view=tree","file":"../../$P/screenshots/04-argocd.png","delay":7000},
  {"url":"https://github.com/$REPO/actions/runs/$CI_RUN","file":"../../$P/screenshots/05-ci.png","delay":5000},
  {"url":"https://github.com/$REPO/actions/runs/$BLOCK_RUN","file":"../../$P/screenshots/06-conftest-blocked.png","delay":5000},

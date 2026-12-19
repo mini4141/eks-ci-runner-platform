@@ -1,0 +1,40 @@
+== infra/modules/eks/
+[32m[1mSuccess![0m The configuration is valid.
+[0m
+tests\eks.tftest.hcl... [37min progress[0m
+[0m  run "cluster_uses_api_auth_and_two_system_nodes"... [32mpass[0m[0m
+  run "oidc_issuer_output_has_no_scheme"... [32mpass[0m[0m
+tests\eks.tftest.hcl... [37mtearing down[0m
+[0mtests\eks.tftest.hcl... [32mpass[0m[0m
+
+[32mSuccess![0m[0m 2 passed, 0 failed.
+== infra/modules/k3s-host/
+[32m[1mSuccess![0m The configuration is valid.
+[0m
+tests\k3s_host.tftest.hcl... [37min progress[0m
+[0m  run "no_ssh_imdsv2_and_api_only_from_vpc"... [32mpass[0m[0m
+  run "refuses_world_open_app_port"... [32mpass[0m[0m
+tests\k3s_host.tftest.hcl... [37mtearing down[0m
+[0mtests\k3s_host.tftest.hcl... [32mpass[0m[0m
+
+[32mSuccess![0m[0m 2 passed, 0 failed.
+== infra/modules/runner-pool/
+[32m[1mSuccess![0m The configuration is valid.
+[0m
+tests\runner_pool.tftest.hcl... [37min progress[0m
+[0m  run "pool_scales_from_zero_and_is_tainted"... [32mpass[0m[0m
+  run "rejects_unknown_capacity_type"... [32mpass[0m[0m
+tests\runner_pool.tftest.hcl... [37mtearing down[0m
+[0mtests\runner_pool.tftest.hcl... [32mpass[0m[0m
+
+[32mSuccess![0m[0m 2 passed, 0 failed.
+== infra/modules/vpc/
+[32m[1mSuccess![0m The configuration is valid.
+[0m
+tests\vpc.tftest.hcl... [37min progress[0m
+[0m  run "one_public_subnet_per_az_and_no_nat"... [32mpass[0m[0m
+  run "rejects_a_single_az"... [32mpass[0m[0m
+tests\vpc.tftest.hcl... [37mtearing down[0m
+[0mtests\vpc.tftest.hcl... [32mpass[0m[0m
+
+[32mSuccess![0m[0m 2 passed, 0 failed.

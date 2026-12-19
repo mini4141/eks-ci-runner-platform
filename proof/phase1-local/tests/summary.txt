@@ -1,0 +1,8 @@
+PASS  go-test
+PASS  python-test
+PASS  terraform-test
+PASS  tflint
+PASS  conftest
+PASS  helm-lint
+PASS  ansible-check
+PASS  headline-burst (scripts/burst-test.sh local 20: 20/20 jobs, pods 0 -> 6 -> 0 in 530 s)

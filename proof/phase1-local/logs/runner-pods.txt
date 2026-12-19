@@ -1,0 +1,232 @@
+== runner pods sampled every 5 s (elapsed_s,runner_pods,desired_runners,run_status)
+elapsed_s,runner_pods,desired_runners,run_status
+12,0,6,queued
+19,6,6,queued
+27,6,6,queued
+36,6,6,queued
+51,6,6,queued
+64,6,6,queued
+74,6,6,queued
+85,6,6,queued
+92,6,6,queued
+102,6,6,queued
+110,6,6,queued
+118,1,6,queued
+127,5,6,queued
+135,5,6,queued
+146,5,6,queued
+154,5,6,queued
+163,5,6,queued
+170,5,6,queued
+178,6,6,queued
+202,6,6,queued
+212,5,4,queued
+220,3,6,queued
+227,3,6,queued
+235,3,6,queued
+245,3,6,queued
+256,3,6,queued
+264,6,6,queued
+272,6,6,queued
+280,6,6,queued
+288,6,6,queued
+297,6,6,queued
+304,5,6,queued
+312,5,6,queued
+319,5,6,queued
+327,5,6,queued
+334,5,6,queued
+341,5,6,queued
+348,5,6,queued
+356,2,2,queued
+364,1,2,queued
+371,1,2,queued
+378,1,2,queued
+386,1,2,queued
+394,0,1,queued
+401,0,1,queued
+408,0,1,queued
+415,0,1,queued
+422,0,1,queued
+429,0,1,queued
+436,0,1,queued
+444,1,1,queued
+451,1,1,in_progress
+458,1,1,in_progress
+465,1,1,in_progress
+473,1,1,in_progress
+480,1,1,in_progress
+487,1,1,in_progress
+494,1,1,in_progress
+501,1,1,in_progress
+508,1,1,in_progress
+516,1,1,in_progress
+523,1,1,in_progress
+530,0,0,completed
+
+== arc-runners events
+LAST SEEN   TYPE     REASON      OBJECT                           MESSAGE
+6m4s        Normal   Scheduled   pod/eks-ephemeral-runner-8pk2p   Successfully assigned arc-runners/eks-ephemeral-runner-8pk2p to ecrp-worker
+18m         Normal   Scheduled   pod/eks-ephemeral-runner-cpxbv   Successfully assigned arc-runners/eks-ephemeral-runner-cpxbv to ecrp-worker
+18m         Normal   Scheduled   pod/eks-ephemeral-runner-hbjld   Successfully assigned arc-runners/eks-ephemeral-runner-hbjld to ecrp-worker
+16m         Normal   Scheduled   pod/eks-ephemeral-runner-h9f9t   Successfully assigned arc-runners/eks-ephemeral-runner-h9f9t to ecrp-worker
+6m56s       Normal   Scheduled   pod/eks-ephemeral-runner-49qbg   Successfully assigned arc-runners/eks-ephemeral-runner-49qbg to ecrp-worker
+6m55s       Normal   Scheduled   pod/eks-ephemeral-runner-zcd2h   Successfully assigned arc-runners/eks-ephemeral-runner-zcd2h to ecrp-worker
+6m54s       Normal   Scheduled   pod/eks-ephemeral-runner-zb4lg   Successfully assigned arc-runners/eks-ephemeral-runner-zb4lg to ecrp-worker
+94s         Normal   Scheduled   pod/eks-ephemeral-runner-wbqtr   Successfully assigned arc-runners/eks-ephemeral-runner-wbqtr to ecrp-worker
+18m         Normal   Scheduled   pod/eks-ephemeral-runner-4tpwq   Successfully assigned arc-runners/eks-ephemeral-runner-4tpwq to ecrp-worker
+4m34s       Normal   Scheduled   pod/eks-ephemeral-runner-9w68x   Successfully assigned arc-runners/eks-ephemeral-runner-9w68x to ecrp-worker
+5m21s       Normal   Scheduled   pod/eks-ephemeral-runner-qw4g8   Successfully assigned arc-runners/eks-ephemeral-runner-qw4g8 to ecrp-worker
+8m42s       Normal   Scheduled   pod/eks-ephemeral-runner-kfdhw   Successfully assigned arc-runners/eks-ephemeral-runner-kfdhw to ecrp-worker
+13m         Normal   Scheduled   pod/eks-ephemeral-runner-5dffk   Successfully assigned arc-runners/eks-ephemeral-runner-5dffk to ecrp-worker
+3m52s       Normal   Scheduled   pod/eks-ephemeral-runner-h7mdc   Successfully assigned arc-runners/eks-ephemeral-runner-h7mdc to ecrp-worker
+13m         Normal   Scheduled   pod/eks-ephemeral-runner-glsc5   Successfully assigned arc-runners/eks-ephemeral-runner-glsc5 to ecrp-worker
+16m         Normal   Scheduled   pod/eks-ephemeral-runner-kvfwz   Successfully assigned arc-runners/eks-ephemeral-runner-kvfwz to ecrp-worker
+8m41s       Normal   Scheduled   pod/eks-ephemeral-runner-5h9lr   Successfully assigned arc-runners/eks-ephemeral-runner-5h9lr to ecrp-worker
+8m41s       Normal   Scheduled   pod/eks-ephemeral-runner-f449d   Successfully assigned arc-runners/eks-ephemeral-runner-f449d to ecrp-worker
+4m35s       Normal   Scheduled   pod/eks-ephemeral-runner-lwb5l   Successfully assigned arc-runners/eks-ephemeral-runner-lwb5l to ecrp-worker
+16m         Normal   Scheduled   pod/eks-ephemeral-runner-m949t   Successfully assigned arc-runners/eks-ephemeral-runner-m949t to ecrp-worker
+8m41s       Normal   Scheduled   pod/eks-ephemeral-runner-8mg58   Successfully assigned arc-runners/eks-ephemeral-runner-8mg58 to ecrp-worker
+12m         Normal   Scheduled   pod/eks-ephemeral-runner-w64fg   Successfully assigned arc-runners/eks-ephemeral-runner-w64fg to ecrp-worker
+16m         Normal   Scheduled   pod/eks-ephemeral-runner-k4pkx   Successfully assigned arc-runners/eks-ephemeral-runner-k4pkx to ecrp-worker
+13m         Normal   Scheduled   pod/eks-ephemeral-runner-q2xv4   Successfully assigned arc-runners/eks-ephemeral-runner-q2xv4 to ecrp-worker
+4m34s       Normal   Scheduled   pod/eks-ephemeral-runner-bvxhp   Successfully assigned arc-runners/eks-ephemeral-runner-bvxhp to ecrp-worker
+5m22s       Normal   Scheduled   pod/eks-ephemeral-runner-dsrlp   Successfully assigned arc-runners/eks-ephemeral-runner-dsrlp to ecrp-worker
+18m         Normal   Scheduled   pod/eks-ephemeral-runner-9c772   Successfully assigned arc-runners/eks-ephemeral-runner-9c772 to ecrp-worker
+18m         Normal   Scheduled   pod/eks-ephemeral-runner-pwctd   Successfully assigned arc-runners/eks-ephemeral-runner-pwctd to ecrp-worker
+13m         Normal   Scheduled   pod/eks-ephemeral-runner-8qxbl   Successfully assigned arc-runners/eks-ephemeral-runner-8qxbl to ecrp-worker
+13m         Normal   Scheduled   pod/eks-ephemeral-runner-cd5f7   Successfully assigned arc-runners/eks-ephemeral-runner-cd5f7 to ecrp-worker
+40m         Normal   Scheduled   pod/eks-ephemeral-runner-dqn8z   Successfully assigned arc-runners/eks-ephemeral-runner-dqn8z to ecrp-worker
+8m41s       Normal   Scheduled   pod/eks-ephemeral-runner-d7v4r   Successfully assigned arc-runners/eks-ephemeral-runner-d7v4r to ecrp-worker
+6m55s       Normal   Scheduled   pod/eks-ephemeral-runner-8wwfs   Successfully assigned arc-runners/eks-ephemeral-runner-8wwfs to ecrp-worker
+16m         Normal   Scheduled   pod/eks-ephemeral-runner-qnwwl   Successfully assigned arc-runners/eks-ephemeral-runner-qnwwl to ecrp-worker
+4m35s       Normal   Scheduled   pod/eks-ephemeral-runner-tvdhh   Successfully assigned arc-runners/eks-ephemeral-runner-tvdhh to ecrp-worker
+11m         Normal   Scheduled   pod/eks-ephemeral-runner-mb9f8   Successfully assigned arc-runners/eks-ephemeral-runner-mb9f8 to ecrp-worker
+16m         Normal   Scheduled   pod/eks-ephemeral-runner-96gzn   Successfully assigned arc-runners/eks-ephemeral-runner-96gzn to ecrp-worker
+18m         Normal   Scheduled   pod/eks-ephemeral-runner-2xbxj   Successfully assigned arc-runners/eks-ephemeral-runner-2xbxj to ecrp-worker
+6m55s       Normal   Scheduled   pod/eks-ephemeral-runner-pdv85   Successfully assigned arc-runners/eks-ephemeral-runner-pdv85 to ecrp-worker
+8m42s       Normal   Scheduled   pod/eks-ephemeral-runner-cgrr5   Successfully assigned arc-runners/eks-ephemeral-runner-cgrr5 to ecrp-worker
+14m         Normal   Scheduled   pod/eks-ephemeral-runner-97g6m   Successfully assigned arc-runners/eks-ephemeral-runner-97g6m to ecrp-worker
+40m         Normal   Pulled      pod/eks-ephemeral-runner-dqn8z   Container image "ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+40m         Normal   Created     pod/eks-ephemeral-runner-dqn8z   Container created
+40m         Normal   Started     pod/eks-ephemeral-runner-dqn8z   Container started
+18m         Normal   Pulled      pod/eks-ephemeral-runner-pwctd   Container image "ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+18m         Normal   Created     pod/eks-ephemeral-runner-pwctd   Container created
+18m         Normal   Pulled      pod/eks-ephemeral-runner-4tpwq   Container image "ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+18m         Normal   Created     pod/eks-ephemeral-runner-4tpwq   Container created
+18m         Normal   Started     pod/eks-ephemeral-runner-pwctd   Container started
+18m         Normal   Pulled      pod/eks-ephemeral-runner-2xbxj   Container image "ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+18m         Normal   Started     pod/eks-ephemeral-runner-4tpwq   Container started
+18m         Normal   Pulled      pod/eks-ephemeral-runner-hbjld   Container image "ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+18m         Normal   Created     pod/eks-ephemeral-runner-9c772   Container created
+18m         Normal   Pulled      pod/eks-ephemeral-runner-9c772   Container image "ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+18m         Normal   Started     pod/eks-ephemeral-runner-cpxbv   Container started
+18m         Normal   Started     pod/eks-ephemeral-runner-2xbxj   Container started
+18m         Normal   Created     pod/eks-ephemeral-runner-hbjld   Container created
+18m         Normal   Started     pod/eks-ephemeral-runner-9c772   Container started
+18m         Normal   Created     pod/eks-ephemeral-runner-2xbxj   Container created
+18m         Normal   Created     pod/eks-ephemeral-runner-cpxbv   Container created
+18m         Normal   Started     pod/eks-ephemeral-runner-hbjld   Container started
+18m         Normal   Pulled      pod/eks-ephemeral-runner-cpxbv   Container image "ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+16m         Normal   Created     pod/eks-ephemeral-runner-h9f9t   Container created
+16m         Normal   Pulled      pod/eks-ephemeral-runner-k4pkx   Container image "ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+16m         Normal   Created     pod/eks-ephemeral-runner-k4pkx   Container created
+16m         Normal   Pulled      pod/eks-ephemeral-runner-h9f9t   Container image "ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+16m         Normal   Started     pod/eks-ephemeral-runner-h9f9t   Container started
+16m         Normal   Started     pod/eks-ephemeral-runner-kvfwz   Container started
+16m         Normal   Started     pod/eks-ephemeral-runner-k4pkx   Container started
+16m         Normal   Started     pod/eks-ephemeral-runner-m949t   Container started
+16m         Normal   Created     pod/eks-ephemeral-runner-m949t   Container created
+16m         Normal   Pulled      pod/eks-ephemeral-runner-m949t   Container image "ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+16m         Normal   Pulled      pod/eks-ephemeral-runner-96gzn   Container image "ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+16m         Normal   Pulled      pod/eks-ephemeral-runner-kvfwz   Container image "ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+16m         Normal   Pulled      pod/eks-ephemeral-runner-qnwwl   Container image "ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+16m         Normal   Created     pod/eks-ephemeral-runner-kvfwz   Container created
+16m         Normal   Created     pod/eks-ephemeral-runner-qnwwl   Container created
+16m         Normal   Started     pod/eks-ephemeral-runner-96gzn   Container started
+16m         Normal   Started     pod/eks-ephemeral-runner-qnwwl   Container started
+16m         Normal   Created     pod/eks-ephemeral-runner-96gzn   Container created
+14m         Normal   Pulled      pod/eks-ephemeral-runner-97g6m   Container image "ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+14m         Normal   Started     pod/eks-ephemeral-runner-97g6m   Container started
+14m         Normal   Created     pod/eks-ephemeral-runner-97g6m   Container created
+13m         Normal   Pulled      pod/eks-ephemeral-runner-glsc5   Container image "ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+13m         Normal   Created     pod/eks-ephemeral-runner-5dffk   Container created
+13m         Normal   Started     pod/eks-ephemeral-runner-5dffk   Container started
+13m         Normal   Created     pod/eks-ephemeral-runner-glsc5   Container created
+13m         Normal   Pulled      pod/eks-ephemeral-runner-8qxbl   Container image "ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+13m         Normal   Pulled      pod/eks-ephemeral-runner-5dffk   Container image "ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+13m         Normal   Pulled      pod/eks-ephemeral-runner-cd5f7   Container image "ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+13m         Normal   Created     pod/eks-ephemeral-runner-cd5f7   Container created
+13m         Normal   Started     pod/eks-ephemeral-runner-q2xv4   Container started
+13m         Normal   Created     pod/eks-ephemeral-runner-q2xv4   Container created
+13m         Normal   Pulled      pod/eks-ephemeral-runner-q2xv4   Container image "ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+13m         Normal   Created     pod/eks-ephemeral-runner-8qxbl   Container created
+13m         Normal   Started     pod/eks-ephemeral-runner-cd5f7   Container started
+13m         Normal   Started     pod/eks-ephemeral-runner-8qxbl   Container started
+13m         Normal   Started     pod/eks-ephemeral-runner-glsc5   Container started
+12m         Normal   Pulled      pod/eks-ephemeral-runner-w64fg   Container image "ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+12m         Normal   Started     pod/eks-ephemeral-runner-w64fg   Container started
+12m         Normal   Created     pod/eks-ephemeral-runner-w64fg   Container created
+11m         Normal   Created     pod/eks-ephemeral-runner-mb9f8   Container created
+11m         Normal   Pulled      pod/eks-ephemeral-runner-mb9f8   Container image "ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+11m         Normal   Started     pod/eks-ephemeral-runner-mb9f8   Container started
+8m41s       Normal   Pulled      pod/eks-ephemeral-runner-cgrr5   Container image "ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+8m41s       Normal   Started     pod/eks-ephemeral-runner-cgrr5   Container started
+8m41s       Normal   Pulled      pod/eks-ephemeral-runner-kfdhw   Container image "ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+8m41s       Normal   Created     pod/eks-ephemeral-runner-kfdhw   Container created
+8m41s       Normal   Started     pod/eks-ephemeral-runner-kfdhw   Container started
+8m41s       Normal   Pulled      pod/eks-ephemeral-runner-d7v4r   Container image "ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+8m41s       Normal   Created     pod/eks-ephemeral-runner-f449d   Container created
+8m41s       Normal   Pulled      pod/eks-ephemeral-runner-f449d   Container image "ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+8m41s       Normal   Created     pod/eks-ephemeral-runner-d7v4r   Container created
+8m41s       Normal   Created     pod/eks-ephemeral-runner-cgrr5   Container created
+8m40s       Normal   Pulled      pod/eks-ephemeral-runner-8mg58   Container image "ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+8m40s       Normal   Pulled      pod/eks-ephemeral-runner-5h9lr   Container image "ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+8m40s       Normal   Created     pod/eks-ephemeral-runner-5h9lr   Container created
+8m40s       Normal   Started     pod/eks-ephemeral-runner-d7v4r   Container started
+8m40s       Normal   Started     pod/eks-ephemeral-runner-8mg58   Container started
+8m40s       Normal   Started     pod/eks-ephemeral-runner-f449d   Container started
+8m40s       Normal   Created     pod/eks-ephemeral-runner-8mg58   Container created
+8m40s       Normal   Started     pod/eks-ephemeral-runner-5h9lr   Container started
+6m55s       Normal   Created     pod/eks-ephemeral-runner-8wwfs   Container created
+6m55s       Normal   Pulled      pod/eks-ephemeral-runner-8wwfs   Container image "ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+6m55s       Normal   Pulled      pod/eks-ephemeral-runner-49qbg   Container image "ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+6m55s       Normal   Created     pod/eks-ephemeral-runner-49qbg   Container created
+6m54s       Normal   Started     pod/eks-ephemeral-runner-49qbg   Container started
+6m54s       Normal   Created     pod/eks-ephemeral-runner-zcd2h   Container created
+6m54s       Normal   Pulled      pod/eks-ephemeral-runner-pdv85   Container image "ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+6m54s       Normal   Started     pod/eks-ephemeral-runner-8wwfs   Container started
+6m54s       Normal   Pulled      pod/eks-ephemeral-runner-zcd2h   Container image "ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+6m53s       Normal   Created     pod/eks-ephemeral-runner-zb4lg   Container created
+6m53s       Normal   Started     pod/eks-ephemeral-runner-zb4lg   Container started
+6m53s       Normal   Started     pod/eks-ephemeral-runner-pdv85   Container started
+6m53s       Normal   Pulled      pod/eks-ephemeral-runner-zb4lg   Container image "ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+6m53s       Normal   Created     pod/eks-ephemeral-runner-pdv85   Container created
+6m53s       Normal   Started     pod/eks-ephemeral-runner-zcd2h   Container started
+6m3s        Normal   Started     pod/eks-ephemeral-runner-8pk2p   Container started
+6m3s        Normal   Created     pod/eks-ephemeral-runner-8pk2p   Container created
+6m3s        Normal   Pulled      pod/eks-ephemeral-runner-8pk2p   Container image "ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+5m22s       Normal   Pulled      pod/eks-ephemeral-runner-dsrlp   Container image "ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+5m21s       Normal   Created     pod/eks-ephemeral-runner-dsrlp   Container created
+5m21s       Normal   Started     pod/eks-ephemeral-runner-dsrlp   Container started
+5m20s       Normal   Created     pod/eks-ephemeral-runner-qw4g8   Container created
+5m20s       Normal   Started     pod/eks-ephemeral-runner-qw4g8   Container started
+5m20s       Normal   Pulled      pod/eks-ephemeral-runner-qw4g8   Container image "ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+4m33s       Normal   Created     pod/eks-ephemeral-runner-tvdhh   Container created
+4m33s       Normal   Pulled      pod/eks-ephemeral-runner-bvxhp   Container image "ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+4m33s       Normal   Pulled      pod/eks-ephemeral-runner-lwb5l   Container image "ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+4m33s       Normal   Pulled      pod/eks-ephemeral-runner-tvdhh   Container image "ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+4m33s       Normal   Pulled      pod/eks-ephemeral-runner-9w68x   Container image "ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+4m32s       Normal   Started     pod/eks-ephemeral-runner-lwb5l   Container started
+4m32s       Normal   Started     pod/eks-ephemeral-runner-9w68x   Container started
+4m32s       Normal   Created     pod/eks-ephemeral-runner-9w68x   Container created
+4m32s       Normal   Created     pod/eks-ephemeral-runner-bvxhp   Container created
+4m32s       Normal   Started     pod/eks-ephemeral-runner-bvxhp   Container started
+4m32s       Normal   Started     pod/eks-ephemeral-runner-tvdhh   Container started
+4m32s       Normal   Created     pod/eks-ephemeral-runner-lwb5l   Container created
+3m52s       Normal   Started     pod/eks-ephemeral-runner-h7mdc   Container started
+3m52s       Normal   Pulled      pod/eks-ephemeral-runner-h7mdc   Container image "ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+3m52s       Normal   Created     pod/eks-ephemeral-runner-h7mdc   Container created
+94s         Normal   Pulled      pod/eks-ephemeral-runner-wbqtr   Container image "ecrp-runner:2.339.1" already present on machine and can be accessed by the pod
+94s         Normal   Created     pod/eks-ephemeral-runner-wbqtr   Container created
+94s         Normal   Started     pod/eks-ephemeral-runner-wbqtr   Container started

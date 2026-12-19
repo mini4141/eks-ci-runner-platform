@@ -1,0 +1,34 @@
+$ GET /artifactory/api/repositories
+[ {
+  "key" : "docker-local",
+  "type" : "LOCAL",
+  "url" : "http://127.0.0.1:30082/artifactory/docker-local",
+  "packageType" : "Docker"
+}, {
+  "key" : "generic-local",
+  "type" : "LOCAL",
+  "url" : "http://127.0.0.1:30082/artifactory/generic-local",
+  "packageType" : "Generic"
+}, {
+  "key" : "docker-remote",
+  "type" : "REMOTE",
+  "url" : "https://registry-1.docker.io/",
+  "packageType" : "Docker"
+}, {
+  "key" : "docker",
+  "type" : "VIRTUAL",
+  "url" : "http://127.0.0.1:30082/artifactory/docker",
+  "packageType" : "Docker"
+} ]
+$ GET docker-local sample-app tags
+{
+  "name" : "sample-app",
+  "tags" : [ "sha256-4576fbf57f5f5e1494947284f2bf174b23573336fe38cf2588e42af502862f97.sbom", "sha256-460a3e47109b02592b6be4f42b9cc5a7811672d64ef6463fcdea0c7e4b3850a7.sbom", "v1.0.0", "v1.0.1" ]
+}
+$ GET generic-local sample-app tarballs
+{
+  "errors" : [ {
+    "status" : 400,
+    "message" : "This REST API is available only in Artifactory Pro (see: jfrog.com/artifactory/features). If you are already running Artifactory Pro please make sure your server is activated with a valid license key.\n"
+  } ]
+}

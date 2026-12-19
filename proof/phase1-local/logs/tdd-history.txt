@@ -1,0 +1,6 @@
+7d7c4e3 2026-12-19 12:57:25 +0700 test(platformctl): failing tests for runners status and stats
+4bbf06a 2026-12-19 12:58:52 +0700 feat(platformctl): runners status and stats make the tests pass
+05d46f2 2026-12-19 12:58:53 +0700 test(platformctl): failing test for new-repo-config
+e0315be 2026-12-19 12:59:38 +0700 feat(platformctl): new-repo-config renders module inputs, CLI entry point
+39a9e77 2026-12-19 15:19:48 +0700 test(platformctl): stats waits for the consumer group to join (fails)
+b4fe70a 2026-12-19 15:19:49 +0700 fix(platformctl): allow empty polls before the first record

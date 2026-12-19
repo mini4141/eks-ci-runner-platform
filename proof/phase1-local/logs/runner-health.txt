@@ -1,0 +1,1 @@
+$ kubectl -n arc-runners logs (runner-health CronJob, last runs)

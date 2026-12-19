@@ -1,0 +1,23 @@
+$ k3s kubectl get nodes -o wide
+NAME          STATUS   ROLES           AGE   VERSION         INTERNAL-IP   EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION                      CONTAINER-RUNTIME
+ecrp-onprem   Ready    control-plane   47m   v1.35.12+k3s1   172.19.0.4    <none>        Ubuntu 24.04.5 LTS   6.18.33.2-microsoft-standard-WSL2   containerd://2.2.10-k3s1
+
+$ k3s kubectl -n sample-app get pods,svc -o wide
+NAME                              READY   STATUS    RESTARTS   AGE   IP          NODE          NOMINATED NODE   READINESS GATES
+pod/sample-app-5fb9f947bc-hfww9   1/1     Running   0          15m   10.42.0.5   ecrp-onprem   <none>           <none>
+
+NAME                 TYPE       CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE   SELECTOR
+service/sample-app   NodePort   10.43.218.124   <none>        80:30080/TCP   45m   app=sample-app
+
+$ curl kind (EKS stand-in) http://127.0.0.1:30080/
+{"app":"sample-app","cluster":"kind","version":"v1.0.1"}
+
+$ curl k3s on-prem stand-in http://127.0.0.1:30081/
+{"app":"sample-app","cluster":"k3s-onprem","version":"v1.0.1"}
+
+
+$ kubectl -n argocd get applications
+NAME                    SYNC STATUS   HEALTH STATUS
+root                    Synced        Healthy
+sample-app-k3s-onprem   Synced        Healthy
+sample-app-kind         Synced        Healthy

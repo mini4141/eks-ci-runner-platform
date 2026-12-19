@@ -1,0 +1,183 @@
+== terraform plan (infra/github)
+data.github_user.owner: Reading...
+data.github_user.owner: Read complete after 1s [id=36650440]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # github_actions_variable.this["ARTIFACT_REPO"] will be created
+  + resource "github_actions_variable" "this" {
+      + created_at    = (known after apply)
+      + id            = (known after apply)
+      + repository    = "eks-ci-runner-platform"
+      + repository_id = (known after apply)
+      + updated_at    = (known after apply)
+      + value         = "generic-local"
+      + variable_name = "ARTIFACT_REPO"
+    }
+
+  # github_actions_variable.this["BUILD_EVENTS_TOPIC"] will be created
+  + resource "github_actions_variable" "this" {
+      + created_at    = (known after apply)
+      + id            = (known after apply)
+      + repository    = "eks-ci-runner-platform"
+      + repository_id = (known after apply)
+      + updated_at    = (known after apply)
+      + value         = "build-events"
+      + variable_name = "BUILD_EVENTS_TOPIC"
+    }
+
+  # github_actions_variable.this["IMAGE_REPO"] will be created
+  + resource "github_actions_variable" "this" {
+      + created_at    = (known after apply)
+      + id            = (known after apply)
+      + repository    = "eks-ci-runner-platform"
+      + repository_id = (known after apply)
+      + updated_at    = (known after apply)
+      + value         = "docker-local"
+      + variable_name = "IMAGE_REPO"
+    }
+
+  # github_actions_variable.this["RUNNER_SCALE_SET"] will be created
+  + resource "github_actions_variable" "this" {
+      + created_at    = (known after apply)
+      + id            = (known after apply)
+      + repository    = "eks-ci-runner-platform"
+      + repository_id = (known after apply)
+      + updated_at    = (known after apply)
+      + value         = "eks-ephemeral"
+      + variable_name = "RUNNER_SCALE_SET"
+    }
+
+  # github_repository_environment.prod will be created
+  + resource "github_repository_environment" "prod" {
+      + can_admins_bypass   = true
+      + environment         = "prod"
+      + id                  = (known after apply)
+      + prevent_self_review = false
+      + repository          = "eks-ci-runner-platform"
+      + repository_id       = (known after apply)
+
+      + deployment_branch_policy {
+          + custom_branch_policies = true
+          + protected_branches     = false
+        }
+
+      + reviewers {
+          + users = [
+              + 36650440,
+            ]
+        }
+    }
+
+  # github_repository_environment_deployment_policy.prod_main will be created
+  + resource "github_repository_environment_deployment_policy" "prod_main" {
+      + branch_pattern = "main"
+      + environment    = "prod"
+      + id             = (known after apply)
+      + policy_id      = (known after apply)
+      + repository     = "eks-ci-runner-platform"
+      + repository_id  = (known after apply)
+    }
+
+  # github_repository_ruleset.main will be created
+  + resource "github_repository_ruleset" "main" {
+      + enforcement = "active"
+      + etag        = (known after apply)
+      + id          = (known after apply)
+      + name        = "main-guardrails"
+      + node_id     = (known after apply)
+      + repository  = "eks-ci-runner-platform"
+      + ruleset_id  = (known after apply)
+      + target      = "branch"
+
+      + bypass_actors {
+          + actor_id    = 5
+          + actor_type  = "RepositoryRole"
+          + bypass_mode = "always"
+        }
+
+      + conditions {
+          + ref_name {
+              + exclude = []
+              + include = [
+                  + "~DEFAULT_BRANCH",
+                ]
+            }
+        }
+
+      + rules {
+          + deletion                      = true
+          + non_fast_forward              = true
+          + update_allows_fetch_and_merge = false
+
+          + required_status_checks {
+              + do_not_enforce_on_create             = false
+              + strict_required_status_checks_policy = false
+
+              + required_check {
+                  + context        = "ci"
+                  + integration_id = 0
+                }
+            }
+        }
+    }
+
+Plan: 7 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + environment = "prod"
+  + ruleset_id  = (known after apply)
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to: tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "tfplan"
+
+== apply
+github_actions_variable.this["BUILD_EVENTS_TOPIC"]: Creating...
+github_actions_variable.this["ARTIFACT_REPO"]: Creating...
+github_actions_variable.this["RUNNER_SCALE_SET"]: Creating...
+github_actions_variable.this["IMAGE_REPO"]: Creating...
+github_repository_environment.prod: Creating...
+github_repository_ruleset.main: Creating...
+github_repository_environment.prod: Creation complete after 10s [id=eks-ci-runner-platform:prod]
+github_repository_environment_deployment_policy.prod_main: Creating...
+github_repository_ruleset.main: Creation complete after 10s [id=29973245]
+github_actions_variable.this["IMAGE_REPO"]: Still creating... [00m10s elapsed]
+github_actions_variable.this["ARTIFACT_REPO"]: Still creating... [00m10s elapsed]
+github_actions_variable.this["BUILD_EVENTS_TOPIC"]: Still creating... [00m10s elapsed]
+github_actions_variable.this["RUNNER_SCALE_SET"]: Still creating... [00m10s elapsed]
+github_actions_variable.this["RUNNER_SCALE_SET"]: Creation complete after 12s [id=eks-ci-runner-platform:RUNNER_SCALE_SET]
+github_actions_variable.this["BUILD_EVENTS_TOPIC"]: Creation complete after 12s [id=eks-ci-runner-platform:BUILD_EVENTS_TOPIC]
+github_actions_variable.this["IMAGE_REPO"]: Creation complete after 14s [id=eks-ci-runner-platform:IMAGE_REPO]
+github_actions_variable.this["ARTIFACT_REPO"]: Creation complete after 14s [id=eks-ci-runner-platform:ARTIFACT_REPO]
+github_repository_environment_deployment_policy.prod_main: Creation complete after 4s [id=eks-ci-runner-platform:prod:71671885]
+
+Apply complete! Resources: 7 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+environment = "prod"
+ruleset_id = 29973245
+
+== plan after apply (drift check)
+data.github_user.owner: Reading...
+github_actions_variable.this["IMAGE_REPO"]: Refreshing state... [id=eks-ci-runner-platform:IMAGE_REPO]
+github_actions_variable.this["RUNNER_SCALE_SET"]: Refreshing state... [id=eks-ci-runner-platform:RUNNER_SCALE_SET]
+github_actions_variable.this["ARTIFACT_REPO"]: Refreshing state... [id=eks-ci-runner-platform:ARTIFACT_REPO]
+github_repository_ruleset.main: Refreshing state... [id=29973245]
+github_actions_variable.this["BUILD_EVENTS_TOPIC"]: Refreshing state... [id=eks-ci-runner-platform:BUILD_EVENTS_TOPIC]
+data.github_user.owner: Read complete after 3s [id=36650440]
+github_repository_environment.prod: Refreshing state... [id=eks-ci-runner-platform:prod]
+github_repository_environment_deployment_policy.prod_main: Refreshing state... [id=eks-ci-runner-platform:prod:71671885]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.

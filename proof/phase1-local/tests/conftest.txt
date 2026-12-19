@@ -1,0 +1,25 @@
+ok   terraform tags_pass.json -> pass
+ok   terraform tags_fail.json -> fail
+       FAIL - policies/terraform/fixtures/tags_fail.json - terraform - aws_vpc.main is missing required tags ["Ephemeral", "ManagedBy", "Owner", "Project"]
+ok   terraform s3_pass.json -> pass
+ok   terraform s3_fail.json -> fail
+       FAIL - policies/terraform/fixtures/s3_fail.json - terraform - aws_s3_bucket_public_access_block.b sets block_public_acls = false: S3 buckets must not be public
+ok   terraform ssh_pass.json -> pass
+ok   terraform ssh_fail.json -> fail
+       FAIL - policies/terraform/fixtures/ssh_fail.json - terraform - aws_security_group.s opens SSH (22) to 0.0.0.0/0
+ok   kubernetes pod_pass.yaml -> pass
+ok   kubernetes pod_fail.yaml -> fail
+       FAIL - policies/kubernetes/fixtures/pod_fail.yaml - kubernetes - Deployment/bad: container "app" must not be privileged
+       FAIL - policies/kubernetes/fixtures/pod_fail.yaml - kubernetes - Deployment/bad: container "app" must run as non-root
+       FAIL - policies/kubernetes/fixtures/pod_fail.yaml - kubernetes - Deployment/bad: container "app" needs a memory limit
+== guardrail-demo plan
+
+7 tests, 7 passed, 0 warnings, 0 failures, 0 exceptions
+Pulled: ghcr.io/actions/actions-runner-controller-charts/gha-runner-scale-set:0.15.1
+Digest: sha256:2ae7e43db61047aa3c4182e73c8f58ace35e796fa07d41b64fb3c39e81e1f365
+Error: execution error at (gha-runner-scale-set/templates/manager_role_binding.yaml:43:11): No gha-rs-controller deployment found using label (app.kubernetes.io/part-of=gha-rs-controller). Consider setting controllerServiceAccount.name in values.yaml to be explicit if you think the discovery is wrong.
+
+Use --debug flag to render out invalid YAML
+== rendered and platform manifests
+
+39 tests, 39 passed, 0 warnings, 0 failures, 0 exceptions

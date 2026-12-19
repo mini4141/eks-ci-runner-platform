@@ -15,7 +15,7 @@ Cloud window start: (not started)
 
 ## Phase 0: scaffold
 
-- [ ] Layout, README, PROGRESS, DECISIONS, .gitignore, .gitattributes, .env.example, CI workflow
+- [x] Layout, README, PROGRESS, DECISIONS, .gitignore, .gitattributes, .env.example, CI workflow
 
 ## Coverage matrix (SPECS §2)
 
@@ -38,10 +38,12 @@ Cloud window start: (not started)
 
 ## Phase 1: local (SPECS §9)
 
-- [ ] tests/: go-test, terraform-test, conftest, ansible-check
-- [ ] logs/: actions-runs, runner-pods, conftest-blocked, kafka-events, k3s-nodes, tdd-history
-- [ ] screenshots/01-actions-burst.png, 02-grafana-scale.png, 03-artifactory.png, 04-argocd.png, 05-ci.png
-- [ ] `scripts/test-all.sh` green, CI on main green
+- [x] tests/: go-test, terraform-test, conftest, ansible-check
+- [x] logs/: actions-runs, runner-pods, conftest-blocked, kafka-events, k3s-nodes, tdd-history
+- [x] screenshots/01-actions-burst.png, 02-grafana-scale.png, 03-artifactory.png, 04-argocd.png, 05-ci.png
+- [x] `scripts/test-all.sh` green, CI on main green
+
+Phase 1 done 2026-12-19: test-all 7/7 layers + headline (20 jobs, pods 0 -> 6 -> 0 in 530 s), alert fired, release v1.0.1 on both clusters.
 
 ## Phase 2: cloud (SPECS §10)
 

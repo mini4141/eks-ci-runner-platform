@@ -1,0 +1,38 @@
+run: https://github.com/mini4141/eks-ci-runner-platform/actions/runs/50465171141
+jobs requested: 20, burst jobs succeeded: 20 listed, 21 success
+runner pods: before 0, max 6, after 0 at 530 s after dispatch
+
+== jobs (name, conclusion, started, completed)
+matrix	success	2026-12-19T08:26:18Z	2026-12-19T08:26:21Z
+burst (12)	success	2026-12-19T08:28:21Z	2026-12-19T08:29:41Z
+burst (2)	success	2026-12-19T08:26:37Z	2026-12-19T08:28:06Z
+burst (1)	success	2026-12-19T08:26:38Z	2026-12-19T08:28:07Z
+burst (18)	success	2026-12-19T08:29:56Z	2026-12-19T08:31:12Z
+burst (5)	success	2026-12-19T08:30:45Z	2026-12-19T08:32:07Z
+burst (14)	success	2026-12-19T08:28:23Z	2026-12-19T08:29:44Z
+burst (7)	success	2026-12-19T08:28:22Z	2026-12-19T08:29:43Z
+burst (10)	success	2026-12-19T08:29:12Z	2026-12-19T08:30:30Z
+burst (9)	success	2026-12-19T08:33:41Z	2026-12-19T08:34:55Z
+burst (4)	success	2026-12-19T08:26:38Z	2026-12-19T08:28:09Z
+burst (16)	success	2026-12-19T08:30:45Z	2026-12-19T08:32:05Z
+burst (13)	success	2026-12-19T08:26:37Z	2026-12-19T08:28:06Z
+burst (3)	success	2026-12-19T08:26:38Z	2026-12-19T08:28:06Z
+burst (8)	success	2026-12-19T08:30:44Z	2026-12-19T08:32:04Z
+burst (6)	success	2026-12-19T08:26:37Z	2026-12-19T08:28:06Z
+burst (11)	success	2026-12-19T08:28:23Z	2026-12-19T08:29:41Z
+burst (15)	success	2026-12-19T08:28:23Z	2026-12-19T08:29:43Z
+burst (17)	success	2026-12-19T08:29:55Z	2026-12-19T08:31:12Z
+burst (20)	success	2026-12-19T08:30:43Z	2026-12-19T08:32:02Z
+burst (19)	success	2026-12-19T08:31:23Z	2026-12-19T08:32:39Z
+
+== recent runs
+completed	failure	infra: team change with an untagged, public bucket and SSH open to th…	ci	demo/noncompliant	push	50465603203	1m10s	2026-12-19T08:31:00Z
+completed	failure	infra: team change with an untagged, public bucket and SSH open to th…	infra-plan	demo/noncompliant	push	50465603188	23s	2026-12-19T08:31:00Z
+completed	success	feat: dev-up/down, seed, release, guardrail demo, proof screenshot to…	ci	main	push	50465593014	1m24s	2026-12-19T08:30:54Z
+completed	success	burst	burst	main	workflow_dispatch	50465171141	8m42s	2026-12-19T08:26:14Z
+completed	success	burst	burst	main	workflow_dispatch	50464231412	9m14s	2026-12-19T08:16:03Z
+completed	success	build	build	main	workflow_dispatch	50462235231	1m34s	2026-12-19T07:54:20Z
+completed	success	fix(test): guardrail plan runs without any AWS profile	ci	main	push	50461613795	1m11s	2026-12-19T07:47:14Z
+completed	failure	fix: multi-platform provider locks, Artifactory on PostgreSQL with ex…	ci	main	push	50461022334	1m37s	2026-12-19T07:40:34Z
+completed	success	fix: multi-platform provider locks, Artifactory on PostgreSQL with ex…	infra-plan	main	push	50461022296	25s	2026-12-19T07:40:34Z
+completed	failure	feat: platform layout, Terraform modules with tests, Conftest guardra…	infra-plan	main	push	50457350310	15s	2026-12-19T07:00:19Z

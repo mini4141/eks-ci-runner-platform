@@ -1,0 +1,41 @@
+$ helm list -A
+NAME         	NAMESPACE  	REVISION	UPDATED                              	STATUS  	CHART                                 	APP VERSION
+arc          	arc-systems	1       	2026-12-19 13:57:49.0836041 +0700 +07	deployed	gha-runner-scale-set-controller-0.15.1	0.15.1     
+argocd       	argocd     	4       	2026-12-19 15:21:11.5636118 +0700 +07	deployed	argo-cd-10.20.12                      	v3.6.6     
+eks-ephemeral	arc-runners	2       	2026-12-19 14:39:07.1663947 +0700 +07	deployed	gha-runner-scale-set-0.15.1           	0.15.1     
+monitoring   	monitoring 	2       	2026-12-19 14:21:05.4826105 +0700 +07	deployed	kube-prometheus-stack-96.8.2          	v0.96.0    
+strimzi      	kafka      	1       	2026-12-19 13:57:44.5331411 +0700 +07	deployed	strimzi-kafka-operator-1.4.0          	1.4.0      
+
+$ kubectl get pods -A
+NAMESPACE            NAME                                                     READY   STATUS    RESTARTS       AGE
+arc-systems          arc-gha-rs-controller-5dbfffd4db-67mkw                   1/1     Running   0              122m
+arc-systems          eks-ephemeral-7855c949-listener                          1/1     Running   0              81m
+argocd               argocd-application-controller-0                          1/1     Running   0              39m
+argocd               argocd-applicationset-controller-5d585b455c-kvvjb        1/1     Running   0              115m
+argocd               argocd-redis-5c69ffc977-nt77q                            1/1     Running   0              115m
+argocd               argocd-repo-server-c997bf84b-r5vnv                       1/1     Running   0              39m
+argocd               argocd-server-bbb8757d-qxb2s                             1/1     Running   0              39m
+artifactory          artifactory-0                                            1/1     Running   0              80m
+artifactory          artifactory-postgres-0                                   1/1     Running   0              107m
+kafka                ecrp-bridge-6bd698b8cc-x2j2f                             1/1     Running   0              119m
+kafka                ecrp-dual-0                                              1/1     Running   0              119m
+kafka                ecrp-entity-operator-79696cff8f-djmzs                    1/1     Running   0              109m
+kafka                strimzi-cluster-operator-65b568cfb4-kp44f                1/1     Running   9 (72m ago)    122m
+kube-system          coredns-7d764666f9-6cg48                                 1/1     Running   0              176m
+kube-system          coredns-7d764666f9-gql4w                                 1/1     Running   0              176m
+kube-system          etcd-ecrp-control-plane                                  1/1     Running   0              176m
+kube-system          kindnet-59nkc                                            1/1     Running   0              176m
+kube-system          kindnet-6gzmn                                            1/1     Running   0              176m
+kube-system          kube-apiserver-ecrp-control-plane                        1/1     Running   2 (85m ago)    176m
+kube-system          kube-controller-manager-ecrp-control-plane               1/1     Running   15 (71m ago)   176m
+kube-system          kube-proxy-7pqrg                                         1/1     Running   0              176m
+kube-system          kube-proxy-vx9x8                                         1/1     Running   0              176m
+kube-system          kube-scheduler-ecrp-control-plane                        1/1     Running   16 (70m ago)   176m
+local-path-storage   local-path-provisioner-67b8995b4b-fxfhd                  1/1     Running   0              176m
+monitoring           alertmanager-monitoring-kube-prometheus-alertmanager-0   2/2     Running   0              98m
+monitoring           monitoring-grafana-5c67bb47cb-ltctx                      3/3     Running   0              99m
+monitoring           monitoring-kube-prometheus-operator-59f965665f-954lm     1/1     Running   0              99m
+monitoring           monitoring-kube-state-metrics-b896d647c-xnjv7            1/1     Running   6 (86m ago)    99m
+monitoring           oncall-webhook-c44b679c7-8kjnr                           1/1     Running   0              92m
+monitoring           prometheus-monitoring-kube-prometheus-prometheus-0       2/2     Running   0              98m
+sample-app           sample-app-75876fd576-74t6q                              1/1     Running   0              17m

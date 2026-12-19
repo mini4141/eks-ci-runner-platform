@@ -1,0 +1,19 @@
+=== non-compliant change (blocked) ===
+$ conftest test -p policies/terraform --namespace terraform plan.json
+FAIL - .local/plan-bad.json - terraform - aws_s3_bucket.reports is missing required tags ["Ephemeral", "ManagedBy", "Owner", "Project"]
+FAIL - .local/plan-bad.json - terraform - aws_s3_bucket_public_access_block.reports sets block_public_acls = false: S3 buckets must not be public
+FAIL - .local/plan-bad.json - terraform - aws_s3_bucket_public_access_block.reports sets block_public_policy = false: S3 buckets must not be public
+FAIL - .local/plan-bad.json - terraform - aws_security_group.app opens SSH (22) to 0.0.0.0/0
+
+7 tests, 3 passed, 0 warnings, 4 failures, 0 exceptions
+exit code: 1
+
+=== fixed change (passes) ===
+
+7 tests, 7 passed, 0 warnings, 0 failures, 0 exceptions
+exit code: 0
+FAIL - infra/examples/guardrail-demo/plan.json - terraform - aws_s3_bucket.reports is missing required tags ["Ephemeral", "ManagedBy", "Owner", "Project"]
+FAIL - infra/examples/guardrail-demo/plan.json - terraform - aws_s3_bucket_public_access_block.reports sets block_public_acls = false: S3 buckets must not be public
+FAIL - infra/examples/guardrail-demo/plan.json - terraform - aws_s3_bucket_public_access_block.reports sets block_public_policy = false: S3 buckets must not be public
+FAIL - infra/examples/guardrail-demo/plan.json - terraform - aws_security_group.app opens SSH (22) to 0.0.0.0/0
+7 tests, 3 passed, 0 warnings, 4 failures, 0 exceptions

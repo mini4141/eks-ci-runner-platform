@@ -1,0 +1,99 @@
+[WARNING]: Ansible is being run in a world writable directory (/work), ignoring it as an ansible.cfg source. For more information see https://docs.ansible.com/ansible/devel/reference_appendices/config.html#cfg-in-world-writable-dir
+/usr/local/lib/python3.12/site-packages/ansible/_internal/_ssh/_ssh_agent.py:18: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import (
+
+PLAY [Configure the on-prem k3s host] ******************************************
+
+TASK [Gathering Facts] *********************************************************
+[WARNING]: Host 'ecrp-onprem' is using the discovered Python interpreter at '/usr/bin/python3.12', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.20/reference_appendices/interpreter_discovery.html for more information.
+ok: [ecrp-onprem]
+
+TASK [hardening : Kernel and network hardening settings] ***********************
+ok: [ecrp-onprem]
+
+TASK [hardening : Apply sysctl settings (hosts only; a container shares the host kernel)] ***
+skipping: [ecrp-onprem]
+
+TASK [hardening : Remove legacy clear-text clients] ****************************
+ok: [ecrp-onprem]
+
+TASK [hardening : Restrictive default umask] ***********************************
+ok: [ecrp-onprem]
+
+TASK [hardening : No SSH server on this host (SSM only)] ***********************
+skipping: [ecrp-onprem]
+
+TASK [hardening : Login banner] ************************************************
+ok: [ecrp-onprem]
+
+TASK [hardening : Lock root password login] ************************************
+ok: [ecrp-onprem]
+
+TASK [patch : Refresh the package index] ***************************************
+ok: [ecrp-onprem]
+
+TASK [patch : Install security and regular updates] ****************************
+ok: [ecrp-onprem]
+
+TASK [patch : Unattended security upgrades stay on] ****************************
+ok: [ecrp-onprem]
+
+TASK [patch : Check whether a reboot is required] ******************************
+ok: [ecrp-onprem]
+
+TASK [patch : Reboot when the kernel was patched (real hosts only)] ************
+skipping: [ecrp-onprem]
+
+TASK [patch : Report a pending reboot when rebooting is deferred to the maintenance window] ***
+skipping: [ecrp-onprem]
+
+TASK [k3s : k3s config directory] **********************************************
+ok: [ecrp-onprem]
+
+TASK [k3s : k3s server config] *************************************************
+ok: [ecrp-onprem]
+
+TASK [k3s : Artifactory as the registry mirror] ********************************
+changed: [ecrp-onprem]
+
+TASK [k3s : Restart k3s so it reads the new registry config (systemd host)] ****
+[WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.
+[DEPRECATION WARNING]: INJECT_FACTS_AS_VARS default to `True` is deprecated, top-level facts will not be auto injected after the change. This feature will be removed from ansible-core version 2.24.
+Origin: /work/roles/k3s/tasks/main.yml:26:9
+
+24     name: k3s
+25     state: restarted
+26   when: k3s_registries.changed and not k3s_container_mode and ansible_service_mgr == 'systemd' and not ansible_che...
+           ^ column 9
+
+Use `ansible_facts["fact_name"]` (no `ansible_` prefix) instead.
+
+skipping: [ecrp-onprem]
+
+TASK [k3s : Stop k3s so it restarts with the new registry config (container stand-in)] ***
+skipping: [ecrp-onprem]
+
+TASK [k3s : Install k3s with systemd (real host)] ******************************
+skipping: [ecrp-onprem]
+
+TASK [k3s : Download the k3s binary (container stand-in, no systemd)] **********
+ok: [ecrp-onprem]
+
+TASK [k3s : Start k3s in the background (container stand-in)] ******************
+skipping: [ecrp-onprem]
+
+TASK [k3s : Wait for the node to be Ready] *************************************
+skipping: [ecrp-onprem]
+
+TASK [k3s : Argo CD manager service account, binding and pull secret on k3s] ***
+skipping: [ecrp-onprem]
+
+TASK [k3s : Read the Argo CD manager token and cluster CA] *********************
+skipping: [ecrp-onprem]
+
+TASK [k3s : Hand the access file to the operator (gitignored .local/)] *********
+skipping: [ecrp-onprem]
+
+PLAY RECAP *********************************************************************
+ecrp-onprem                : ok=14   changed=1    unreachable=0    failed=0    skipped=12   rescued=0    ignored=0   
+

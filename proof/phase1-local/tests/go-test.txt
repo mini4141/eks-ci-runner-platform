@@ -1,0 +1,19 @@
+?   	github.com/mini4141/eks-ci-runner-platform/platformctl/cmd/platformctl	[no test files]
+=== RUN   TestRunnerStatusCountsOnlineBusyAndQueued
+--- PASS: TestRunnerStatusCountsOnlineBusyAndQueued (0.01s)
+PASS
+ok  	github.com/mini4141/eks-ci-runner-platform/platformctl/internal/github	0.785s
+=== RUN   TestRenderProducesModuleInputs
+--- PASS: TestRenderProducesModuleInputs (0.00s)
+PASS
+ok  	github.com/mini4141/eks-ci-runner-platform/platformctl/internal/repoconfig	0.603s
+=== RUN   TestConsumeAggregatesBuildEventsFromBridge
+--- PASS: TestConsumeAggregatesBuildEventsFromBridge (0.01s)
+=== RUN   TestConsumeWaitsForTheGroupToJoin
+--- PASS: TestConsumeWaitsForTheGroupToJoin (0.00s)
+PASS
+ok  	github.com/mini4141/eks-ci-runner-platform/platformctl/internal/stats	0.785s
+=== RUN   TestRootReportsVersion
+--- PASS: TestRootReportsVersion (0.00s)
+PASS
+ok  	github.com/mini4141/eks-ci-runner-platform/sample-app	0.436s
